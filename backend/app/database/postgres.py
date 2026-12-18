@@ -1,7 +1,12 @@
+import contextlib
+import shutil
+import time
+from collections.abc import Callable
 from pathlib import Path
+from typing import Any
 
-from sqlalchemy import create_engine, event
-from sqlalchemy.orm import declarative_base, sessionmaker
+from sqlalchemy import create_engine, event, text
+from sqlalchemy.orm import Session, declarative_base, sessionmaker
 
 from app.core.config import settings
 
@@ -73,12 +78,6 @@ def init_db():
                     conn.commit()
         except Exception:
             pass
-
-
-import contextlib
-import shutil
-import time
-from sqlalchemy import text
 
 
 @contextlib.contextmanager

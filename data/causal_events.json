@@ -1002,5 +1002,40 @@
     "metadata": {
       "duration_seconds": 1800
     }
+  },
+  "7fb0f506-e3d2-4c2f-9abe-eebc506b69d3": {
+    "event_id": "7fb0f506-e3d2-4c2f-9abe-eebc506b69d3",
+    "description": "User started coding on memory module",
+    "timestamp": "2026-12-18T13:25:22.275666",
+    "category": "workspace",
+    "source": "context_watcher",
+    "entities": [
+      "memory",
+      "Code.exe"
+    ],
+    "metadata": {}
+  },
+  "fa2db11c-700d-45b9-ae3c-134e44ba0b3d": {
+    "event_id": "fa2db11c-700d-45b9-ae3c-134e44ba0b3d",
+    "description": "High context switching detected due to compile error",
+    "timestamp": "2026-12-18T13:25:22.277939",
+    "category": "cognitive",
+    "source": "cognitive_load",
+    "entities": [
+      "memory",
+      "compile_error"
+    ],
+    "metadata": {}
+  },
+  "11c209fb-49ab-4450-ada3-0387aed272f5": {
+    "event_id": "11c209fb-49ab-4450-ada3-0387aed272f5",
+    "description": "API test event",
+    "timestamp": "2026-12-18T13:29:05.841237",
+    "category": "system",
+    "source": "pytest",
+    "entities": [
+      "test_runner"
+    ],
+    "metadata": {}
   }
 }

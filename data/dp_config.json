@@ -1,8 +1,8 @@
 {
   "epsilon": 1.0,
   "delta": 1e-05,
-  "total_epsilon_spent": 0.8000000000000002,
-  "total_queries": 16,
+  "total_epsilon_spent": 0.8500000000000002,
+  "total_queries": 17,
   "budget_limit": 10.0,
-  "last_reset": "2026-10-29T07:55:57.974281"
+  "last_reset": "2026-12-18T07:53:49.658618"
 }

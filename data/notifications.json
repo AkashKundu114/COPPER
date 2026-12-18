@@ -133,5 +133,14 @@
     "timestamp": "2026-10-29T13:26:30.905638",
     "category": "urgent",
     "status": "digested"
+  },
+  {
+    "id": "a2a37af0-6ad9-4a4f-8e38-2c326d239b83",
+    "source": "build_system",
+    "title": "Critical compilation alert",
+    "message": "Urgent: high memory threshold reached",
+    "timestamp": "2026-12-18T13:24:57.376959",
+    "category": "urgent",
+    "status": "digested"
   }
 ]

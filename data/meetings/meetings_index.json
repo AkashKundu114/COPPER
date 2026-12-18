@@ -262,5 +262,29 @@
     "structured_notes": null,
     "auto_tasks_created": [],
     "audio_path": "data/meetings\\7aabbcbb-8016-40b0-be43-61b550cf9604.wav"
+  },
+  "adeabdf8-458e-4095-9cd1-8244221dfc50": {
+    "meeting_id": "adeabdf8-458e-4095-9cd1-8244221dfc50",
+    "title": "Test CI Sync",
+    "started_at": "2026-12-18T07:54:32.280338+00:00",
+    "ended_at": "2026-12-18T07:54:32.281757+00:00",
+    "duration_minutes": 2.365e-05,
+    "status": "processing",
+    "transcript": "",
+    "structured_notes": null,
+    "auto_tasks_created": [],
+    "audio_path": "data/meetings\\adeabdf8-458e-4095-9cd1-8244221dfc50.wav"
+  },
+  "b6d57621-c4f8-4a48-b51c-b5457faa28b4": {
+    "meeting_id": "b6d57621-c4f8-4a48-b51c-b5457faa28b4",
+    "title": "Headless Meeting",
+    "started_at": "2026-12-18T07:54:32.584717+00:00",
+    "ended_at": "2026-12-18T07:54:32.586088+00:00",
+    "duration_minutes": 2.285e-05,
+    "status": "processing",
+    "transcript": "",
+    "structured_notes": null,
+    "auto_tasks_created": [],
+    "audio_path": "data/meetings\\b6d57621-c4f8-4a48-b51c-b5457faa28b4.wav"
   }
 }

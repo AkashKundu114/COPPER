@@ -308,5 +308,15 @@
     "nudges_sent": 0,
     "created_at": "2026-10-29T07:59:31.614267+00:00",
     "completed_at": "2026-10-29T07:59:31.615115+00:00"
+  },
+  {
+    "commitment_id": "91189402-f84b-42cd-9af2-0ee3f851bc47",
+    "title": "Complete COPPER AI OS release 2d51d046-a9bc-4856-9044-d4429744b754",
+    "deadline": "2026-12-31T23:59:59Z",
+    "status": "fulfilled",
+    "urgency": "high",
+    "nudges_sent": 0,
+    "created_at": "2026-12-18T07:54:56.661362+00:00",
+    "completed_at": "2026-12-18T07:54:56.662094+00:00"
   }
 ]
