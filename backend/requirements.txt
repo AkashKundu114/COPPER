@@ -42,3 +42,4 @@ opentelemetry-exporter-otlp-proto-grpc
 opentelemetry-exporter-otlp-proto-http
 defusedxml>=0.7.1
 beautifulsoup4>=4.15.0
+cryptography

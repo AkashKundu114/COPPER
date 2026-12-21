@@ -11,7 +11,7 @@ from app.core.logger import logger
 
 try:
     import sounddevice as sd
-except (ImportError, OSError) as exc:
+except Exception as exc:
     sd = None
     SOUNDDEVICE_AVAILABLE = False
     logger.warning("Audio recording unavailable: %s", exc)
