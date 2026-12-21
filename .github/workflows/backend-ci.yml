@@ -85,6 +85,7 @@ jobs:
   test:
     name: Test Suite (Python ${{ matrix.python-version }})
     runs-on: ubuntu-latest
+    timeout-minutes: 25
     strategy:
       fail-fast: false
       matrix:
@@ -170,6 +171,17 @@ jobs:
           cd backend
           pip install -r requirements.txt
           pip install pytest-cov
+
+      - name: Initialize database schema
+        env:
+          DATABASE_URL: postgresql+psycopg2://copper:copperpass@localhost:5432/copper
+          REDIS_URL: redis://localhost:6379/0
+          DISPLAY: ":99"
+          XAUTHORITY: ${{ runner.temp }}/.Xauthority
+          PYTHONPATH: "${{ github.workspace }}/backend"
+          MPLBACKEND: Agg
+        run: |
+          python -c "import app.main; from app.database.postgres import init_db; init_db(); print('Database schema initialized.')"
 
       - name: Run test suite with coverage
         env:

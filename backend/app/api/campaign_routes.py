@@ -271,3 +271,7 @@ async def campaign_alerts_websocket(websocket: WebSocket, db: Session = Depends(
     except Exception as e:
         logger.debug(f"Campaign alerts websocket closed: {e}")
         manager.disconnect(websocket)
+        try:
+            await websocket.close(code=1011)
+        except Exception:
+            pass
