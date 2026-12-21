@@ -40,6 +40,7 @@ async def index_file(filepath: str):
         elif ext == ".pdf":
             try:
                 import pypdf
+
                 with open(filepath, "rb") as f:
                     reader = pypdf.PdfReader(f)
                     for page in reader.pages:
@@ -55,7 +56,11 @@ async def index_file(filepath: str):
             return
         chunks = chunk_text(text)
         for i, chunk in enumerate(chunks):
-            await memory_manager.save_document(content=chunk, source=filepath, metadata={"chunk_index": i, "total_chunks": len(chunks), "filename": Path(filepath).name})
+            await memory_manager.save_document(
+                content=chunk,
+                source=filepath,
+                metadata={"chunk_index": i, "total_chunks": len(chunks), "filename": Path(filepath).name},
+            )
         logger.info(f"Indexed {filepath} ({len(chunks)} chunks)")
     except Exception as e:
         logger.error(f"Failed to index {filepath}: {e}")
