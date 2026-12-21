@@ -216,5 +216,6 @@ async def delete_memory(memory_id: str, db: Session = Depends(get_db)):
         raise HTTPException(status_code=404, detail="Memory item not found")
 
     from app.core.privacy.governance_manager import data_governance_manager
+
     await data_governance_manager.delete_single_memory(db, mid)
     return None

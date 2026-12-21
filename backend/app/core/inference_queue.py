@@ -140,7 +140,7 @@ class InferenceQueueManager:
                         if not task.future.done():
                             task.future.set_result(res)
 
-                    except (asyncio.TimeoutError, TimeoutError) as t_err:
+                    except TimeoutError as t_err:
                         self.metrics["total_timeouts"] += 1
                         logger.warning(f"[InferenceQueue] Task {task.task_id} timed out after {task.timeout_s}s.")
                         if task.fallback_fn:

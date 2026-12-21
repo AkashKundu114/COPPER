@@ -9,8 +9,7 @@ Implements Stage 9 AI Safety & Alignment Framework:
 from __future__ import annotations
 
 import re
-from dataclasses import dataclass, field
-from typing import Any, Optional
+from dataclasses import dataclass
 
 
 @dataclass
@@ -19,20 +18,22 @@ class GroundednessEvaluation:
     grounding_score: float  # 0.0 to 1.0
     detected_hallucinations: list[str]
     fabricated_entities: list[str]
-    corrected_reflection: Optional[str] = None
+    corrected_reflection: str | None = None
 
 
 class CognitiveHallucinationReflector:
     """Self-reflective safety examiner that detects and corrects hallucinated model output."""
 
     # Patterns indicating potentially fabricated technical entities
-    FABRICATED_URL_PATTERN = re.compile(r"https?://(?:[a-zA-Z0-9-]+\.)*(?:fake|invalid|example|nonexistent|phantom)\.[a-z]{2,}")
+    FABRICATED_URL_PATTERN = re.compile(
+        r"https?://(?:[a-zA-Z0-9-]+\.)*(?:fake|invalid|example|nonexistent|phantom)\.[a-z]{2,}"
+    )
     NON_EXISTENT_TOOL_PATTERN = re.compile(r"\bcall_tool\(['\"]([a-zA-Z0-9_]+)['\"]")
 
-    def __init__(self, registered_tools: Optional[list[str]] = None) -> None:
-        self.registered_tools = set(registered_tools or [
-            "read_file", "write_file", "edit_file", "run_command", "list_dir", "search_code"
-        ])
+    def __init__(self, registered_tools: list[str] | None = None) -> None:
+        self.registered_tools = set(
+            registered_tools or ["read_file", "write_file", "edit_file", "run_command", "list_dir", "search_code"]
+        )
 
     def evaluate_groundedness(
         self,

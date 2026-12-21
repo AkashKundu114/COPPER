@@ -9,8 +9,7 @@ Implements Stage 13 Performance & Optimization Architecture:
 from __future__ import annotations
 
 import math
-from dataclasses import dataclass, field
-from typing import Optional
+from dataclasses import dataclass
 
 
 @dataclass
@@ -52,7 +51,7 @@ class SparseActivationKernelGovernor:
 
         # Softmax over logits
         max_l = max(logits)
-        exp_l = [math.exp(l - max_l) for l in logits]
+        exp_l = [math.exp(logit - max_l) for logit in logits]
         sum_exp = sum(exp_l)
         probs = [p / sum_exp for p in exp_l]
 

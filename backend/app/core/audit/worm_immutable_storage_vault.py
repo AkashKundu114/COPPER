@@ -10,8 +10,8 @@ from __future__ import annotations
 
 import hashlib
 import time
-from dataclasses import dataclass, field
-from typing import Any, Optional
+from dataclasses import dataclass
+from typing import Any
 
 
 @dataclass
@@ -35,7 +35,7 @@ class WORMImmutableStorageVault:
         self,
         record_id: str,
         payload: dict[str, Any],
-        retention_seconds: Optional[float] = None,
+        retention_seconds: float | None = None,
         legal_hold: bool = False,
     ) -> WORMRecord:
         """Store a record permanently. Fails if record_id already exists."""
@@ -44,7 +44,7 @@ class WORMImmutableStorageVault:
 
         now = time.time()
         ret_sec = retention_seconds if retention_seconds is not None else self.default_retention_seconds
-        content_hash = hashlib.sha256(f"{record_id}:{sorted(payload.items())}:{now}".encode("utf-8")).hexdigest()
+        content_hash = hashlib.sha256(f"{record_id}:{sorted(payload.items())}:{now}".encode()).hexdigest()
 
         rec = WORMRecord(
             record_id=record_id,
@@ -74,7 +74,7 @@ class WORMImmutableStorageVault:
         del self._vault_records[record_id]
         return True
 
-    def get_record(self, record_id: str) -> Optional[WORMRecord]:
+    def get_record(self, record_id: str) -> WORMRecord | None:
         return self._vault_records.get(record_id)
 
     def get_records_count(self) -> int:

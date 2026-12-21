@@ -12,7 +12,7 @@ import hashlib
 import json
 import time
 from dataclasses import dataclass, field
-from typing import Any, Optional
+from typing import Any
 
 
 @dataclass
@@ -52,9 +52,7 @@ class ActiveReplicaSyncManager:
         self._local_state: dict[str, dict[str, Any]] = {}  # "table:row_id" -> data
         self._replica_states: dict[str, dict[str, int]] = {}
 
-    def record_local_change(
-        self, table_name: str, row_id: str, operation: str, data: dict[str, Any]
-    ) -> ChangeRecord:
+    def record_local_change(self, table_name: str, row_id: str, operation: str, data: dict[str, Any]) -> ChangeRecord:
         """Record a state change locally and advance node vector clock."""
         self._vector_clock[self.node_id] = self._vector_clock.get(self.node_id, 0) + 1
         key = f"{table_name}:{row_id}"
@@ -81,9 +79,7 @@ class ActiveReplicaSyncManager:
         serialized = json.dumps(self._local_state, sort_keys=True)
         return hashlib.sha256(serialized.encode("utf-8")).hexdigest()
 
-    def receive_replica_sync(
-        self, peer_id: str, incoming_changes: list[ChangeRecord]
-    ) -> SyncReconciliationReport:
+    def receive_replica_sync(self, peer_id: str, incoming_changes: list[ChangeRecord]) -> SyncReconciliationReport:
         """Reconcile incoming changes from a peer replica using vector clock semantics."""
         conflicts = 0
         resolved = 0

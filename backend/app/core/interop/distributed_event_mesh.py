@@ -8,12 +8,12 @@ Implements Stage 9 Interoperability & Integration Architecture:
 
 from __future__ import annotations
 
-import asyncio
 import hashlib
 import json
 import time
+from collections.abc import Awaitable, Callable
 from dataclasses import dataclass, field
-from typing import Any, Callable, Awaitable, Optional
+from typing import Any
 
 
 @dataclass
@@ -49,7 +49,9 @@ class DistributedEventMesh:
         payload: dict[str, Any],
     ) -> MeshEvent:
         """Publish an event to subscribers on the matching topic."""
-        event_id = hashlib.sha256(f"{topic}:{partition_key}:{time.time()}:{json.dumps(payload, sort_keys=True)}".encode("utf-8")).hexdigest()[:16]
+        event_id = hashlib.sha256(
+            f"{topic}:{partition_key}:{time.time()}:{json.dumps(payload, sort_keys=True)}".encode()
+        ).hexdigest()[:16]
         event = MeshEvent(
             event_id=f"evt-{event_id}",
             topic=topic,

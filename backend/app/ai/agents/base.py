@@ -160,12 +160,18 @@ class BaseAgent:
                 err_msg = f"Agent {self.name} is not authorized to execute tool '{tool_call.tool}'. Permitted tools: {self.tools}"
                 logger.warning(err_msg)
                 messages.append({"role": "assistant", "content": current_response})
-                messages.append({"role": "user", "content": f"<tool_result>\n{{\"tool\": \"{tool_call.tool}\", \"status\": \"error\", \"result\": \"{err_msg}\"}}\n</tool_result>"})
+                messages.append(
+                    {
+                        "role": "user",
+                        "content": f'<tool_result>\n{{"tool": "{tool_call.tool}", "status": "error", "result": "{err_msg}"}}\n</tool_result>',
+                    }
+                )
                 continue
 
             logger.info(f"Agent {self.name} executing tool '{tool_call.tool}' at step {step + 1}")
             from app.core.security.agent_token import agent_token_service
             from app.core.security.prompt_injection import sanitize_untrusted_text
+
             agent_token = agent_token_service.issue_token(
                 agent_id=self.name,
                 agent_type=self.agent_type.value,
@@ -242,7 +248,12 @@ class BaseAgent:
                 logger.warning(err_msg)
                 yield f"\n\n❌ *Unauthorized Tool Rejected:* `{tool_call.tool}`\n"
                 messages.append({"role": "assistant", "content": response_text})
-                messages.append({"role": "user", "content": f"<tool_result>\n{{\"tool\": \"{tool_call.tool}\", \"status\": \"error\", \"result\": \"{err_msg}\"}}\n</tool_result>"})
+                messages.append(
+                    {
+                        "role": "user",
+                        "content": f'<tool_result>\n{{"tool": "{tool_call.tool}", "status": "error", "result": "{err_msg}"}}\n</tool_result>',
+                    }
+                )
                 continue
 
             yield f"\n\n⚙️ *Executing Tool:* `{tool_call.tool}`\n"

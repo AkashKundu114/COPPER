@@ -39,9 +39,7 @@ class MultiTouchAttributionEngine:
         return {k: round(v, 2) for k, v in scores.items()}
 
     @staticmethod
-    def time_decay_attribution(
-        journeys: list[ConversionJourney], half_life_days: float = 7.0
-    ) -> dict[str, float]:
+    def time_decay_attribution(journeys: list[ConversionJourney], half_life_days: float = 7.0) -> dict[str, float]:
         """Exponentially weights touchpoints closer to the conversion moment."""
         scores: dict[str, float] = {}
         half_life_seconds = half_life_days * 86400.0
@@ -97,10 +95,7 @@ class MultiTouchAttributionEngine:
                     S_with_i = S | frozenset([i])
                     marginal = coalition_value(S_with_i) - coalition_value(S)
                     cardinality_S = len(S)
-                    weight = (
-                        math.factorial(cardinality_S)
-                        * math.factorial(n - cardinality_S - 1)
-                    ) / math.factorial(n)
+                    weight = (math.factorial(cardinality_S) * math.factorial(n - cardinality_S - 1)) / math.factorial(n)
                     shapley_scores[i] += weight * marginal
 
         return {k: round(v, 2) for k, v in shapley_scores.items()}

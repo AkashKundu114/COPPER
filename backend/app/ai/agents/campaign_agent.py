@@ -37,12 +37,7 @@ class CampaignIntelligenceAgent(BaseAgent):
         db = SessionLocal()
         try:
             ensure_simulated_campaign_data(db)
-            metrics = (
-                db.query(CampaignMetric)
-                .order_by(CampaignMetric.timestamp.desc())
-                .limit(5 * 168)
-                .all()
-            )
+            metrics = db.query(CampaignMetric).order_by(CampaignMetric.timestamp.desc()).limit(5 * 168).all()
             return list(reversed(metrics))
         finally:
             db.close()
@@ -72,19 +67,9 @@ class CampaignIntelligenceAgent(BaseAgent):
             total_spend = sum(float(m.spend) for m in latest_per_cmp) * 24.0
             total_conversions = sum(int(m.conversions) for m in latest_per_cmp) * 24
             total_revenue = sum(float(m.revenue) for m in latest_per_cmp) * 24.0
-            avg_ctr = (
-                float(sum(m.ctr for m in latest_per_cmp) / len(latest_per_cmp))
-                if latest_per_cmp
-                else 0.03
-            )
-            avg_cpc = (
-                float(sum(m.cpc for m in latest_per_cmp) / len(latest_per_cmp))
-                if latest_per_cmp
-                else 1.80
-            )
-            overall_roas = (
-                round(total_revenue / max(1.0, total_spend), 2) if total_spend > 0 else 0.0
-            )
+            avg_ctr = float(sum(m.ctr for m in latest_per_cmp) / len(latest_per_cmp)) if latest_per_cmp else 0.03
+            avg_cpc = float(sum(m.cpc for m in latest_per_cmp) / len(latest_per_cmp)) if latest_per_cmp else 1.80
+            overall_roas = round(total_revenue / max(1.0, total_spend), 2) if total_spend > 0 else 0.0
 
             anomalies = campaign_anomaly_detector.scan_all_campaigns(db, hours=168)
             anom_dicts = [a.to_dict() for a in anomalies]
@@ -93,7 +78,13 @@ class CampaignIntelligenceAgent(BaseAgent):
             for m in metrics[-120:]:
                 ts_key = m.timestamp.strftime("%Y-%m-%d %H:00") if m.timestamp else ""
                 if ts_key not in timeline_map:
-                    timeline_map[ts_key] = {"timestamp": ts_key, "spend": 0.0, "conversions": 0, "clicks": 0, "impressions": 0}
+                    timeline_map[ts_key] = {
+                        "timestamp": ts_key,
+                        "spend": 0.0,
+                        "conversions": 0,
+                        "clicks": 0,
+                        "impressions": 0,
+                    }
                 timeline_map[ts_key]["spend"] += float(m.spend)
                 timeline_map[ts_key]["conversions"] += int(m.conversions)
                 timeline_map[ts_key]["clicks"] += int(m.clicks)
@@ -140,13 +131,10 @@ class CampaignIntelligenceAgent(BaseAgent):
 
             if intent == "underperforming":
                 flagged = [a for a in anomalies if a.severity in ("critical", "warning")]
-                summary = (
-                    f"Identified {len(flagged)} underperforming campaign issues. "
-                    + (
-                        f"Primary bottleneck: {flagged[0].campaign_name} ({flagged[0].metric_name} deviation: {flagged[0].deviation_percent}%)."
-                        if flagged
-                        else "All campaigns are currently operating within nominal baseline parameters."
-                    )
+                summary = f"Identified {len(flagged)} underperforming campaign issues. " + (
+                    f"Primary bottleneck: {flagged[0].campaign_name} ({flagged[0].metric_name} deviation: {flagged[0].deviation_percent}%)."
+                    if flagged
+                    else "All campaigns are currently operating within nominal baseline parameters."
                 )
                 recommendations = [f"{a.campaign_name}: {a.recommendation}" for a in flagged]
                 if not recommendations:
@@ -213,9 +201,11 @@ class CampaignIntelligenceAgent(BaseAgent):
                 f"Portfolio Performance Overview: 5 active campaigns running at ${total_spend:,.2f}/day run-rate, "
                 f"generating {total_conversions:,} conversions with a blended ROAS of {overall_roas:.2f}x (CTR: {avg_ctr * 100:.2f}%, CPC: ${avg_cpc:.2f})."
             )
-            recs = [a.recommendation for a in anomalies[:3]] if anomalies else [
-                "Portfolio running efficiently. Test new creative variants on top performers."
-            ]
+            recs = (
+                [a.recommendation for a in anomalies[:3]]
+                if anomalies
+                else ["Portfolio running efficiently. Test new creative variants on top performers."]
+            )
 
             return {
                 "summary": summary,
@@ -234,9 +224,7 @@ class CampaignIntelligenceAgent(BaseAgent):
         finally:
             db.close()
 
-    async def synthesize_with_perspective_model(
-        self, user_query: str, intelligence_result: dict[str, Any]
-    ) -> str:
+    async def synthesize_with_perspective_model(self, user_query: str, intelligence_result: dict[str, Any]) -> str:
         """Uses the perspective model (deepseek-r1:14b) via Ollama to generate an authoritative"""
         try:
             from app.ai.llm.ollama_client import ollama_client

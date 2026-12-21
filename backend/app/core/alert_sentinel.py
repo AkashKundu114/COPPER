@@ -11,7 +11,6 @@ from dataclasses import asdict, dataclass, field
 from enum import Enum
 from typing import Any
 
-from app.core.logger import logger
 from app.core.metrics import metrics_registry
 
 
@@ -96,7 +95,7 @@ class AlertSentinel:
                         id="gpu_vram_pressure",
                         name="GPUVRAMPressure",
                         severity=AlertSeverity.CRITICAL if ratio >= 0.95 else AlertSeverity.WARNING,
-                        message=f"VRAM utilization at {ratio*100:.1f}% ({headroom_mb:.0f}MB headroom remaining on 8GB budget).",
+                        message=f"VRAM utilization at {ratio * 100:.1f}% ({headroom_mb:.0f}MB headroom remaining on 8GB budget).",
                         component="gpu_activation",
                         current_value=round(ratio, 3),
                         threshold=self.vram_threshold_ratio,
@@ -112,7 +111,7 @@ class AlertSentinel:
                     id="cpu_exhaustion",
                     name="HostCPUExhaustion",
                     severity=AlertSeverity.WARNING,
-                    message=f"Host CPU usage sustained at {cpu_ratio*100:.1f}%.",
+                    message=f"Host CPU usage sustained at {cpu_ratio * 100:.1f}%.",
                     component="host_system",
                     current_value=round(cpu_ratio, 3),
                     threshold=self.cpu_threshold_ratio,
@@ -128,7 +127,7 @@ class AlertSentinel:
                     id="ram_exhaustion",
                     name="HostRAMExhaustion",
                     severity=AlertSeverity.CRITICAL,
-                    message=f"Host system RAM usage at {ram_ratio*100:.1f}%.",
+                    message=f"Host system RAM usage at {ram_ratio * 100:.1f}%.",
                     component="host_system",
                     current_value=round(ram_ratio, 3),
                     threshold=self.ram_threshold_ratio,
@@ -162,7 +161,7 @@ class AlertSentinel:
                         id="agent_failure_rate_high",
                         name="HighAgentFailureRate",
                         severity=AlertSeverity.CRITICAL,
-                        message=f"Agent failure rate at {fail_rate*100:.1f}% across last {len(self._recent_agent_runs)} turns.",
+                        message=f"Agent failure rate at {fail_rate * 100:.1f}% across last {len(self._recent_agent_runs)} turns.",
                         component="agent_orchestration",
                         current_value=round(fail_rate, 2),
                         threshold=self.agent_failure_rate_threshold,

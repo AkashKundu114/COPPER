@@ -12,9 +12,9 @@ import hashlib
 import json
 import secrets
 import time
-from dataclasses import dataclass, field
-from datetime import datetime, timezone
-from typing import Any, Optional
+from dataclasses import dataclass
+from datetime import UTC, datetime
+from typing import Any
 
 
 @dataclass
@@ -56,7 +56,7 @@ class VerifiableCredentialIssuer:
     ) -> VerifiableCredential:
         """Issue and sign a W3C Verifiable Credential."""
         now_epoch = time.time()
-        now_iso = datetime.fromtimestamp(now_epoch, timezone.utc).isoformat()
+        now_iso = datetime.fromtimestamp(now_epoch, UTC).isoformat()
         cred_id = f"urn:uuid:{secrets.token_hex(16)}"
 
         subject_payload = {"id": subject_did, **claims}

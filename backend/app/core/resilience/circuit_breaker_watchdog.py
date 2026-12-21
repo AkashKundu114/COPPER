@@ -7,10 +7,9 @@ transitions without requiring operator restarts.
 
 from __future__ import annotations
 
-import asyncio
 import hashlib
 import time
-from dataclasses import asdict, dataclass, field
+from dataclasses import asdict, dataclass
 from typing import Any
 
 from app.core.logger import logger
@@ -58,7 +57,11 @@ class CircuitBreakerWatchdog:
                     state=stats.state,
                     failure_count=stats.failure_count,
                     last_failure_timestamp=stats.last_failure_time,
-                    recovery_viable=stats.state != "OPEN" or (stats.last_failure_time is not None and (time.time() - stats.last_failure_time >= cb.recovery_timeout_s)),
+                    recovery_viable=stats.state != "OPEN"
+                    or (
+                        stats.last_failure_time is not None
+                        and (time.time() - stats.last_failure_time >= cb.recovery_timeout_s)
+                    ),
                 )
             )
         return statuses
@@ -67,7 +70,9 @@ class CircuitBreakerWatchdog:
         """Executes a recovery canary probe for an OPEN or HALF_OPEN circuit."""
         cb = self.registry.get_or_create(service_name)
         await cb.reset()
-        logger.info(f"[CircuitBreakerWatchdog] Canary probe reset service '{service_name}': State is now {cb.state.value}")
+        logger.info(
+            f"[CircuitBreakerWatchdog] Canary probe reset service '{service_name}': State is now {cb.state.value}"
+        )
         return cb.state == CircuitState.CLOSED
 
     def generate_health_report(self) -> CircuitBreakerWatchdogReport:

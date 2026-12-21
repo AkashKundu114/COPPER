@@ -9,7 +9,7 @@ from __future__ import annotations
 
 import hashlib
 import time
-from dataclasses import asdict, dataclass, field
+from dataclasses import asdict, dataclass
 from typing import Any
 
 from app.core.finops.ledger import ResourceAccountingLedger, resource_ledger
@@ -116,7 +116,7 @@ class FinOpsCostProjector:
         # VRAM safety check
         summary = self.ledger.get_global_summary()
         peak_vram_bytes = summary.get("peak_vram_bytes", 0)
-        peak_vram_gb = peak_vram_bytes / (1024.0 ** 3)
+        peak_vram_gb = peak_vram_bytes / (1024.0**3)
         vram_safe = peak_vram_gb <= self.HARDWARE_VRAM_CEILING_GB
 
         healthy = (not storage_proj.will_exceed_quota) and vram_safe

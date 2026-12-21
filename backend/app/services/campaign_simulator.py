@@ -103,13 +103,13 @@ def generate_hourly_metric(
     if anomaly_type in ("ctr_drop", "sudden_ctr_drop"):
         ctr *= max(0.15, 0.30 / anomaly_intensity)
     elif anomaly_type in ("cpc_spike", "budget_spike"):
-        cpc *= (2.4 * anomaly_intensity)
+        cpc *= 2.4 * anomaly_intensity
     elif anomaly_type in ("conversion_drop", "conversion_collapse"):
         cvr *= max(0.08, 0.18 / anomaly_intensity)
     elif anomaly_type in ("impression_drop", "reach_collapse"):
         impressions = max(50, int(impressions * max(0.1, 0.25 / anomaly_intensity)))
     elif anomaly_type in ("budget_burn", "burn_rate_spike"):
-        cpc *= (2.2 * anomaly_intensity)
+        cpc *= 2.2 * anomaly_intensity
         ctr *= 1.3
         impressions = int(impressions * 1.4)
 

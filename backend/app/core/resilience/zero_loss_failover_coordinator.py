@@ -9,9 +9,8 @@ Implements Stage 10 Reliability & Resilience Engineering:
 from __future__ import annotations
 
 import time
-from dataclasses import dataclass, field
+from dataclasses import dataclass
 from enum import Enum
-from typing import Optional
 
 
 class NodeRole(str, Enum):
@@ -49,7 +48,7 @@ class ZeroLossFailoverCoordinator:
         self.lease_duration_seconds = lease_duration_seconds
         self.current_role: NodeRole = NodeRole.STANDBY
         self._current_fencing_token: int = 100
-        self._active_lease: Optional[LeadershipLease] = None
+        self._active_lease: LeadershipLease | None = None
         self._failover_history: list[FailoverEvent] = []
 
     def acquire_leadership(self) -> LeadershipLease:

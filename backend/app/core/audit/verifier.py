@@ -9,7 +9,7 @@ from __future__ import annotations
 from dataclasses import dataclass, field
 from typing import Any
 
-from app.core.audit.audit_event import AuditEvent, GENESIS_HASH
+from app.core.audit.audit_event import GENESIS_HASH, AuditEvent
 from app.core.logger import logger
 
 

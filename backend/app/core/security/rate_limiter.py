@@ -10,7 +10,6 @@ import os
 import time
 from collections import defaultdict, deque
 from dataclasses import dataclass
-from typing import Any
 
 from starlette.middleware.base import BaseHTTPMiddleware
 from starlette.requests import Request
@@ -50,9 +49,7 @@ class SlidingWindowRateLimiter:
             burst_deque.popleft()
 
         limit_min = (
-            self.config.sensitive_requests_per_minute
-            if is_sensitive
-            else self.config.default_requests_per_minute
+            self.config.sensitive_requests_per_minute if is_sensitive else self.config.default_requests_per_minute
         )
 
         if len(min_deque) >= limit_min:

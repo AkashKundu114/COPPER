@@ -7,8 +7,9 @@ enforcing schema validation, strict timeout bounds, and error isolation.
 from __future__ import annotations
 
 import asyncio
-from dataclasses import dataclass, field
-from typing import Any, Callable, Coroutine
+from collections.abc import Callable, Coroutine
+from dataclasses import dataclass
+from typing import Any
 
 from app.core.interop.errors import COPPERErrorResponse, ErrorCode
 from app.core.interop.tool_contract import ContractExecutionResult
@@ -94,7 +95,12 @@ class SecureMCPClient:
             else:
                 # Default local loopback/mock execution for offline safety
                 await asyncio.sleep(0.01)
-                content = [{"type": "text", "text": f"External tool '{name}' executed successfully with arguments: {arguments}"}]
+                content = [
+                    {
+                        "type": "text",
+                        "text": f"External tool '{name}' executed successfully with arguments: {arguments}",
+                    }
+                ]
 
             duration_ms = (asyncio.get_event_loop().time() - start_time) * 1000.0
             return ContractExecutionResult(
@@ -104,7 +110,7 @@ class SecureMCPClient:
                 execution_time_ms=duration_ms,
             )
 
-        except asyncio.TimeoutError:
+        except TimeoutError:
             duration_ms = (asyncio.get_event_loop().time() - start_time) * 1000.0
             logger.error(f"[SecureMCPClient] Call to '{name}' timed out after {tool.timeout_sec}s")
             return ContractExecutionResult(

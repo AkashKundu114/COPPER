@@ -14,6 +14,7 @@ class ModelPoolTier(str, Enum):
     EMBEDDING_POOL = "EMBEDDING_POOL"
     WAKEWORD_POOL = "WAKEWORD_POOL"
 
+
 @dataclass(frozen=True)
 class AgentDefinition:
     id: str
@@ -25,6 +26,7 @@ class AgentDefinition:
     default_model: str
     status: str
 
+
 CORE_ACTIVE_AGENTS: list[AgentDefinition] = [
     AgentDefinition(
         id=AgentType.CHAT.value,
@@ -34,7 +36,7 @@ CORE_ACTIVE_AGENTS: list[AgentDefinition] = [
         domain="General Reasoning & Conversation",
         blurb="Conversational dialogue, intent synthesis, and context orchestration.",
         default_model="qwen2.5:14b",
-        status="active"
+        status="active",
     ),
     AgentDefinition(
         id=AgentType.CODING.value,
@@ -44,7 +46,7 @@ CORE_ACTIVE_AGENTS: list[AgentDefinition] = [
         domain="Software Architecture & Syntax",
         blurb="Full-stack code generation, refactoring, and sandboxed test execution.",
         default_model="qwen2.5-coder-abliterated:14b",
-        status="active"
+        status="active",
     ),
     AgentDefinition(
         id=AgentType.DOCUMENT.value,
@@ -54,7 +56,7 @@ CORE_ACTIVE_AGENTS: list[AgentDefinition] = [
         domain="Document Synthesis & Text Extraction",
         blurb="Academic papers, multi-page PDFs, structured reports, and briefs.",
         default_model="phi4:14b",
-        status="active"
+        status="active",
     ),
     AgentDefinition(
         id=AgentType.AUTOMATION.value,
@@ -64,7 +66,7 @@ CORE_ACTIVE_AGENTS: list[AgentDefinition] = [
         domain="Desktop RPA & System Utilities",
         blurb="Deterministic OS automation, window navigation, and background task queues.",
         default_model="mistral-nemo:12b",
-        status="active"
+        status="active",
     ),
     AgentDefinition(
         id=AgentType.REMINDER.value,
@@ -74,7 +76,7 @@ CORE_ACTIVE_AGENTS: list[AgentDefinition] = [
         domain="Time, Habits & Calendar",
         blurb="Calendar synchronization, contextual nudges, and commitment tracking.",
         default_model="qwen2.5:14b",
-        status="active"
+        status="active",
     ),
     AgentDefinition(
         id=AgentType.RESEARCH.value,
@@ -84,7 +86,7 @@ CORE_ACTIVE_AGENTS: list[AgentDefinition] = [
         domain="Epistemic Research & Science",
         blurb="Multi-turn deep research loops, hypothesis verification, and literature synthesis.",
         default_model="deepseek-r1:14b",
-        status="active"
+        status="active",
     ),
     AgentDefinition(
         id=AgentType.VISION.value,
@@ -94,7 +96,7 @@ CORE_ACTIVE_AGENTS: list[AgentDefinition] = [
         domain="Visual Perception & Screen OCR",
         blurb="Multi-modal visual analysis, desktop screenshot OCR, and bounding box UI parsing.",
         default_model="qwen2.5-vl:3b",
-        status="active"
+        status="active",
     ),
     AgentDefinition(
         id=AgentType.IMAGE.value,
@@ -104,7 +106,7 @@ CORE_ACTIVE_AGENTS: list[AgentDefinition] = [
         domain="Neural Image Generation",
         blurb="Offline local 1-step diffusion image generation studio.",
         default_model="sd_turbo",
-        status="active"
+        status="active",
     ),
     AgentDefinition(
         id=AgentType.WEB_SEARCH.value,
@@ -114,7 +116,7 @@ CORE_ACTIVE_AGENTS: list[AgentDefinition] = [
         domain="Private Metasearch & Retrieval",
         blurb="Local SearXNG-backed privacy-preserving internet metasearch and HTML fact condensation.",
         default_model="qwen2.5:14b",
-        status="active"
+        status="active",
     ),
     AgentDefinition(
         id=AgentType.CAMPAIGN_INTELLIGENCE.value,
@@ -124,7 +126,7 @@ CORE_ACTIVE_AGENTS: list[AgentDefinition] = [
         domain="Ad-Tech & Anomaly Detection",
         blurb="Ad campaign telemetry analysis, conversion response modeling, and budget optimization.",
         default_model="deepseek-r1:14b",
-        status="active"
+        status="active",
     ),
     AgentDefinition(
         id=AgentType.PLANNER.value,
@@ -134,7 +136,7 @@ CORE_ACTIVE_AGENTS: list[AgentDefinition] = [
         domain="Strategic DAG Planning",
         blurb="Complex instruction decomposition, task graph construction, and multi-agent DAG coordination.",
         default_model="deepseek-r1:14b",
-        status="active"
+        status="active",
     ),
     AgentDefinition(
         id=AgentType.GUARDIAN.value,
@@ -144,7 +146,7 @@ CORE_ACTIVE_AGENTS: list[AgentDefinition] = [
         domain="Safety & Security Gatekeeper",
         blurb="Continuous friction scoring, action reversibility analysis, and safety boundary enforcement.",
         default_model="qwen2.5:1.5b",
-        status="active"
+        status="active",
     ),
 ]
 
@@ -157,7 +159,7 @@ ROADMAP_PLANNED_AGENTS: list[AgentDefinition] = [
         domain="Behavioral & Habit Analysis",
         blurb="Circadian rhythms, fatigue modeling, and user behavioral preference optimization.",
         default_model="planned:qwen2.5:14b",
-        status="planned"
+        status="planned",
     ),
     AgentDefinition(
         id="nutrition",
@@ -167,7 +169,7 @@ ROADMAP_PLANNED_AGENTS: list[AgentDefinition] = [
         domain="Biometric & Nutrition Telemetry",
         blurb="Biometric intake tracking, meal scheduling, and cognitive health correlations.",
         default_model="planned:smollm2:1.7b",
-        status="planned"
+        status="planned",
     ),
     AgentDefinition(
         id="evaluator",
@@ -177,7 +179,7 @@ ROADMAP_PLANNED_AGENTS: list[AgentDefinition] = [
         domain="LLM-as-a-Judge Evaluation",
         blurb="Autonomous hallucination verification, rubric scoring, and synthetic output judging.",
         default_model="planned:deepseek-r1:14b",
-        status="planned"
+        status="planned",
     ),
     AgentDefinition(
         id="orchestrator",
@@ -187,7 +189,7 @@ ROADMAP_PLANNED_AGENTS: list[AgentDefinition] = [
         domain="Autonomous Swarm Orchestrator",
         blurb="High-density dynamic subagent swarming and consensus aggregation.",
         default_model="planned:qwen2.5:14b",
-        status="planned"
+        status="planned",
     ),
     AgentDefinition(
         id="voice",
@@ -197,17 +199,20 @@ ROADMAP_PLANNED_AGENTS: list[AgentDefinition] = [
         domain="Full-Duplex Speech & Audio",
         blurb="Sub-300ms bidirectional voice conversation with barge-in detection.",
         default_model="planned:kokoro+whisper",
-        status="planned"
+        status="planned",
     ),
 ]
 
 ALL_AGENTS: list[AgentDefinition] = CORE_ACTIVE_AGENTS + ROADMAP_PLANNED_AGENTS
 
+
 def get_active_agent_count() -> int:
     return len(CORE_ACTIVE_AGENTS)
 
+
 def get_planned_agent_count() -> int:
     return len(ROADMAP_PLANNED_AGENTS)
+
 
 def get_model_pool_count() -> int:
     return len(ModelPoolTier)

@@ -5,9 +5,9 @@ from collections.abc import Callable, Coroutine
 from dataclasses import dataclass
 from typing import Any
 
-from app.ai.tools.registry import tool_registry
 import app.ai.tools.builtin  # noqa: F401 - Ensure builtin tools are registered
-from app.core.guardian import DisagreementLevel, GuardianVerdict, guardian_engine
+from app.ai.tools.registry import tool_registry
+from app.core.guardian import GuardianVerdict, guardian_engine
 from app.core.logger import logger
 
 
@@ -147,6 +147,7 @@ class ToolExecutor:
 
         # Zero-Trust Tool Authorization Policy Gate
         from app.core.security.tool_policy import tool_authorization_policy
+
         is_authorized, auth_err = tool_authorization_policy.authorize_tool_call(tool, arguments, context)
         if not is_authorized:
             elapsed_ms = (time.perf_counter() - start_time) * 1000.0

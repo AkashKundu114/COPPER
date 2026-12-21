@@ -9,9 +9,9 @@ Implements Stage 9 Scalability Architecture:
 from __future__ import annotations
 
 import time
-from dataclasses import dataclass, field
+from dataclasses import dataclass
 from enum import IntEnum
-from typing import Any, Optional
+from typing import Any
 
 
 class WorkloadPriority(IntEnum):
@@ -42,8 +42,8 @@ class LoadSheddingDecision:
 class AdaptiveLoadShedder:
     """Manages active load shedding based on queue sojourn latency thresholds."""
 
-    DEFAULT_TARGET_SOJOURN_MS = 100.0   # Target maximum queue wait time
-    DEFAULT_INTERVAL_MS = 500.0         # CoDel evaluation interval
+    DEFAULT_TARGET_SOJOURN_MS = 100.0  # Target maximum queue wait time
+    DEFAULT_INTERVAL_MS = 500.0  # CoDel evaluation interval
 
     def __init__(
         self,
@@ -65,7 +65,7 @@ class AdaptiveLoadShedder:
         )
         self._queue.append(task)
 
-    def evaluate_admission(self) -> Optional[LoadSheddingDecision]:
+    def evaluate_admission(self) -> LoadSheddingDecision | None:
         """Examine the head of the queue using CoDel sojourn metrics and decide admission or shedding."""
         if not self._queue:
             return None
@@ -90,7 +90,10 @@ class AdaptiveLoadShedder:
         queue_bloat = len(self._queue) > self.max_queue_depth * 0.7
         sojourn_breached = sojourn_ms > self.target_sojourn_ms
 
-        if (queue_bloat or sojourn_breached) and task.priority in [WorkloadPriority.BACKGROUND, WorkloadPriority.SPECULATIVE]:
+        if (queue_bloat or sojourn_breached) and task.priority in [
+            WorkloadPriority.BACKGROUND,
+            WorkloadPriority.SPECULATIVE,
+        ]:
             self._shedded_tasks_count += 1
             return LoadSheddingDecision(
                 task_id=task.task_id,

@@ -21,6 +21,7 @@ def _sanitize_git_ref(ref: str) -> str:
         raise ValueError(f"Invalid git reference format: {clean}")
     return clean
 
+
 DATA_DIR = Path(__file__).resolve().parent.parent.parent.parent / "data"
 os.makedirs(DATA_DIR, exist_ok=True)
 WATCHED_REPOS_FILE = DATA_DIR / "watched_repos.json"

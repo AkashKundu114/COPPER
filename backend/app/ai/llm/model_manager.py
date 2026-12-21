@@ -149,7 +149,9 @@ class ModelManager:
     def resolve_model_alias(self, alias: str) -> tuple[str, str]:
         """Resolves a user-friendly alias, size, or model family to an Ollama model tag and readable tier name."""
         clean = alias.strip().lower()
-        if any(w in clean for w in ["mini", "small", "smaller", "tiny", "1b", "1.5b", "lightweight", "fast", "instant"]):
+        if any(
+            w in clean for w in ["mini", "small", "smaller", "tiny", "1b", "1.5b", "lightweight", "fast", "instant"]
+        ):
             return self.get_mini_model(), "Mini (1.5B Reflex Tier)"
         if any(w in clean for w in ["3b", "coder-micro", "shell"]):
             return "qwen2.5-coder:3b", "FORGE / WARDEN (~3B Code & Shell Tier)"

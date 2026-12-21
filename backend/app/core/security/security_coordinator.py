@@ -11,9 +11,9 @@ import time
 from dataclasses import dataclass, field
 from typing import Any
 
-from app.core.data_firewall import FirewallResult, classify_and_redact, redact
+from app.core.data_firewall import FirewallResult, classify_and_redact
 from app.core.logger import logger
-from app.core.security.access_control import ABACContext, AccessController, Permission, Role, access_controller
+from app.core.security.access_control import ABACContext, Permission, access_controller
 from app.core.security.agent_token import agent_token_service
 from app.core.security.auth import Principal, PrincipalType
 from app.core.security.rate_limiter import rate_limiter
@@ -68,7 +68,9 @@ class SecurityEnforcementCoordinator:
         """
         # Step 1: Token verification
         if not context.token or len(context.token.strip()) < 8:
-            logger.warning(f"[SecurityCoordinator] Authentication failed for user={context.user_id}: missing/empty token")
+            logger.warning(
+                f"[SecurityCoordinator] Authentication failed for user={context.user_id}: missing/empty token"
+            )
             return SecurityVerificationResult(
                 is_allowed=False,
                 status_code=401,

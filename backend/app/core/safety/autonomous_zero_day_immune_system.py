@@ -11,8 +11,7 @@ from __future__ import annotations
 import re
 import secrets
 import time
-from dataclasses import dataclass, field
-from typing import Optional
+from dataclasses import dataclass
 
 
 @dataclass
@@ -28,7 +27,7 @@ class ImmuneAntibody:
 @dataclass
 class ImmuneDefenseReport:
     payload_intercepted: bool
-    matched_antibody_id: Optional[str]
+    matched_antibody_id: str | None
     threat_neutralized: bool
     quarantine_summary: str
 

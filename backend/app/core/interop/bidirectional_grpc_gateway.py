@@ -8,12 +8,10 @@ Implements Stage 10 Interoperability & Integration Architecture:
 
 from __future__ import annotations
 
-import asyncio
-import json
 import struct
-from dataclasses import dataclass, field
+from collections.abc import Awaitable, Callable
+from dataclasses import dataclass
 from enum import IntEnum
-from typing import Any, Callable, Awaitable, Optional
 
 
 class FrameType(IntEnum):
@@ -53,7 +51,7 @@ class BidirectionalGRPCGateway:
             raise ValueError("Frame too short to contain valid header")
 
         length, flags, frame_type_val, stream_id = struct.unpack(">IHBI", raw_bytes[:11])
-        payload = raw_bytes[11: 11 + length]
+        payload = raw_bytes[11 : 11 + length]
 
         return MultiplexedFrame(
             stream_id=stream_id,
@@ -62,9 +60,7 @@ class BidirectionalGRPCGateway:
             flags=flags,
         )
 
-    def register_stream_handler(
-        self, stream_id: int, handler: Callable[[MultiplexedFrame], Awaitable[None]]
-    ) -> None:
+    def register_stream_handler(self, stream_id: int, handler: Callable[[MultiplexedFrame], Awaitable[None]]) -> None:
         self._stream_handlers[stream_id] = handler
         self._active_streams.add(stream_id)
 

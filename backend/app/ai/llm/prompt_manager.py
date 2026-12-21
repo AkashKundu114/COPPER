@@ -80,7 +80,9 @@ def load_applied_patches_from_db():
         pass
 
 
-def get_system_prompt(agent_type: AgentType, memory_context: str = "", self_context: str = "", model_name: str = "") -> str:
+def get_system_prompt(
+    agent_type: AgentType, memory_context: str = "", self_context: str = "", model_name: str = ""
+) -> str:
     ctx_snippet = f"\nUser Epistemic Context:\n{memory_context}" if memory_context else ""
     self_snippet = self_context if self_context else "No self-model entries yet."
     model_snippet = (

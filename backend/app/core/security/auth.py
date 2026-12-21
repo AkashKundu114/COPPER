@@ -11,15 +11,13 @@ import os
 import secrets
 import stat
 from dataclasses import dataclass, field
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from enum import Enum
 from pathlib import Path
 from typing import Any
 
 from fastapi import HTTPException, Request, Security, status
 from fastapi.security import HTTPAuthorizationCredentials, HTTPBearer
-from starlette.middleware.base import BaseHTTPMiddleware
-from starlette.responses import JSONResponse, Response
 
 from app.core.config import settings
 from app.core.logger import logger
@@ -44,7 +42,7 @@ class Principal:
     principal_type: PrincipalType
     role: str
     scopes: set[str] = field(default_factory=set)
-    created_at: datetime = field(default_factory=lambda: datetime.now(timezone.utc))
+    created_at: datetime = field(default_factory=lambda: datetime.now(UTC))
     metadata: dict[str, Any] = field(default_factory=dict)
 
     @property
@@ -54,7 +52,7 @@ class Principal:
 
 class KeyManager:
     """Manages the host-local cryptographic root key for operator access.
-    
+
     Generates a cryptographically strong 256-bit entropy key stored in a local
     file with restricted file permissions (0600 on POSIX).
     """
@@ -80,7 +78,7 @@ class KeyManager:
 
         if self.key_path.exists():
             try:
-                with open(self.key_path, "r", encoding="utf-8") as f:
+                with open(self.key_path, encoding="utf-8") as f:
                     key = f.read().strip()
                 if len(key) >= 32:
                     self._master_key = key
@@ -123,7 +121,7 @@ def authenticate_request(
     credentials: HTTPAuthorizationCredentials | None = Security(_bearer_security),
 ) -> Principal:
     """FastAPI dependency to authenticate and resolve the current Principal.
-    
+
     Zero-Trust enforcement:
     1. Checks X-API-Key header against KeyManager.
     2. Checks Authorization: Bearer <token> against KeyManager.

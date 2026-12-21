@@ -11,6 +11,7 @@ from app.core.config import NetworkMode, settings
 
 class NetworkEgressForbiddenError(RuntimeError):
     """Raised when external network egress is attempted in OFFLINE_AIRGAP or unauthorized mode."""
+
     pass
 
 
@@ -22,6 +23,8 @@ def get_current_network_mode() -> NetworkMode:
         except ValueError:
             return NetworkMode.USER_AUTHORIZED_EGRESS
     return mode
+
+
 from app.core.data_firewall import redact
 from app.core.logger import logger
 
@@ -283,6 +286,7 @@ async def web_fetch(url: str, extract: str = "text") -> dict[str, Any]:
         }
 
     from app.core.security.network_policy import network_security_policy
+
     if getattr(settings, "SSRF_PROTECTION_ENABLED", True):
         try:
             clean_url = network_security_policy.validate_url(clean_url)

@@ -12,8 +12,8 @@ except ImportError:
     DefusedET = None
 
 from app.ai.tools.builtin.web_tools import NetworkEgressForbiddenError, get_current_network_mode
-from app.core.config import NetworkMode
 from app.ai.tools.registry import tool_registry
+from app.core.config import NetworkMode
 from app.core.logger import logger
 
 

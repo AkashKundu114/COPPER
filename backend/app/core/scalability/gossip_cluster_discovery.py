@@ -12,7 +12,6 @@ import random
 import time
 from dataclasses import dataclass, field
 from enum import Enum
-from typing import Optional
 
 
 class NodeStatus(str, Enum):
@@ -70,7 +69,7 @@ class GossipClusterDiscovery:
             )
         }
 
-    def register_peer(self, node_id: str, host: str, port: int, metadata: Optional[dict[str, str]] = None) -> None:
+    def register_peer(self, node_id: str, host: str, port: int, metadata: dict[str, str] | None = None) -> None:
         """Register or update a peer node in the local membership view."""
         self._members[node_id] = PeerNodeDescriptor(
             node_id=node_id,
@@ -162,6 +161,8 @@ class GossipClusterDiscovery:
 
     def select_random_gossip_targets(self, fanout: int = 3) -> list[PeerNodeDescriptor]:
         """Select a random subset of alive peers to gossip with."""
-        candidates = [n for n in self._members.values() if n.node_id != self.local_node_id and n.status != NodeStatus.DEAD]
+        candidates = [
+            n for n in self._members.values() if n.node_id != self.local_node_id and n.status != NodeStatus.DEAD
+        ]
         count = min(fanout, len(candidates))
         return random.sample(candidates, count) if count > 0 else []

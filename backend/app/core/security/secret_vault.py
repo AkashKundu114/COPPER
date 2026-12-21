@@ -9,10 +9,10 @@ from __future__ import annotations
 
 import re
 from dataclasses import dataclass, field
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from typing import Any
 
-from app.core.data_firewall import DataClass, _PATTERNS
+from app.core.data_firewall import _PATTERNS, DataClass
 from app.core.logger import logger
 
 
@@ -20,14 +20,14 @@ from app.core.logger import logger
 class SecretItem:
     key: str
     description: str
-    created_at: datetime = field(default_factory=lambda: datetime.now(timezone.utc))
+    created_at: datetime = field(default_factory=lambda: datetime.now(UTC))
     last_accessed_at: datetime | None = None
     access_count: int = 0
 
 
 class SecretVault:
     """Provides secure, segregated secret storage in memory.
-    
+
     Dynamically registers all stored secret values with DataFirewall regex
     filters to guarantee automatic masking if any component attempts serialization.
     """
@@ -59,7 +59,7 @@ class SecretVault:
         clean_key = key.strip()
         if clean_key in self._secrets:
             meta = self._metadata[clean_key]
-            meta.last_accessed_at = datetime.now(timezone.utc)
+            meta.last_accessed_at = datetime.now(UTC)
             meta.access_count += 1
             return self._secrets[clean_key]
         return None

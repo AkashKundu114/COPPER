@@ -18,21 +18,33 @@ Unifies all 12 Stage 12 architectural subsystems into the sovereign pinnacle pla
 from __future__ import annotations
 
 import time
-from dataclasses import dataclass, field
-from typing import Any, Optional
+from dataclasses import dataclass
+from typing import Any
 
-from app.core.security.threshold_cryptosystem_manager import ThresholdCryptosystemManager, KeyShare
-from app.core.observability.predictive_capacity_forecaster import PredictiveCapacityForecaster, CapacityForecast
-from app.core.resilience.autonomous_disaster_failback_engine import AutonomousDisasterFailbackEngine, DisasterFailbackReport
-from app.core.privacy.federated_differential_privacy_aggregator import FederatedDifferentialPrivacyAggregator, FederatedRoundResult
-from app.core.safety.autonomous_alignment_sentinel import AutonomousAlignmentSentinel, AlignmentScanResult
-from app.ai.dynamic_vram_compactor import DynamicVRAMCompactor, CompactionResult
-from app.core.scalability.cross_cluster_federation_router import CrossClusterFederationRouter, CrossClusterRoutingDecision
-from app.core.interop.universal_plugin_bridge import UniversalPluginBridge, SandboxedPluginManifest, PluginRuntimeType
-from app.core.configuration.autonomous_canary_verifier import AutonomousCanaryVerifier, CanaryTrafficMetrics, CanaryDecision
-from app.core.audit.worm_immutable_storage_vault import WORMImmutableStorageVault, WORMRecord
-from app.core.governance.architectural_fitness_function_evaluator import ArchitecturalFitnessFunctionEvaluator, FitnessEvaluationReport
+from app.ai.dynamic_vram_compactor import DynamicVRAMCompactor
+from app.core.audit.worm_immutable_storage_vault import WORMImmutableStorageVault
+from app.core.configuration.autonomous_canary_verifier import (
+    AutonomousCanaryVerifier,
+    CanaryDecision,
+    CanaryTrafficMetrics,
+)
 from app.core.finops.autonomous_finops_arbitrageur import AutonomousFinOpsArbitrageur, WorkloadUrgency
+from app.core.governance.architectural_fitness_function_evaluator import (
+    ArchitecturalFitnessFunctionEvaluator,
+)
+from app.core.interop.universal_plugin_bridge import PluginRuntimeType, SandboxedPluginManifest, UniversalPluginBridge
+from app.core.observability.predictive_capacity_forecaster import PredictiveCapacityForecaster
+from app.core.privacy.federated_differential_privacy_aggregator import (
+    FederatedDifferentialPrivacyAggregator,
+)
+from app.core.resilience.autonomous_disaster_failback_engine import (
+    AutonomousDisasterFailbackEngine,
+)
+from app.core.safety.autonomous_alignment_sentinel import AutonomousAlignmentSentinel
+from app.core.scalability.cross_cluster_federation_router import (
+    CrossClusterFederationRouter,
+)
+from app.core.security.threshold_cryptosystem_manager import ThresholdCryptosystemManager
 
 
 @dataclass
@@ -92,7 +104,7 @@ class AutonomousStage12Pinnacle:
         secret_val = 9876543210123456789
         shares = self.threshold_crypto.split_secret(secret_val)
         reconstructed = self.threshold_crypto.reconstruct_secret(shares[:3])
-        threshold_ok = (reconstructed == secret_val)
+        threshold_ok = reconstructed == secret_val
 
         # 2. Predictive Capacity Forecasting
         for v in [4.5, 4.8, 5.1, 5.3]:
@@ -128,6 +140,7 @@ class AutonomousStage12Pinnacle:
             timeout_seconds=5.0,
             exposed_tools=["compute_vector_dot"],
         )
+
         async def mock_handler(args: dict[str, Any]) -> dict[str, Any]:
             return {"result": 42.0}
 
@@ -137,10 +150,14 @@ class AutonomousStage12Pinnacle:
         # 9. Autonomous Canary Verifier
         base_m = CanaryTrafficMetrics(sample_count=100, error_count=0, p99_latency_ms=50.0, avg_vram_gb=4.5)
         can_m = CanaryTrafficMetrics(sample_count=100, error_count=0, p99_latency_ms=52.0, avg_vram_gb=4.6)
-        canary_rep = self.canary_verifier.evaluate_canary_step(current_traffic_percent=25.0, baseline_metrics=base_m, canary_metrics=can_m)
+        canary_rep = self.canary_verifier.evaluate_canary_step(
+            current_traffic_percent=25.0, baseline_metrics=base_m, canary_metrics=can_m
+        )
 
         # 10. WORM Storage Vault
-        worm_rec = self.worm_vault.store_record("audit-s12-001", {"audit": "pinnacle_passed"}, retention_seconds=86400.0)
+        worm_rec = self.worm_vault.store_record(
+            "audit-s12-001", {"audit": "pinnacle_passed"}, retention_seconds=86400.0
+        )
 
         # 11. Architectural Fitness Functions
         imports_graph = {

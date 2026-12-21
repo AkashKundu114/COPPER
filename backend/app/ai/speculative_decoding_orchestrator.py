@@ -8,9 +8,8 @@ Implements Stage 11 Performance & Optimization Architecture:
 
 from __future__ import annotations
 
-import time
-from dataclasses import dataclass, field
-from typing import Any, Optional
+from dataclasses import dataclass
+from typing import Any
 
 
 @dataclass
@@ -49,9 +48,7 @@ class SpeculativeDecodingOrchestrator:
     ) -> SpeculativeBatchResult:
         """Simulate speculative proposal by draft model and parallel verification by target model."""
         if not self.within_8gb_hardware_cap:
-            raise RuntimeError(
-                f"Combined VRAM ({self.combined_vram_gb} GB) exceeds strict 8.0 GB limit!"
-            )
+            raise RuntimeError(f"Combined VRAM ({self.combined_vram_gb} GB) exceeds strict 8.0 GB limit!")
 
         # Draft model proposes k speculative tokens quickly
         draft_tokens = [100 + i for i in range(speculative_lookahead_k)]

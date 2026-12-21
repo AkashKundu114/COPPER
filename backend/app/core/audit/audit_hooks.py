@@ -11,7 +11,6 @@ from typing import Any
 from app.core.audit.audit_event import AuditCategory, AuditEvent, AuditOutcome
 from app.core.audit.audit_service import audit_service
 from app.core.data_firewall import redact
-from app.core.logger import logger
 
 
 class AuditHookInterceptor:

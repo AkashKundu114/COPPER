@@ -8,8 +8,7 @@ from __future__ import annotations
 
 import hashlib
 import time
-from dataclasses import asdict, dataclass, field
-from pathlib import Path
+from dataclasses import asdict, dataclass
 from typing import Any
 
 from app.core.governance.contract_verifier import ArchitecturalContractVerifier, contract_verifier
@@ -50,6 +49,7 @@ class ADRComplianceValidator:
 
         # ADR-0001: Local-First & 8.0 GB Hardware Limit
         from app.ai.llm.quantization_vram import quantization_vram_estimator
+
         fp = quantization_vram_estimator.estimate_vram("qwen2.5:1.5b")
         adr1_ok = fp.total_vram_gb <= 8.0
         results.append(
@@ -63,6 +63,7 @@ class ADRComplianceValidator:
 
         # ADR-0002: Zero-Trust Tool Gating
         from app.core.safety.action_classifier import action_safety_classifier
+
         clf = action_safety_classifier.classify_tool_call("terminal_execute", {"cmd": "rm -rf /"})
         adr2_ok = clf.is_blocked
         results.append(
@@ -76,6 +77,7 @@ class ADRComplianceValidator:
 
         # ADR-0003: Unified Data Governance & Verifiable Erasure
         from app.core.privacy.governance_manager import data_governance_manager
+
         h = data_governance_manager.compute_verification_hash("rec_1", "2026-11-10T00:00:00Z", {"m": 1})
         adr3_ok = len(h) == 64
         results.append(
@@ -88,8 +90,9 @@ class ADRComplianceValidator:
         )
 
         # ADR-0004: Cryptographic Append-Only Audit Logging
-        from app.core.audit.audit_event import AuditEvent, AuditCategory, AuditOutcome
-        ev = AuditEvent(0, AuditCategory.CONFIG_CHANGED, "root", "init", "audit", AuditOutcome.SUCCESS, "0"*64)
+        from app.core.audit.audit_event import AuditCategory, AuditEvent, AuditOutcome
+
+        ev = AuditEvent(0, AuditCategory.CONFIG_CHANGED, "root", "init", "audit", AuditOutcome.SUCCESS, "0" * 64)
         ev.seal()
         adr4_ok = len(ev.entry_hash) == 64
         results.append(
@@ -116,6 +119,7 @@ class ADRComplianceValidator:
 
         # ADR-0006: Extensible Model & Storage Adapters
         from app.core.interop.tool_contract import ToolContractWrapper
+
         adr6_ok = hasattr(ToolContractWrapper, "execute_contract")
         results.append(
             ADRCheckResult(
@@ -142,9 +146,7 @@ class ADRComplianceValidator:
             signature=sig,
         )
 
-        logger.info(
-            f"[ADRComplianceValidator] ADR Audit completed: {compliant_count}/{len(results)} compliant."
-        )
+        logger.info(f"[ADRComplianceValidator] ADR Audit completed: {compliant_count}/{len(results)} compliant.")
         return report
 
 

@@ -11,7 +11,7 @@ from __future__ import annotations
 import hashlib
 import time
 from dataclasses import dataclass, field
-from typing import Any, Optional
+from typing import Any
 
 
 @dataclass
@@ -29,10 +29,8 @@ class ShardedWALPartitioner:
 
     def __init__(self, shard_count: int = 4) -> None:
         self.shard_count = shard_count
-        self._shard_stores: dict[int, dict[str, dict[str, Any]]] = {
-            i: {} for i in range(shard_count)
-        }
-        self._write_counters: dict[int, int] = {i: 0 for i in range(shard_count)}
+        self._shard_stores: dict[int, dict[str, dict[str, Any]]] = {i: {} for i in range(shard_count)}
+        self._write_counters: dict[int, int] = dict.fromkeys(range(shard_count), 0)
 
     def get_shard_id(self, key: str) -> int:
         """Deterministically map key to shard index."""
@@ -53,7 +51,7 @@ class ShardedWALPartitioner:
             data=data,
         )
 
-    def read_record(self, key: str) -> Optional[dict[str, Any]]:
+    def read_record(self, key: str) -> dict[str, Any] | None:
         """Direct read directly to the correct shard."""
         shard_id = self.get_shard_id(key)
         return self._shard_stores[shard_id].get(key)

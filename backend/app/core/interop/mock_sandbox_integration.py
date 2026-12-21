@@ -7,13 +7,11 @@ payload schema conformance, and failover handling without live network access.
 
 from __future__ import annotations
 
-import asyncio
 import hashlib
 import time
-from dataclasses import asdict, dataclass, field
+from dataclasses import asdict, dataclass
 from typing import Any
 
-from app.core.interop.errors import COPPERErrorResponse, ErrorCode
 from app.core.logger import logger
 
 
@@ -50,9 +48,8 @@ class MockIntegrationSandbox:
         # 1. Test MCP JSON-RPC 2.0 Adapter contract
         t0 = time.perf_counter()
         from app.core.interop.mcp_adapter import mcp_adapter
-        res_mcp = await mcp_adapter.handle_json_rpc(
-            {"jsonrpc": "2.0", "id": "test_01", "method": "ping"}
-        )
+
+        res_mcp = await mcp_adapter.handle_json_rpc({"jsonrpc": "2.0", "id": "test_01", "method": "ping"})
         mcp_ms = (time.perf_counter() - t0) * 1000.0
         results.append(
             MockAdapterTestResult(
@@ -66,9 +63,7 @@ class MockIntegrationSandbox:
 
         # 2. Test MCP Tools List contract
         t1 = time.perf_counter()
-        res_tools = await mcp_adapter.handle_json_rpc(
-            {"jsonrpc": "2.0", "id": "test_02", "method": "tools/list"}
-        )
+        res_tools = await mcp_adapter.handle_json_rpc({"jsonrpc": "2.0", "id": "test_02", "method": "tools/list"})
         tools_ms = (time.perf_counter() - t1) * 1000.0
         results.append(
             MockAdapterTestResult(
@@ -83,6 +78,7 @@ class MockIntegrationSandbox:
         # 3. Test REST Gateway Deprecation Handling
         t2 = time.perf_counter()
         from app.core.interop.integration_gateway import integration_gateway
+
         res_rest = await integration_gateway.dispatch_rest(
             endpoint_path="/api/v1/mock_probe",
             method="POST",

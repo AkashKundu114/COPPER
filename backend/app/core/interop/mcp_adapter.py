@@ -11,7 +11,6 @@ from typing import Any
 
 from app.ai.tools.registry import tool_registry
 from app.core.interop.tool_contract import tool_contract_wrapper
-from app.core.logger import logger
 
 
 class MCPAdapter:
@@ -103,7 +102,9 @@ class MCPAdapter:
                 "content": [
                     {
                         "type": "text",
-                        "text": json.dumps(res.output, default=str) if isinstance(res.output, (dict, list)) else str(res.output),
+                        "text": json.dumps(res.output, default=str)
+                        if isinstance(res.output, (dict, list))
+                        else str(res.output),
                     }
                 ],
                 "isError": False,

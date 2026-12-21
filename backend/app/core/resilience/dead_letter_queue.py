@@ -67,9 +67,7 @@ class DeadLetterQueue:
         with open(self.file_path, "a", encoding="utf-8") as f:
             f.write(record.to_json_line())
 
-        logger.warning(
-            f"[DLQ] Enqueued poisoned/unrecoverable task {task_id} from {origin_service}: {failure_reason}"
-        )
+        logger.warning(f"[DLQ] Enqueued poisoned/unrecoverable task {task_id} from {origin_service}: {failure_reason}")
         return record
 
     def list_records(self, include_replayed: bool = False, limit: int = 100) -> list[DLQRecord]:
@@ -77,7 +75,7 @@ class DeadLetterQueue:
             return []
 
         records = []
-        with open(self.file_path, "r", encoding="utf-8") as f:
+        with open(self.file_path, encoding="utf-8") as f:
             for line in f:
                 line = line.strip()
                 if not line:
@@ -97,7 +95,7 @@ class DeadLetterQueue:
 
         all_records = []
         found = False
-        with open(self.file_path, "r", encoding="utf-8") as f:
+        with open(self.file_path, encoding="utf-8") as f:
             for line in f:
                 line = line.strip()
                 if not line:
@@ -124,7 +122,7 @@ class DeadLetterQueue:
 
         active = []
         purged = 0
-        with open(self.file_path, "r", encoding="utf-8") as f:
+        with open(self.file_path, encoding="utf-8") as f:
             for line in f:
                 line = line.strip()
                 if not line:

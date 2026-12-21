@@ -9,8 +9,7 @@ from __future__ import annotations
 
 import hashlib
 import time
-from dataclasses import asdict, dataclass, field
-from pathlib import Path
+from dataclasses import asdict, dataclass
 from typing import Any
 
 from app.core.governance.contract_verifier import ArchitecturalContractVerifier, contract_verifier
@@ -107,8 +106,7 @@ class ArchitecturalFitnessEvaluator:
         )
 
         logger.info(
-            f"[ArchitecturalFitnessEvaluator] Fitness evaluation: Score={avg_score}%, "
-            f"Gates Passed={all_passed}"
+            f"[ArchitecturalFitnessEvaluator] Fitness evaluation: Score={avg_score}%, Gates Passed={all_passed}"
         )
         return report
 

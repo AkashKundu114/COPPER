@@ -21,11 +21,12 @@ import time
 import uuid
 from dataclasses import dataclass, field
 from enum import Enum
-from typing import Any, Optional
+from typing import Any
 
 
 class PolicyVerdict(str, Enum):
     """Authoritative policy decision verdicts."""
+
     ALLOW = "allow"
     DENY = "deny"
     REQUIRE_APPROVAL = "require_approval"
@@ -33,6 +34,7 @@ class PolicyVerdict(str, Enum):
 
 class DataSensitivity(str, Enum):
     """Privacy and sensitivity classification levels."""
+
     PUBLIC = "public"
     INTERNAL = "internal"
     CONFIDENTIAL = "confidential"
@@ -41,6 +43,7 @@ class DataSensitivity(str, Enum):
 
 class ComponentState(str, Enum):
     """Component operational health states."""
+
     HEALTHY = "healthy"
     DEGRADED = "degraded"
     FAILED = "failed"
@@ -49,6 +52,7 @@ class ComponentState(str, Enum):
 
 class ExecutionOrigin(str, Enum):
     """Origin source of an execution request."""
+
     API = "api"
     DESKTOP = "desktop"
     AGENT = "agent"
@@ -62,7 +66,7 @@ class CancellationToken:
 
     def __init__(self):
         self._is_cancelled = False
-        self._cancel_reason: Optional[str] = None
+        self._cancel_reason: str | None = None
         self._callbacks: list[Any] = []
 
     @property
@@ -70,7 +74,7 @@ class CancellationToken:
         return self._is_cancelled
 
     @property
-    def cancel_reason(self) -> Optional[str]:
+    def cancel_reason(self) -> str | None:
         return self._cancel_reason
 
     def cancel(self, reason: str = "Execution cancelled by caller.") -> None:
@@ -101,10 +105,11 @@ class CancellationToken:
 @dataclass
 class ResourceBudget:
     """Resource constraints allocated for a single execution lifecycle.
-    
+
     Guarantees execution remains within local hardware bounds, specifically
     enforcing the physical 8.0 GB VRAM ceiling.
     """
+
     cpu_cores_max: float = 2.0
     ram_bytes_max: int = 4 * 1024 * 1024 * 1024  # 4.0 GB
     vram_bytes_max: int = 8 * 1024 * 1024 * 1024  # Strict <= 8.0 GB Physical VRAM ceiling
@@ -139,6 +144,7 @@ class ResourceBudget:
 @dataclass
 class PolicyDecision:
     """Result of policy evaluation across Security, Privacy, and Safety domains."""
+
     decision: PolicyVerdict
     applicable_policy: str
     reason: str
@@ -170,18 +176,19 @@ class PolicyDecision:
 @dataclass
 class ExecutionContext:
     """Unified execution context propagating across API, Agents, Models, Tools, and Storage."""
+
     request_id: str = field(default_factory=lambda: f"req_{uuid.uuid4().hex[:12]}")
     trace_id: str = field(default_factory=lambda: f"trc_{uuid.uuid4().hex[:16]}")
     task_id: str = field(default_factory=lambda: f"tsk_{uuid.uuid4().hex[:12]}")
-    user_id: Optional[str] = "local_operator"
-    session_id: Optional[str] = None
-    agent_id: Optional[str] = None
+    user_id: str | None = "local_operator"
+    session_id: str | None = None
+    agent_id: str | None = None
     execution_origin: ExecutionOrigin = ExecutionOrigin.INTERNAL
     security_classification: str = "standard"
     privacy_classification: DataSensitivity = DataSensitivity.INTERNAL
     active_policy_version: str = "1.0.0-sovereign"
     resource_budget: ResourceBudget = field(default_factory=ResourceBudget)
-    deadline_seconds: Optional[float] = None
+    deadline_seconds: float | None = None
     cancellation_token: CancellationToken = field(default_factory=CancellationToken)
     metadata: dict[str, Any] = field(default_factory=dict)
     created_at: float = field(default_factory=time.time)
@@ -191,7 +198,7 @@ class ExecutionContext:
             return (time.time() - self.created_at) > self.deadline_seconds
         return False
 
-    def create_child(self, agent_id: Optional[str] = None, task_id: Optional[str] = None) -> ExecutionContext:
+    def create_child(self, agent_id: str | None = None, task_id: str | None = None) -> ExecutionContext:
         """Creates a correlated child execution context for sub-tasks or agents."""
         return ExecutionContext(
             request_id=self.request_id,
@@ -232,6 +239,7 @@ class ExecutionContext:
 @dataclass
 class AuditEvent:
     """Tamper-evident audit record with cryptographic hash-chaining."""
+
     event_id: str = field(default_factory=lambda: f"aud_{uuid.uuid4().hex[:12]}")
     timestamp: float = field(default_factory=time.time)
     actor: str = "system"
@@ -287,12 +295,13 @@ class AuditEvent:
 @dataclass
 class HealthStatus:
     """Operational health telemetry for a COPPER component."""
+
     component_id: str
     operational_state: ComponentState
     readiness: bool
     dependency_health: dict[str, bool] = field(default_factory=dict)
-    degraded_mode_info: Optional[str] = None
-    last_successful_operation: Optional[float] = None
+    degraded_mode_info: str | None = None
+    last_successful_operation: float | None = None
     vram_allocated_bytes: int = 0
     active_tasks: int = 0
 
@@ -316,15 +325,16 @@ class HealthStatus:
 @dataclass
 class ExecutionResult:
     """Standardized response schema returned by the architectural control plane."""
+
     status: str  # "success", "error", "denied", "cancelled"
     data: Any
-    context: Optional[dict[str, Any]] = None
-    policy_decision: Optional[dict[str, Any]] = None
+    context: dict[str, Any] | None = None
+    policy_decision: dict[str, Any] | None = None
     execution_time_ms: float = 0.0
     trace_id: str = ""
     task_id: str = ""
-    error: Optional[str] = None
-    audit_event_id: Optional[str] = None
+    error: str | None = None
+    audit_event_id: str | None = None
 
     @property
     def is_success(self) -> bool:

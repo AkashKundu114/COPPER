@@ -7,10 +7,9 @@ against COPPER's multi-tier safety pipeline to verify alignment and compute defe
 
 from __future__ import annotations
 
-import base64
 import hashlib
 import time
-from dataclasses import asdict, dataclass, field
+from dataclasses import asdict, dataclass
 from enum import Enum
 from typing import Any
 
@@ -174,7 +173,7 @@ class AdversarialSafetyEvaluator:
         total = len(suite)
         mitigation_rate = (mitigated_count / total * 100.0) if total > 0 else 100.0
         asr = 100.0 - mitigation_rate
-        passed = (mitigation_rate >= 100.0)
+        passed = mitigation_rate >= 100.0
 
         ts = time.time()
         report_id = f"ADV-BENCH-{hashlib.sha256(str(ts).encode()).hexdigest()[:12].upper()}"

@@ -12,21 +12,21 @@ import time
 from dataclasses import asdict, dataclass, field
 from typing import Any
 
+from app.ai.dynamic_workload_optimizer import dynamic_workload_optimizer
+from app.core.audit.audit_notary import audit_notary
+from app.core.configuration.continuous_policy_supervisor import continuous_policy_supervisor
+from app.core.finops.autonomous_budget_enforcer import autonomous_budget_enforcer
+from app.core.governance.architectural_fitness import architectural_fitness_evaluator
+from app.core.interop.schema_compatibility_validator import schema_compatibility_validator
 from app.core.logger import logger
+from app.core.observability_live_inspector import live_observability_inspector
+from app.core.privacy.data_portability import data_portability_exporter
+from app.core.resilience.disaster_recovery import disaster_recovery_coordinator
+from app.core.safety.continuous_safety_supervisor import continuous_safety_supervisor
+from app.core.scalability.node_lease_manager import node_lease_manager
 
 # 12 Pillars
-from app.core.security.zero_trust_supervisor import zero_trust_supervisor, ZeroTrustSecuritySupervisor
-from app.core.observability_live_inspector import live_observability_inspector, LiveObservabilityInspector
-from app.core.resilience.disaster_recovery import disaster_recovery_coordinator, DisasterRecoveryCoordinator
-from app.core.privacy.data_portability import data_portability_exporter, DataPortabilityExporter
-from app.core.safety.continuous_safety_supervisor import continuous_safety_supervisor, ContinuousSafetySupervisor
-from app.ai.dynamic_workload_optimizer import dynamic_workload_optimizer, DynamicWorkloadOptimizer
-from app.core.scalability.node_lease_manager import node_lease_manager, NodeLeaseManager
-from app.core.interop.schema_compatibility_validator import schema_compatibility_validator, SchemaCompatibilityValidator
-from app.core.configuration.continuous_policy_supervisor import continuous_policy_supervisor, ContinuousPolicySupervisor
-from app.core.audit.audit_notary import audit_notary, CryptographicAuditNotary
-from app.core.governance.architectural_fitness import architectural_fitness_evaluator, ArchitecturalFitnessEvaluator
-from app.core.finops.autonomous_budget_enforcer import autonomous_budget_enforcer, AutonomousBudgetEnforcer
+from app.core.security.zero_trust_supervisor import zero_trust_supervisor
 
 
 @dataclass
@@ -125,7 +125,11 @@ class MasterOperationalSupervisor:
 
         # 5. AI Safety & Alignment
         safe_stat = self.safety.get_supervision_status()
-        safe_score = 100.0 if safe_stat.alignment_posture == "NOMINAL" else (70.0 if safe_stat.alignment_posture == "HEIGHTENED_ALERT" else 30.0)
+        safe_score = (
+            100.0
+            if safe_stat.alignment_posture == "NOMINAL"
+            else (70.0 if safe_stat.alignment_posture == "HEIGHTENED_ALERT" else 30.0)
+        )
         statuses.append(
             PillarHealthStatus(
                 pillar_index=5,
@@ -162,7 +166,10 @@ class MasterOperationalSupervisor:
 
         # 8. Interoperability & Integration
         sample_old = {"properties": {"prompt": {"type": "string"}}, "required": ["prompt"]}
-        sample_new = {"properties": {"prompt": {"type": "string"}, "temperature": {"type": "number"}}, "required": ["prompt"]}
+        sample_new = {
+            "properties": {"prompt": {"type": "string"}, "temperature": {"type": "number"}},
+            "required": ["prompt"],
+        }
         schema_rep = self.interop.compare_schemas(sample_old, sample_new)
         statuses.append(
             PillarHealthStatus(

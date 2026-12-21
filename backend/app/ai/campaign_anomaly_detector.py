@@ -197,7 +197,9 @@ class CampaignAnomalyDetector:
         recent_window = min(len(sorted_metrics), max(1, hour + 1))
         today_metrics = sorted_metrics[-recent_window:]
         today_spend = sum(float(m.spend) for m in today_metrics)
-        avg_hourly_spend = float(np.mean([float(m.spend) for m in today_metrics])) if today_metrics else float(latest.spend)
+        avg_hourly_spend = (
+            float(np.mean([float(m.spend) for m in today_metrics])) if today_metrics else float(latest.spend)
+        )
 
         utilization_rate = today_spend / budget
         day_elapsed_ratio = (hour + 1) / 24.0

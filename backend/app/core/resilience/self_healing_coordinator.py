@@ -7,12 +7,12 @@ dead-letter queue routing, and self-healing degraded mode fallbacks.
 from __future__ import annotations
 
 import asyncio
-from typing import Any, Callable, Coroutine, TypeVar
+from collections.abc import Callable, Coroutine
+from typing import Any, TypeVar
 
 from app.core.logger import logger
 from app.core.resilience.backoff import calculate_backoff
 from app.core.resilience.circuit_breaker import (
-    CircuitBreaker,
     CircuitBreakerOpenError,
     CircuitBreakerRegistry,
     circuit_breaker_registry,
@@ -48,7 +48,7 @@ class SelfHealingCoordinator:
         payload: Any = None,
     ) -> tuple[T | None, bool, str | None]:
         """Executes a coroutine with circuit breaker, retries, fallback, and DLQ routing.
-        
+
         Returns:
             tuple of (result, succeeded, failure_reason)
         """
@@ -59,14 +59,12 @@ class SelfHealingCoordinator:
         try:
             await breaker.before_call()
         except CircuitBreakerOpenError as c_err:
-            logger.warning(
-                f"[SelfHealingCoordinator] Circuit '{service}' is OPEN. Rejecting immediate execution."
-            )
+            logger.warning(f"[SelfHealingCoordinator] Circuit '{service}' is OPEN. Rejecting immediate execution.")
             if fallback_fn:
                 logger.info(f"[SelfHealingCoordinator] Executing fallback for '{operation_name}'")
                 fallback_res = await fallback_fn()
                 return fallback_res, True, None
-            
+
             # Enqueue to DLQ
             self.dlq.enqueue(
                 task_id=task_id or f"failed_{operation_name}",
@@ -96,9 +94,7 @@ class SelfHealingCoordinator:
                     await asyncio.sleep(delay)
 
         # 3. All retries exhausted
-        logger.error(
-            f"[SelfHealingCoordinator] Exhausted {max_retries} attempts for '{operation_name}': {last_error}"
-        )
+        logger.error(f"[SelfHealingCoordinator] Exhausted {max_retries} attempts for '{operation_name}': {last_error}")
 
         if fallback_fn:
             logger.info(f"[SelfHealingCoordinator] Executing fallback after retries for '{operation_name}'")

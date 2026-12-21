@@ -8,15 +8,13 @@ Implements Stage 8 Zero-Trust Security Architecture:
 
 from __future__ import annotations
 
-import base64
 import hashlib
 import hmac
 import json
 import secrets
 import time
 from dataclasses import dataclass, field
-from datetime import datetime, timezone
-from typing import Any, Optional
+from typing import Any
 
 
 @dataclass
@@ -55,8 +53,8 @@ class EphemeralCertManager:
     def mint_ephemeral_cert(
         self,
         agent_id: str,
-        ttl_seconds: Optional[int] = None,
-        metadata: Optional[dict[str, Any]] = None,
+        ttl_seconds: int | None = None,
+        metadata: dict[str, Any] | None = None,
     ) -> EphemeralCertificate:
         """Mint a short-lived ephemeral certificate for an agent or node."""
         ttl = ttl_seconds if ttl_seconds is not None else self.default_ttl_seconds
@@ -132,6 +130,5 @@ class EphemeralCertManager:
     def get_active_certificates_count(self) -> int:
         now = time.time()
         return sum(
-            1 for c in self._issued_certs.values()
-            if c.expires_at > now and c.cert_id not in self._revoked_cert_ids
+            1 for c in self._issued_certs.values() if c.expires_at > now and c.cert_id not in self._revoked_cert_ids
         )

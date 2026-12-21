@@ -9,8 +9,8 @@ Implements Stage 13 Privacy & Data Governance Framework:
 from __future__ import annotations
 
 import random
-from dataclasses import dataclass, field
-from typing import Any, Optional
+from dataclasses import dataclass
+from typing import Any
 
 
 @dataclass
@@ -29,7 +29,7 @@ class ObliviousRAMSimulator:
     def __init__(self) -> None:
         self._position_map: dict[str, int] = {}  # block_id -> leaf_id
         self._stash: dict[str, ORAMBlock] = {}
-        self._tree_buckets: dict[int, list[ORAMBlock]] = {i: [] for i in range(2**(self.TREE_DEPTH + 1))}
+        self._tree_buckets: dict[int, list[ORAMBlock]] = {i: [] for i in range(2 ** (self.TREE_DEPTH + 1))}
         self._access_log: list[tuple[str, int]] = []  # (operation, leaf_accessed)
 
     def write_block(self, block_id: str, data: Any) -> int:
@@ -42,7 +42,7 @@ class ObliviousRAMSimulator:
         self._access_log.append(("WRITE", new_leaf))
         return new_leaf
 
-    def read_block(self, block_id: str) -> Optional[Any]:
+    def read_block(self, block_id: str) -> Any | None:
         """Read a block and remap its physical path to a fresh random leaf."""
         if block_id not in self._position_map:
             return None
@@ -69,6 +69,7 @@ class ObliviousRAMSimulator:
         total = len(self._access_log)
         # Shannon entropy over leaf accesses
         import math
+
         entropy = 0.0
         for c in counts:
             if c > 0:

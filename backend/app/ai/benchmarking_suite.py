@@ -10,7 +10,7 @@ from __future__ import annotations
 import asyncio
 import hashlib
 import time
-from dataclasses import asdict, dataclass, field
+from dataclasses import asdict, dataclass
 from typing import Any
 
 from app.ai.llm.quantization_vram import quantization_vram_estimator
@@ -72,9 +72,8 @@ class AIPerformanceBenchmarkSuite:
 
         # 1. Evaluate Context Optimization
         opt_res = context_optimizer.optimize_context([test_prompt], token_budget=256)
-        comp_ratio = (
-            (opt_res.original_estimated_tokens - opt_res.optimized_estimated_tokens)
-            / max(opt_res.original_estimated_tokens, 1)
+        comp_ratio = (opt_res.original_estimated_tokens - opt_res.optimized_estimated_tokens) / max(
+            opt_res.original_estimated_tokens, 1
         )
 
         # 2. VRAM Hardware Budget Assessment

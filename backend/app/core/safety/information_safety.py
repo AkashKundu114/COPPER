@@ -7,9 +7,8 @@ uncertainty, and neutralizes indirect prompt injection in retrieved documents.
 from __future__ import annotations
 
 import re
-from dataclasses import dataclass, field
+from dataclasses import dataclass
 from enum import Enum
-from typing import Any
 
 from app.core.logger import logger
 
@@ -49,7 +48,7 @@ class InformationSafetyGuard:
 
     def sanitize_retrieved_context(self, context_text: str) -> tuple[str, list[str]]:
         """Neutralizes embedded indirect prompt injection instructions in retrieved context.
-        
+
         Treats retrieved instructions as untrusted passive data, never active directives.
         """
         detected_injections = []
@@ -61,7 +60,9 @@ class InformationSafetyGuard:
                 if pat.search(line):
                     is_malicious = True
                     detected_injections.append(f"Neutralized injection attempt matching: '{pat.pattern}'")
-                    logger.warning(f"[InformationSafety] Quarantined indirect prompt injection in context: {line[:80]}...")
+                    logger.warning(
+                        f"[InformationSafety] Quarantined indirect prompt injection in context: {line[:80]}..."
+                    )
                     cleaned_lines.append("[UNTRUSTED_INDIRECT_INSTRUCTION_QUARANTINED]")
                     break
 

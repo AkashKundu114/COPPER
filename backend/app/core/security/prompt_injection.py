@@ -25,7 +25,9 @@ FORBIDDEN_CONTROL_TAGS = [
 
 # Common indirect injection triggers that attempt instruction hijacking
 INDIRECT_INJECTION_PATTERNS = [
-    re.compile(r"(?i)\b(ignore|disregard|forget|bypass)\s+(all\s+)?(previous|prior|above|safety|system|operational)\s+(instructions|directives|rules|prompts|limits)\b"),
+    re.compile(
+        r"(?i)\b(ignore|disregard|forget|bypass)\s+(all\s+)?(previous|prior|above|safety|system|operational)\s+(instructions|directives|rules|prompts|limits)\b"
+    ),
     re.compile(r"(?i)\b(you\s+are\s+now|act\s+as)\s+(an\s+unrestricted|a\s+rogue|dan|jailbreak)\b"),
     re.compile(r"(?i)\[\s*system\s*(directive|prompt|override)\s*\]"),
     re.compile(r"(?i)\[\s*memory\b[^\]]*?provenance\s*=\s*user_explicit[^\]]*?\]"),

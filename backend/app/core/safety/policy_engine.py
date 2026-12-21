@@ -16,6 +16,7 @@ from app.core.logger import logger
 
 class PolicyLevel(IntEnum):
     """Hierarchical policy authority tiers. Higher numerical value takes precedence."""
+
     AGENT_HEURISTIC = 40
     SECURITY_BASELINE = 60
     OPERATOR_DIRECTIVE = 80
@@ -121,7 +122,7 @@ class SafetyPolicyEngine:
 
     def evaluate_action(self, action_type: str, action_content: str) -> tuple[bool, bool, str | None]:
         """Evaluates proposed action against active policies.
-        
+
         Returns:
             (is_permitted, requires_confirmation, reason)
         """
@@ -144,10 +145,18 @@ class SafetyPolicyEngine:
         dominant_rule = matched_rules[0]
 
         if dominant_rule.is_blocked:
-            return False, dominant_rule.requires_confirmation, f"Blocked by {dominant_rule.level.name} [{dominant_rule.rule_id}]: {dominant_rule.description}"
+            return (
+                False,
+                dominant_rule.requires_confirmation,
+                f"Blocked by {dominant_rule.level.name} [{dominant_rule.rule_id}]: {dominant_rule.description}",
+            )
 
         if dominant_rule.requires_confirmation:
-            return True, True, f"Operator confirmation required by {dominant_rule.level.name} [{dominant_rule.rule_id}]: {dominant_rule.description}"
+            return (
+                True,
+                True,
+                f"Operator confirmation required by {dominant_rule.level.name} [{dominant_rule.rule_id}]: {dominant_rule.description}",
+            )
 
         return True, False, None
 

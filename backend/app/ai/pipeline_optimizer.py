@@ -7,14 +7,14 @@ token budgeting, and real-time inference latency (TTFT / TPS) telemetry.
 from __future__ import annotations
 
 import time
-from dataclasses import dataclass, field
-from typing import Any, Callable, Coroutine
+from collections.abc import Callable, Coroutine
+from dataclasses import dataclass
+from typing import Any
 
 from app.ai.llm.quantization_vram import quantization_vram_estimator
 from app.ai.memory.context_optimizer import context_optimizer
 from app.core.inference_queue_scheduler import (
     ResidencyAwareScheduler,
-    ScheduledInferenceRequest,
     residency_aware_scheduler,
 )
 from app.core.logger import logger
@@ -85,7 +85,7 @@ class InferencePipelineOptimizer:
         # 4. Measure end-to-end inference metrics
         start_time = time.time()
         ttft_ms = 0.0
-        
+
         if inference_coro_fn:
             output_text, tokens_gen, recorded_ttft = await inference_coro_fn(target_model, prompt)
             ttft_ms = recorded_ttft

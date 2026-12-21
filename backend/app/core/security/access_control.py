@@ -7,11 +7,9 @@ from __future__ import annotations
 
 from dataclasses import dataclass, field
 from enum import Enum
-from typing import Any
 
 from app.core.config import NetworkMode, settings
-from app.core.logger import logger
-from app.core.security.auth import Principal, PrincipalType
+from app.core.security.auth import Principal
 
 
 class Role(str, Enum):
@@ -37,9 +35,9 @@ class Permission(str, Enum):
     AGENT_EXECUTE = "agent:execute"
 
     # Tool Execution
-    TOOL_EXECUTE_SAFE = "tool:execute:safe"          # L0 tools (file_read, calendar_list, memory_search)
+    TOOL_EXECUTE_SAFE = "tool:execute:safe"  # L0 tools (file_read, calendar_list, memory_search)
     TOOL_EXECUTE_MODERATE = "tool:execute:moderate"  # L1 tools (web_search, web_fetch, memory_store)
-    TOOL_EXECUTE_SENSITIVE = "tool:execute:sensitive"# L2 tools (python_execute, git_commit, file_write)
+    TOOL_EXECUTE_SENSITIVE = "tool:execute:sensitive"  # L2 tools (python_execute, git_commit, file_write)
     TOOL_EXECUTE_CRITICAL = "tool:execute:critical"  # L3 tools (shell_execute, file_delete)
 
     # Memory & State

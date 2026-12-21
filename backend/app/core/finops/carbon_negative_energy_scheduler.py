@@ -9,8 +9,7 @@ Implements Stage 13 Cost & Resource Governance Architecture:
 from __future__ import annotations
 
 import time
-from dataclasses import dataclass, field
-from typing import Optional
+from dataclasses import dataclass
 
 
 @dataclass
@@ -68,7 +67,9 @@ class CarbonNegativeEnergyScheduler:
         # Calculate projected carbon savings
         # Savings = (Baseline - Window Intensity) * estimated kWh
         estimated_kwh = workload_duration_hours * 0.15  # ~150W GPU draw
-        carbon_saved_g = (baseline_grid_carbon_intensity - optimal_window.marginal_carbon_intensity_g_per_kwh) * estimated_kwh
+        carbon_saved_g = (
+            baseline_grid_carbon_intensity - optimal_window.marginal_carbon_intensity_g_per_kwh
+        ) * estimated_kwh
 
         sched_epoch = now + (optimal_window.start_offset_hours * 3600.0)
 

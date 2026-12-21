@@ -28,80 +28,90 @@ class ASTValidationResult:
     risk_level: str = "safe"
 
 
-FORBIDDEN_MODULES: frozenset[str] = frozenset({
-    "os",
-    "subprocess",
-    "shutil",
-    "sys",
-    "socket",
-    "ctypes",
-    "importlib",
-    "__builtin__",
-    "builtins",
-    "signal",
-    "multiprocessing",
-    "threading",
-    "pty",
-    "commands",
-    "posix",
-    "nt",
-    "asyncio.subprocess",
-    "urllib",
-    "urllib3",
-    "requests",
-    "http",
-    "httpx",
-    "aiohttp",
-    "ftplib",
-    "telnetlib",
-    "smtplib",
-    "xmlrpc",
-})
+FORBIDDEN_MODULES: frozenset[str] = frozenset(
+    {
+        "os",
+        "subprocess",
+        "shutil",
+        "sys",
+        "socket",
+        "ctypes",
+        "importlib",
+        "__builtin__",
+        "builtins",
+        "signal",
+        "multiprocessing",
+        "threading",
+        "pty",
+        "commands",
+        "posix",
+        "nt",
+        "asyncio.subprocess",
+        "urllib",
+        "urllib3",
+        "requests",
+        "http",
+        "httpx",
+        "aiohttp",
+        "ftplib",
+        "telnetlib",
+        "smtplib",
+        "xmlrpc",
+    }
+)
 
-FORBIDDEN_CALLS: frozenset[str] = frozenset({
-    "eval",
-    "exec",
-    "compile",
-    "__import__",
-    "globals",
-})
+FORBIDDEN_CALLS: frozenset[str] = frozenset(
+    {
+        "eval",
+        "exec",
+        "compile",
+        "__import__",
+        "globals",
+    }
+)
 
-SUSPICIOUS_CALLS: frozenset[str] = frozenset({
-    "locals",
-    "vars",
-})
+SUSPICIOUS_CALLS: frozenset[str] = frozenset(
+    {
+        "locals",
+        "vars",
+    }
+)
 
-FORBIDDEN_DUNDERS: frozenset[str] = frozenset({
-    "__class__",
-    "__subclasses__",
-    "__globals__",
-    "__builtins__",
-    "__code__",
-    "__bases__",
-    "__mro__",
-    "__dict__",
-    "__init__",
-    "__closure__",
-    "__reduce__",
-    "__reduce_ex__",
-    "__getattribute__",
-    "__import__",
-})
+FORBIDDEN_DUNDERS: frozenset[str] = frozenset(
+    {
+        "__class__",
+        "__subclasses__",
+        "__globals__",
+        "__builtins__",
+        "__code__",
+        "__bases__",
+        "__mro__",
+        "__dict__",
+        "__init__",
+        "__closure__",
+        "__reduce__",
+        "__reduce_ex__",
+        "__getattribute__",
+        "__import__",
+    }
+)
 
-PATH_WRITE_METHODS: frozenset[str] = frozenset({
-    "unlink",
-    "rmdir",
-    "write_text",
-    "write_bytes",
-    "mkdir",
-    "rename",
-    "replace",
-    "touch",
-    "chmod",
-    "lchmod",
-    "symlink_to",
-    "hardlink_to",
-})
+PATH_WRITE_METHODS: frozenset[str] = frozenset(
+    {
+        "unlink",
+        "rmdir",
+        "write_text",
+        "write_bytes",
+        "mkdir",
+        "rename",
+        "replace",
+        "touch",
+        "chmod",
+        "lchmod",
+        "symlink_to",
+        "hardlink_to",
+    }
+)
 
 WRITE_MODES: frozenset[str] = frozenset({"w", "a", "x", "+"})
 
@@ -277,8 +287,7 @@ class ASTSecurityVisitor(ast.NodeVisitor):
                             node_type="Call",
                             line_number=node.lineno,
                             description=(
-                                f"Call to {builtin_name}() accessing sensitive attribute "
-                                f"'{target_attr}' is blocked."
+                                f"Call to {builtin_name}() accessing sensitive attribute '{target_attr}' is blocked."
                             ),
                             severity="critical",
                         )
@@ -288,9 +297,7 @@ class ASTSecurityVisitor(ast.NodeVisitor):
                     ASTViolation(
                         node_type="Call",
                         line_number=node.lineno,
-                        description=(
-                            f"Call to {builtin_name}() with dynamic or non-literal attribute is blocked."
-                        ),
+                        description=(f"Call to {builtin_name}() with dynamic or non-literal attribute is blocked."),
                         severity="critical",
                     )
                 )

@@ -7,10 +7,9 @@ and measure continuous pipeline latency.
 
 from __future__ import annotations
 
-import asyncio
 import hashlib
 import time
-from dataclasses import asdict, dataclass, field
+from dataclasses import asdict, dataclass
 from typing import Any
 
 from app.core.logger import logger
@@ -59,6 +58,7 @@ class SyntheticProbeWatchdog:
         # Step 1: Security Preflight & PII Firewall Sanitization
         t0 = time.perf_counter()
         from app.core.data_firewall import classify_and_redact
+
         res_fw = classify_and_redact("Synthetic test payload with safe queries.")
         fw_ms = (time.perf_counter() - t0) * 1000.0
         steps.append(
@@ -73,6 +73,7 @@ class SyntheticProbeWatchdog:
         # Step 2: Context Optimization & Token Estimation
         t1 = time.perf_counter()
         from app.ai.memory.context_optimizer import context_optimizer
+
         res_opt = context_optimizer.optimize_context(["Context memory test snippet"], token_budget=128)
         opt_ms = (time.perf_counter() - t1) * 1000.0
         steps.append(
@@ -112,6 +113,7 @@ class SyntheticProbeWatchdog:
         # Step 4: Audit Event Sealing
         t3 = time.perf_counter()
         from app.core.audit.audit_event import AuditCategory, AuditEvent, AuditOutcome
+
         ev = AuditEvent(
             sequence_num=999,
             category=AuditCategory.TOOL_EXECUTED,

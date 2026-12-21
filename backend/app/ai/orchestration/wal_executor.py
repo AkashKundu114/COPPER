@@ -216,8 +216,6 @@ class CrashRecoveryEngine:
         wal.append_record(RecordType.DAG_ABORT, {"reason": "crash_rollback_completed"})
         return rollbacks_performed
 
-
-
     def can_resume_dag(self, dag_id: str) -> bool:
         """Determines whether an interrupted DAG has recoverable progress."""
         analysis = self.analyze_dag_state(dag_id)
@@ -289,7 +287,7 @@ class CrashRecoveryEngine:
         valid_records: list[str] = []
         corrupted_lines: list[str] = []
 
-        with open(wal.file_path, "r", encoding="utf-8") as f:
+        with open(wal.file_path, encoding="utf-8") as f:
             for line in f:
                 s = line.strip()
                 if not s:

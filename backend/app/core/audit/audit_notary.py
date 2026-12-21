@@ -10,12 +10,12 @@ from __future__ import annotations
 import hashlib
 import json
 import time
-from dataclasses import asdict, dataclass, field
+from dataclasses import asdict, dataclass
 from typing import Any
 
 from app.core.audit.audit_event import AuditEvent
-from app.core.audit.audit_forensics import AuditForensicsAnalyzer, MerkleAuditTree
-from app.core.audit.verifier import AuditIntegrityVerifier, VerificationResult
+from app.core.audit.audit_forensics import AuditForensicsAnalyzer
+from app.core.audit.verifier import AuditIntegrityVerifier
 from app.core.logger import logger
 
 
@@ -47,7 +47,9 @@ class CryptographicAuditNotary:
     """Notarizes audit ledgers into tamper-evident third-party verifiable packages."""
 
     @staticmethod
-    def notarize_event_stream(events: list[AuditEvent], notary_key: str = "copper_system_notary") -> NotarizedAuditBundle:
+    def notarize_event_stream(
+        events: list[AuditEvent], notary_key: str = "copper_system_notary"
+    ) -> NotarizedAuditBundle:
         """Constructs a notarized checkpoint bundle from an ordered audit stream."""
         now = time.time()
         bundle_id = f"NOTARY-{hashlib.sha256(f'{notary_key}:{now}'.encode()).hexdigest()[:12].upper()}"
@@ -97,7 +99,7 @@ class CryptographicAuditNotary:
         )
 
         serialized_events = [e.to_dict() for e in events]
-        bundle_hash = hashlib.sha256(f"{bundle_id}:{signature}:{len(events)}".encode("utf-8")).hexdigest()
+        bundle_hash = hashlib.sha256(f"{bundle_id}:{signature}:{len(events)}".encode()).hexdigest()
 
         bundle = NotarizedAuditBundle(
             bundle_id=bundle_id,

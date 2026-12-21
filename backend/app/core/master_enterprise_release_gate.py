@@ -8,27 +8,26 @@ ledger tamper-evidence, canonical ADR compliance, and predictive budget caps.
 
 from __future__ import annotations
 
-import asyncio
 import hashlib
 import time
-from dataclasses import asdict, dataclass, field
+from dataclasses import asdict, dataclass
 from typing import Any
 
+from app.ai.adaptive_context_prefetcher import adaptive_context_prefetcher
+from app.core.audit.audit_tamper_watchdog import audit_tamper_watchdog
+from app.core.configuration.canary_config_rollout import canary_config_rollout_supervisor
+from app.core.finops.predictive_budget_cap import predictive_budget_cap_guard
+from app.core.governance.adr_compliance_validator import adr_compliance_validator
+from app.core.interop.mock_sandbox_integration import mock_integration_sandbox
 from app.core.logger import logger
+from app.core.observability_synthetic_probes import synthetic_probe_watchdog
+from app.core.privacy.differential_privacy_scrubber import differential_privacy_scrubber
+from app.core.resilience.circuit_breaker_watchdog import circuit_breaker_watchdog
+from app.core.safety.safety_canary_evaluator import safety_canary_evaluator
+from app.core.scalability.workload_balancer import workload_balancer
 
 # 12 Stage 7 Pillars
-from app.core.security.key_vault_watchdog import key_vault_watchdog, KeyVaultWatchdog
-from app.core.observability_synthetic_probes import synthetic_probe_watchdog, SyntheticProbeWatchdog
-from app.core.resilience.circuit_breaker_watchdog import circuit_breaker_watchdog, CircuitBreakerWatchdog
-from app.core.privacy.differential_privacy_scrubber import differential_privacy_scrubber, DifferentialPrivacyScrubber
-from app.core.safety.safety_canary_evaluator import safety_canary_evaluator, SafetyCanaryEvaluator
-from app.ai.adaptive_context_prefetcher import adaptive_context_prefetcher, AdaptiveContextPrefetcher
-from app.core.scalability.workload_balancer import workload_balancer, WorkloadBalancer
-from app.core.interop.mock_sandbox_integration import mock_integration_sandbox, MockIntegrationSandbox
-from app.core.configuration.canary_config_rollout import canary_config_rollout_supervisor, CanaryConfigRolloutSupervisor
-from app.core.audit.audit_tamper_watchdog import audit_tamper_watchdog, AuditTamperWatchdog
-from app.core.governance.adr_compliance_validator import adr_compliance_validator, ADRComplianceValidator
-from app.core.finops.predictive_budget_cap import predictive_budget_cap_guard, PredictiveBudgetCapGuard
+from app.core.security.key_vault_watchdog import key_vault_watchdog
 
 
 @dataclass

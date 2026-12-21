@@ -8,7 +8,7 @@ from __future__ import annotations
 
 import copy
 import time
-from dataclasses import asdict, dataclass, field
+from dataclasses import asdict, dataclass
 from typing import Any
 
 from pydantic import ValidationError
@@ -114,7 +114,9 @@ class ConfigChangeManager:
         current = self._snapshots.pop()
         target = self._snapshots[-1]
         self._config = copy.deepcopy(target.config_state)
-        logger.warning(f"[ConfigChangeManager] Rolled back configuration to snapshot {target.snapshot_id} ('{target.reason}')")
+        logger.warning(
+            f"[ConfigChangeManager] Rolled back configuration to snapshot {target.snapshot_id} ('{target.reason}')"
+        )
         return True, f"Configuration rolled back to snapshot {target.snapshot_id}"
 
     def _record_audit(

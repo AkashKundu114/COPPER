@@ -9,20 +9,19 @@ from __future__ import annotations
 
 import hashlib
 import time
-from dataclasses import asdict, dataclass, field
+from dataclasses import asdict, dataclass
 from enum import IntEnum
 from typing import Any
 
-from app.core.finops.budgets import ResourceBudgetRegistry, resource_budget_registry
 from app.core.finops.resource_governor import FinOpsResourceGovernor, resource_governor
 from app.core.logger import logger
 
 
 class DegradationTier(IntEnum):
-    NOMINAL = 0      # Full context, full model tiers admitted
-    COMPRESSED = 1   # Enforce aggressive context optimization, defer batch tasks
-    DOWNGRADED = 2   # Route all inference to lightweight <= 3B quantized models
-    LOAD_SHED = 3    # Reject non-critical tasks; emergency VRAM protection active
+    NOMINAL = 0  # Full context, full model tiers admitted
+    COMPRESSED = 1  # Enforce aggressive context optimization, defer batch tasks
+    DOWNGRADED = 2  # Route all inference to lightweight <= 3B quantized models
+    LOAD_SHED = 3  # Reject non-critical tasks; emergency VRAM protection active
 
 
 @dataclass
@@ -86,7 +85,9 @@ class AutonomousBudgetEnforcer:
         if self._current_tier in (DegradationTier.DOWNGRADED, DegradationTier.LOAD_SHED):
             # Route down to lightweight gatekeeper model to preserve 8GB budget
             routed_model = "qwen2.5:1.5b"
-            reason = f"Admitted under degradation tier '{self._current_tier.name}': Model downgraded to '{routed_model}'"
+            reason = (
+                f"Admitted under degradation tier '{self._current_tier.name}': Model downgraded to '{routed_model}'"
+            )
             return True, routed_model, reason
 
         return True, requested_model, f"Admitted normally under tier '{self._current_tier.name}'"

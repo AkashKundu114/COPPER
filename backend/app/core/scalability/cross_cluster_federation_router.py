@@ -8,9 +8,7 @@ Implements Stage 12 Scalability Architecture:
 
 from __future__ import annotations
 
-import time
-from dataclasses import dataclass, field
-from typing import Any, Optional
+from dataclasses import dataclass
 
 
 @dataclass
@@ -56,13 +54,14 @@ class CrossClusterFederationRouter:
         self,
         task_id: str,
         required_vram_gb: float,
-        target_jurisdiction: Optional[str] = None,
+        target_jurisdiction: str | None = None,
     ) -> CrossClusterRoutingDecision:
         """Select optimal federated cluster satisfying data sovereignty and VRAM availability."""
         req_jurisdiction = target_jurisdiction or self.jurisdiction
 
         candidates = [
-            c for c in self._clusters.values()
+            c
+            for c in self._clusters.values()
             if c.is_active
             and c.data_residency_jurisdiction == req_jurisdiction
             and c.available_vram_gb >= required_vram_gb

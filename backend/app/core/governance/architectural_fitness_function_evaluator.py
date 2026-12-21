@@ -8,9 +8,7 @@ Implements Stage 12 Maintainability & Evolvability Architecture:
 
 from __future__ import annotations
 
-import ast
 from dataclasses import dataclass, field
-from typing import Optional
 
 
 @dataclass
@@ -18,7 +16,7 @@ class PackageCouplingMetrics:
     package_name: str
     afferent_coupling_ca: int  # incoming dependencies
     efferent_coupling_ce: int  # outgoing dependencies
-    instability_index: float   # Ce / (Ca + Ce)
+    instability_index: float  # Ce / (Ca + Ce)
 
 
 @dataclass
@@ -49,7 +47,9 @@ class ArchitecturalFitnessFunctionEvaluator:
         # Calculate Ca (incoming) and Ce (outgoing)
         for pkg, imports in package_imports.items():
             ce = len(imports)
-            ca = sum(1 for other_pkg, other_imports in package_imports.items() if other_pkg != pkg and pkg in other_imports)
+            ca = sum(
+                1 for other_pkg, other_imports in package_imports.items() if other_pkg != pkg and pkg in other_imports
+            )
             instability = ce / max(1, ca + ce)
 
             metrics.append(

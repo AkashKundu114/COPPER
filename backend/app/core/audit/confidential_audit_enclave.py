@@ -12,8 +12,8 @@ import hashlib
 import hmac
 import secrets
 import time
-from dataclasses import dataclass, field
-from typing import Any, Optional
+from dataclasses import dataclass
+from typing import Any
 
 
 @dataclass
@@ -44,8 +44,8 @@ class ConfidentialAuditEnclave:
 
     def _compute_hardware_measurement(self) -> TEEAttestationMeasurement:
         """Calculate TEE platform measurement hashes."""
-        mr_enclave = hashlib.sha256(f"{self.platform_id}:enclave_code_digest".encode("utf-8")).hexdigest()
-        mr_signer = hashlib.sha256(f"{self.platform_id}:vendor_root_authority".encode("utf-8")).hexdigest()
+        mr_enclave = hashlib.sha256(f"{self.platform_id}:enclave_code_digest".encode()).hexdigest()
+        mr_signer = hashlib.sha256(f"{self.platform_id}:vendor_root_authority".encode()).hexdigest()
 
         return TEEAttestationMeasurement(
             measurement_id=f"tee-meas-{secrets.token_hex(4)}",
@@ -72,7 +72,7 @@ class ConfidentialAuditEnclave:
             sealed_at_epoch=now,
         )
 
-    def unseal_audit_record(self, package: SealedAuditPackage) -> Optional[str]:
+    def unseal_audit_record(self, package: SealedAuditPackage) -> str | None:
         """Verify attestation measurement and unseal audit record."""
         ciphertext = bytes.fromhex(package.encrypted_payload_hex)
         expected_tag = hmac.new(self._enclave_root_key, ciphertext, hashlib.sha256).hexdigest()

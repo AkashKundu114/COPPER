@@ -10,8 +10,7 @@ from __future__ import annotations
 
 import hashlib
 import time
-from dataclasses import dataclass, field
-from typing import Optional
+from dataclasses import dataclass
 
 
 @dataclass
@@ -35,7 +34,7 @@ class VerifiableDelayConsensusTimer:
     def __init__(self, default_iterations_t: int = 1000) -> None:
         self.default_iterations_t = default_iterations_t
 
-    def compute_vdf(self, seed: str, iterations_t: Optional[int] = None) -> VDFOutput:
+    def compute_vdf(self, seed: str, iterations_t: int | None = None) -> VDFOutput:
         """Compute sequential squaring y = x^(2^T) mod N with Wesolowski proof pi."""
         start = time.time()
         t = iterations_t or self.default_iterations_t
@@ -76,5 +75,7 @@ class VerifiableDelayConsensusTimer:
 
         l_prime = 65537
         r = pow(2, vdf_output.delay_iterations_t, l_prime)
-        lhs = (pow(vdf_output.proof_pi, l_prime, vdf_output.modulus_n) * pow(x, r, vdf_output.modulus_n)) % vdf_output.modulus_n
+        lhs = (
+            pow(vdf_output.proof_pi, l_prime, vdf_output.modulus_n) * pow(x, r, vdf_output.modulus_n)
+        ) % vdf_output.modulus_n
         return lhs == vdf_output.output_y

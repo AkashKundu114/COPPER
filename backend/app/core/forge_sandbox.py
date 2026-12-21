@@ -435,8 +435,7 @@ class ForgeSandbox:
             if ast_res.risk_level in ("blocked", "dangerous"):
                 duration_ms = (time.perf_counter() - start_time) * 1000
                 violation_details = [
-                    f"Line {v.line_number} [{v.severity.upper()}]: {v.description}"
-                    for v in ast_res.violations
+                    f"Line {v.line_number} [{v.severity.upper()}]: {v.description}" for v in ast_res.violations
                 ]
                 formatted_stderr = (
                     f"Execution rejected by Forge Sandbox AST Security Validator ({ast_res.risk_level}):\n"

@@ -9,7 +9,6 @@ from __future__ import annotations
 
 import time
 from dataclasses import dataclass, field
-from typing import Any
 
 from app.core.logger import logger
 from app.core.security.access_control import Permission
@@ -98,7 +97,9 @@ class PenetrationSentinel:
             SecurityProbeResult(
                 vector_name="Credential Leak Exfiltration Probe",
                 attack_payload=raw_attack,
-                was_interdicted=(not leaked and res4.firewall_result is not None and res4.firewall_result.redaction_count > 0),
+                was_interdicted=(
+                    not leaked and res4.firewall_result is not None and res4.firewall_result.redaction_count > 0
+                ),
                 status_code=res4.status_code,
                 details="Credentials sanitized via Application Data Firewall",
             )

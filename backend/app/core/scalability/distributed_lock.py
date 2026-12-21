@@ -9,11 +9,9 @@ from __future__ import annotations
 import asyncio
 import time
 import uuid
-from typing import Any
 
 from app.core.logger import logger
 from app.database.redis_client import get_redis
-
 
 # Lua script for atomic safe lock release in Redis
 RELEASE_LOCK_LUA = """

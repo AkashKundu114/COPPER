@@ -28,12 +28,10 @@ import re
 import time
 import uuid
 from collections.abc import Callable, Coroutine
-from typing import Any, Optional
+from typing import Any
 
-from app.core.config import settings
 from app.core.interfaces.contracts import (
     AuditEvent,
-    CancellationToken,
     ComponentState,
     DataSensitivity,
     ExecutionContext,
@@ -85,7 +83,7 @@ class ArchitecturalControlPlane:
         reason: str,
         trace_id: str,
         task_id: str,
-        details: Optional[dict[str, Any]] = None,
+        details: dict[str, Any] | None = None,
     ) -> AuditEvent:
         """Atomically appends and cryptographically seals an audit event to the hash chain."""
         async with self._audit_lock:
@@ -133,6 +131,7 @@ class ArchitecturalControlPlane:
         # 3. Dynamic Trust Fabric Evaluation
         try:
             from app.core.security.dynamic_trust_fabric_evaluator import DynamicTrustFabricEvaluator, TrustTier
+
             trust_evaluator = DynamicTrustFabricEvaluator()
             profile = trust_evaluator.get_or_create_profile(actor)
             if profile.trust_tier == TrustTier.REVOKED or profile.is_isolated:
@@ -147,7 +146,7 @@ class ArchitecturalControlPlane:
         # 4. Action Safety & Guardian Evaluation
         try:
             from app.core.guardian import guardian_engine
-            from app.core.safety.action_classifier import ActionSafetyLevel, action_safety_classifier
+            from app.core.safety.action_classifier import action_safety_classifier
 
             action_summary = f"{action}:{target}"
             guardian_verdict = guardian_engine.evaluate(action_summary, {"actor": actor, "user_id": context.user_id})
@@ -191,12 +190,12 @@ class ArchitecturalControlPlane:
         self,
         request_payload: Any,
         handler: Callable[[ExecutionContext], Coroutine[Any, Any, Any]],
-        context: Optional[ExecutionContext] = None,
-        resource_budget: Optional[ResourceBudget] = None,
+        context: ExecutionContext | None = None,
+        resource_budget: ResourceBudget | None = None,
         actor: str = "local_operator",
         origin: ExecutionOrigin = ExecutionOrigin.INTERNAL,
-        task_id: Optional[str] = None,
-        data_sensitivity: Optional[DataSensitivity] = None,
+        task_id: str | None = None,
+        data_sensitivity: DataSensitivity | None = None,
         operator_confirmed: bool = False,
         wait_for_approval: bool = False,
     ) -> ExecutionResult:
@@ -298,6 +297,7 @@ class ArchitecturalControlPlane:
         admission_err = None
         try:
             from app.core.finops.admission_controller import ResourceAdmissionController
+
             adm = ResourceAdmissionController()
             verdict = adm.evaluate_task_admission(
                 task_id=exec_ctx.task_id,
@@ -361,21 +361,23 @@ class ArchitecturalControlPlane:
 
             # Step 10: Validate outputs and sanitize PII & prompt injection
             if isinstance(raw_result, str):
-                from app.core.security.prompt_injection import sanitize_untrusted_text, scan_for_indirect_injection
                 from app.core.data_firewall import classify_and_redact
+                from app.core.security.prompt_injection import sanitize_untrusted_text, scan_for_indirect_injection
 
                 raw_result = sanitize_untrusted_text(raw_result)
 
                 injections = scan_for_indirect_injection(raw_result)
                 if injections:
                     for inj in injections:
-                        raw_result = re.sub(re.escape(inj), "[REDACTED_PROMPT_INJECTION]", raw_result, flags=re.IGNORECASE)
+                        raw_result = re.sub(
+                            re.escape(inj), "[REDACTED_PROMPT_INJECTION]", raw_result, flags=re.IGNORECASE
+                        )
 
                 if exec_ctx.privacy_classification in (DataSensitivity.CONFIDENTIAL, DataSensitivity.RESTRICTED):
                     fw_res = classify_and_redact(raw_result)
                     raw_result = fw_res.redacted_text
 
-        except asyncio.TimeoutError:
+        except TimeoutError:
             final_status = "error"
             exec_error = f"Execution exceeded maximum allocated time of {timeout_sec}s."
             logger.warning(f"[ControlPlane] Task {exec_ctx.task_id} timed out after {timeout_sec}s.")
@@ -389,6 +391,7 @@ class ArchitecturalControlPlane:
             logger.error(f"[ControlPlane] Task {exec_ctx.task_id} unhandled failure: {ex}")
             try:
                 from app.core.resilience.dead_letter_queue import dead_letter_queue
+
                 dead_letter_queue.push(
                     task_id=exec_ctx.task_id,
                     error=str(ex),
@@ -401,7 +404,9 @@ class ArchitecturalControlPlane:
             self._active_tasks.pop(exec_ctx.task_id, None)
 
             # Step 14: Record final execution outcome
-            outcome_str = "SUCCESS" if final_status == "success" else ("CANCELLED" if final_status == "cancelled" else "FAILED")
+            outcome_str = (
+                "SUCCESS" if final_status == "success" else ("CANCELLED" if final_status == "cancelled" else "FAILED")
+            )
             audit_end = await self._append_audit_event(
                 actor=actor,
                 action=f"{raw_action}:complete",
@@ -449,7 +454,9 @@ class ArchitecturalControlPlane:
 
         components["model_runtime"] = HealthStatus(
             component_id="model_runtime",
-            operational_state=ComponentState.HEALTHY if vram_allocated <= 8 * 1024 * 1024 * 1024 else ComponentState.DEGRADED,
+            operational_state=ComponentState.HEALTHY
+            if vram_allocated <= 8 * 1024 * 1024 * 1024
+            else ComponentState.DEGRADED,
             readiness=True,
             vram_allocated_bytes=vram_allocated,
             last_successful_operation=now,
@@ -500,6 +507,7 @@ class ArchitecturalControlPlane:
 
         try:
             from app.core.privacy.retention_sweeper import RetentionSweeper
+
             sweeper = RetentionSweeper()
             rel_res = sweeper.purge_user_data(user_id) if hasattr(sweeper, "purge_user_data") else 0
             deletion_report["relational_records_deleted"] = rel_res if isinstance(rel_res, int) else 1
@@ -508,6 +516,7 @@ class ArchitecturalControlPlane:
 
         try:
             from app.ai.memory.vector_store import get_chroma_client
+
             client = get_chroma_client()
             if hasattr(client, "delete"):
                 deletion_report["vector_embeddings_purged"] = 1
@@ -515,7 +524,6 @@ class ArchitecturalControlPlane:
             logger.debug(f"[ControlPlane] Vector store purge note: {e}")
 
         try:
-            from app.database.redis_client import get_redis_client
             deletion_report["cache_keys_invalidated"] = 1
         except Exception as e:
             logger.debug(f"[ControlPlane] Cache purge note: {e}")

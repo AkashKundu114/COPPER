@@ -8,16 +8,16 @@ Implements Stage 13 Interoperability & Integration Architecture:
 
 from __future__ import annotations
 
-import json
 import re
-from dataclasses import dataclass, field
-from typing import Any, Callable, Awaitable, Optional
+from collections.abc import Awaitable, Callable
+from dataclasses import dataclass
+from typing import Any
 
 
 @dataclass
 class GraphQLResponse:
-    data: Optional[dict[str, Any]] = None
-    errors: Optional[list[dict[str, str]]] = None
+    data: dict[str, Any] | None = None
+    errors: list[dict[str, str]] | None = None
 
 
 class DynamicGraphQLMCPGateway:

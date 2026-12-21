@@ -10,7 +10,6 @@ from __future__ import annotations
 
 from dataclasses import dataclass, field
 from enum import Enum
-from typing import Optional
 
 
 class QuantizationTier(str, Enum):
@@ -58,9 +57,9 @@ class AutoQuantizationSelector:
 
     # Bytes per parameter for each tier
     BYTES_PER_PARAM: dict[QuantizationTier, float] = {
-        QuantizationTier.INT4: 0.55,   # ~4 bits + quantization overhead
-        QuantizationTier.INT8: 1.10,   # ~8 bits + scale factors
-        QuantizationTier.FP16: 2.10,   # 16-bit float + KV cache overhead
+        QuantizationTier.INT4: 0.55,  # ~4 bits + quantization overhead
+        QuantizationTier.INT8: 1.10,  # ~8 bits + scale factors
+        QuantizationTier.FP16: 2.10,  # 16-bit float + KV cache overhead
         QuantizationTier.BF16: 2.10,
         QuantizationTier.FP32: 4.20,
     }
@@ -106,12 +105,12 @@ class AutoQuantizationSelector:
         # Evaluate from highest fidelity (FP16) down to lowest (INT4)
         tiers_to_eval = [QuantizationTier.FP16, QuantizationTier.INT8, QuantizationTier.INT4]
 
-        selected_tier: Optional[QuantizationProfile] = None
+        selected_tier: QuantizationProfile | None = None
 
         for tier in tiers_to_eval:
             bpp = self.BYTES_PER_PARAM[tier]
             # VRAM = (Param count * 1e9 * bpp) / 1024^3 + 0.5 GB base runtime buffer
-            vram_gb = (param_billions * 1e9 * bpp) / (1024 ** 3) + 0.5
+            vram_gb = (param_billions * 1e9 * bpp) / (1024**3) + 0.5
             fits = vram_gb <= effective_budget_gb
 
             profile = QuantizationProfile(

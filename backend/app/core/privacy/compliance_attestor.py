@@ -8,14 +8,11 @@ signed Compliance Attestation Certificate for regulatory audits.
 from __future__ import annotations
 
 import hashlib
-import json
-import os
 import time
 from dataclasses import asdict, dataclass, field
-from pathlib import Path
 from typing import Any
 
-from app.core.data_firewall import classify_and_redact, DataClass
+from app.core.data_firewall import classify_and_redact
 from app.core.logger import logger
 from app.core.privacy.classification import GOVERNANCE_POLICIES
 from app.core.privacy.governance_manager import DataGovernanceManager
@@ -59,7 +56,7 @@ class PrivacyComplianceAttestor:
             "contact john.doe@example.com, phone 555-123-4567, SSN 123-45-6789."
         )
         result = classify_and_redact(sample_pii)
-        
+
         redacted_correctly = (
             result.redaction_count >= 3
             and "•••EMAIL_REDACTED•••" in result.redacted_text
@@ -82,7 +79,7 @@ class PrivacyComplianceAttestor:
         receipt_id = "test-receipt-audit"
         ts = "2026-11-10T12:00:00Z"
         computed_hash = self.governance_mgr.compute_verification_hash(receipt_id, ts, counts)
-        
+
         has_hash = len(computed_hash) == 64
         return ComplianceCheckResult(
             rule_id="GDPR-ART-17-RIGHT-TO-ERASURE",
@@ -104,7 +101,9 @@ class PrivacyComplianceAttestor:
             description="Storage limitation: Personal data retained only as long as necessary.",
             passed=has_retention_rules,
             evidence=f"Verified {len(GOVERNANCE_POLICIES)} classification tiers have bound retention days.",
-            remediation=None if has_retention_rules else "Unbounded retention policies detected in classification tiers.",
+            remediation=None
+            if has_retention_rules
+            else "Unbounded retention policies detected in classification tiers.",
         )
 
     def audit_local_first_airgap(self) -> ComplianceCheckResult:
@@ -128,18 +127,18 @@ class PrivacyComplianceAttestor:
             self.audit_storage_limitation_policies(),
             self.audit_local_first_airgap(),
         ]
-        
+
         passed_count = sum(1 for c in checks if c.passed)
-        all_passed = (passed_count == len(checks))
+        all_passed = passed_count == len(checks)
         score = (passed_count / len(checks)) * 100.0
-        
+
         ts = time.time()
         attestation_id = f"CERT-PRIV-{hashlib.sha256(str(ts).encode()).hexdigest()[:12].upper()}"
-        
+
         # Cryptographic attestation digest
         raw_manifest = f"{attestation_id}:{ts}:{all_passed}:{score}"
         digest = hashlib.sha256(raw_manifest.encode("utf-8")).hexdigest()
-        
+
         report = ComplianceAttestationReport(
             attestation_id=attestation_id,
             timestamp=ts,
@@ -150,8 +149,10 @@ class PrivacyComplianceAttestor:
             attestation_digest=digest,
             metadata={"total_checks": len(checks), "passed_checks": passed_count},
         )
-        
-        logger.info(f"[PrivacyComplianceAttestor] Attestation generated: {attestation_id} (Passed: {all_passed}, Score: {score:.1f}%)")
+
+        logger.info(
+            f"[PrivacyComplianceAttestor] Attestation generated: {attestation_id} (Passed: {all_passed}, Score: {score:.1f}%)"
+        )
         return report
 
 

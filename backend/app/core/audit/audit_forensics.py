@@ -9,11 +9,10 @@ from __future__ import annotations
 
 import hashlib
 import time
-from dataclasses import asdict, dataclass, field
+from dataclasses import asdict, dataclass
 from typing import Any
 
 from app.core.audit.audit_event import AuditEvent
-from app.core.logger import logger
 
 
 @dataclass
@@ -58,7 +57,7 @@ class ForensicAnalysisReport:
 
 def _hash_pair(left: str, right: str) -> str:
     """Computes SHA-256 parent node hash from two child hashes."""
-    combined = f"{left}:{right}".encode("utf-8")
+    combined = f"{left}:{right}".encode()
     return hashlib.sha256(combined).hexdigest()
 
 
@@ -94,7 +93,7 @@ class MerkleAuditTree:
         idx = leaf_index
 
         for level in self.levels[:-1]:
-            is_right_child = (idx % 2 == 1)
+            is_right_child = idx % 2 == 1
             sibling_idx = idx - 1 if is_right_child else idx + 1
 
             if sibling_idx < len(level):

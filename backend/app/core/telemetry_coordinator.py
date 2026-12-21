@@ -8,9 +8,10 @@ from __future__ import annotations
 
 import time
 import uuid
+from collections.abc import AsyncGenerator
 from contextlib import asynccontextmanager
 from dataclasses import dataclass, field
-from typing import Any, AsyncGenerator
+from typing import Any
 
 from app.core.logger import logger
 from app.core.metrics import metrics_registry
@@ -36,11 +37,13 @@ class TelemetrySpan:
         return (self.end_time - self.start_time) * 1000.0
 
     def add_event(self, name: str, attributes: dict[str, Any] | None = None) -> None:
-        self.events.append({
-            "name": name,
-            "timestamp": time.time(),
-            "attributes": attributes or {},
-        })
+        self.events.append(
+            {
+                "name": name,
+                "timestamp": time.time(),
+                "attributes": attributes or {},
+            }
+        )
 
     def finish(self, status: str = "OK", error: str | None = None) -> None:
         self.end_time = time.time()
@@ -105,7 +108,7 @@ class TelemetryCoordinator:
         spans = self._completed_spans
         if trace_id:
             spans = [s for s in spans if s.trace_id == trace_id]
-        
+
         return [
             {
                 "trace_id": s.trace_id,

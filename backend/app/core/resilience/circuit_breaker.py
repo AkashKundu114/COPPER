@@ -8,16 +8,17 @@ from __future__ import annotations
 
 import asyncio
 import time
-from dataclasses import dataclass, field
+from collections.abc import Callable, Coroutine
+from dataclasses import dataclass
 from enum import Enum
-from typing import Any, Callable, Coroutine
+from typing import Any
 
 from app.core.logger import logger
 
 
 class CircuitState(str, Enum):
-    CLOSED = "CLOSED"        # Normal operation: traffic flows through
-    OPEN = "OPEN"            # Tripped: fail fast without calling target
+    CLOSED = "CLOSED"  # Normal operation: traffic flows through
+    OPEN = "OPEN"  # Tripped: fail fast without calling target
     HALF_OPEN = "HALF_OPEN"  # Testing: allow limited canary requests
 
 

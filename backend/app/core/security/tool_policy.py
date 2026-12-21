@@ -9,11 +9,9 @@ from __future__ import annotations
 from typing import Any
 
 from app.ai.tools.registry import BaseTool
-from app.core.guardian import DisagreementLevel, guardian_engine
-from app.core.logger import logger
 from app.core.security.access_control import Permission, access_controller
 from app.core.security.agent_token import agent_token_service
-from app.core.security.auth import Principal, PrincipalType
+from app.core.security.auth import Principal
 
 
 def get_required_tool_permission(guardian_level: int) -> Permission:

@@ -28,9 +28,7 @@ class ModelSelectionOptimizer:
             db = SessionLocal()
             try:
                 active_routes = (
-                    db.query(AgentModelPerformance)
-                    .filter(AgentModelPerformance.is_active_route == True)
-                    .all()
+                    db.query(AgentModelPerformance).filter(AgentModelPerformance.is_active_route == True).all()
                 )
                 for r in active_routes:
                     if not is_obsolete_model(r.model_name):

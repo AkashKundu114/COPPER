@@ -31,8 +31,7 @@ class PlannerAgent(BaseAgent):
         plan = await nexus_planner.plan(message, memory_context)
         if plan.tasks:
             task_list = "\n".join(
-                f"{i+1}. [{t.agent.upper()}] **{t.title}**: {t.instruction}"
-                for i, t in enumerate(plan.tasks)
+                f"{i + 1}. [{t.agent.upper()}] **{t.title}**: {t.instruction}" for i, t in enumerate(plan.tasks)
             )
             return (
                 f"📋 **Execution Plan Formulated by NEXUS:**\n"

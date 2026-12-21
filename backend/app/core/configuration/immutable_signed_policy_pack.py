@@ -8,14 +8,13 @@ Implements Stage 10 Configuration & Policy Management Architecture:
 
 from __future__ import annotations
 
-import base64
 import hashlib
 import hmac
 import json
 import secrets
 import time
-from dataclasses import dataclass, field
-from typing import Any, Optional
+from dataclasses import dataclass
+from typing import Any
 
 
 @dataclass
@@ -35,13 +34,13 @@ class PolicyPackValidationResult:
     pack_id: str
     version: str
     rules_count: int
-    validation_error: Optional[str] = None
+    validation_error: str | None = None
 
 
 class ImmutableSignedPolicyPackManager:
     """Creates, signs, and cryptographically validates immutable policy packages."""
 
-    def __init__(self, signing_secret: Optional[bytes] = None) -> None:
+    def __init__(self, signing_secret: bytes | None = None) -> None:
         self._signing_secret = signing_secret or secrets.token_bytes(32)
 
     def create_policy_pack(
@@ -69,7 +68,7 @@ class ImmutableSignedPolicyPackManager:
             created_at_epoch=now,
         )
 
-    def verify_and_unpack(self, pack: SignedPolicyPack) -> tuple[PolicyPackValidationResult, Optional[dict[str, Any]]]:
+    def verify_and_unpack(self, pack: SignedPolicyPack) -> tuple[PolicyPackValidationResult, dict[str, Any] | None]:
         """Validate signature and unpack policy payload."""
         # Check payload integrity
         serialized = json.dumps(pack.policies_payload, sort_keys=True).encode("utf-8")

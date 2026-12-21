@@ -95,7 +95,14 @@ def classify_and_redact(text: str) -> FirewallResult:
     if not isinstance(text, str):
         text = str(text)
 
-    severity_order = [DataClass.PUBLIC, DataClass.INTERNAL, DataClass.PERSONAL, DataClass.SENSITIVE, DataClass.SECRET, DataClass.RESTRICTED]
+    severity_order = [
+        DataClass.PUBLIC,
+        DataClass.INTERNAL,
+        DataClass.PERSONAL,
+        DataClass.SENSITIVE,
+        DataClass.SECRET,
+        DataClass.RESTRICTED,
+    ]
     worst = DataClass.PUBLIC
     redaction_count = 0
     result_text = text

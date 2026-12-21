@@ -8,10 +8,9 @@ Implements Stage 9 Maintainability & Evolvability Architecture:
 
 from __future__ import annotations
 
-import inspect
 from dataclasses import dataclass, field
 from enum import Enum
-from typing import Any, Callable, Optional
+from typing import Any
 
 
 class ContractChangeType(str, Enum):

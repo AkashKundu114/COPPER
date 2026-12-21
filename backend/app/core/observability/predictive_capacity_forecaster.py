@@ -8,9 +8,7 @@ Implements Stage 12 Unified Observability Architecture:
 
 from __future__ import annotations
 
-import time
-from dataclasses import dataclass, field
-from typing import Optional
+from dataclasses import dataclass
 
 
 @dataclass
@@ -21,7 +19,7 @@ class CapacityForecast:
     projected_value_72h: float
     capacity_limit: float
     breach_projected: bool
-    hours_to_exhaustion: Optional[float]
+    hours_to_exhaustion: float | None
     recommended_action: str
 
 
@@ -30,7 +28,7 @@ class PredictiveCapacityForecaster:
 
     def __init__(self, alpha: float = 0.3, beta: float = 0.1) -> None:
         self.alpha = alpha  # Level smoothing factor
-        self.beta = beta    # Trend smoothing factor
+        self.beta = beta  # Trend smoothing factor
         self._history: dict[str, list[float]] = {}
 
     def record_reading(self, metric_name: str, value: float) -> None:

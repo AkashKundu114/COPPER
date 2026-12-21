@@ -7,15 +7,13 @@ and RFC 7807 error envelopes.
 
 from __future__ import annotations
 
-import json
 import time
-from dataclasses import asdict, dataclass, field
+from dataclasses import dataclass, field
 from typing import Any
 
 from app.core.interop.deprecation_manager import DeprecationManager
 from app.core.interop.errors import COPPERErrorResponse, ErrorCode
 from app.core.interop.mcp_adapter import MCPAdapter
-from app.core.logger import logger
 
 
 @dataclass

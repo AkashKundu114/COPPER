@@ -46,6 +46,7 @@ class ErrorCode(str, Enum):
 @dataclass
 class COPPERErrorResponse:
     """Canonical RFC 7807 Problem Details representation."""
+
     error_code: ErrorCode
     message: str
     status_code: int = 500

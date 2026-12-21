@@ -10,7 +10,7 @@ from __future__ import annotations
 import hashlib
 import json
 import time
-from dataclasses import asdict, dataclass, field
+from dataclasses import asdict, dataclass
 from typing import Any
 
 from app.core.logger import logger
@@ -56,16 +56,36 @@ class DataPortabilityExporter:
         now = time.time()
         export_id = f"PORT-{hashlib.sha256(f'{user_id}:{now}'.encode()).hexdigest()[:12].upper()}"
 
-        user_mems = memories if memories is not None else [
-            {"memory_id": "mem_01", "category": "user_preference", "content": "Prefers local inference", "timestamp": now - 3600}
-        ]
-        user_hist = history if history is not None else [
-            {"turn_id": "turn_01", "role": "user", "text": "Analyze COPPER architecture", "timestamp": now - 1800},
-            {"turn_id": "turn_02", "role": "assistant", "text": "Analyzing system modules...", "timestamp": now - 1795},
-        ]
-        user_ents = entities if entities is not None else [
-            {"entity_id": "ent_01", "name": "COPPER", "type": "ArchitectureFramework", "confidence": 0.99}
-        ]
+        user_mems = (
+            memories
+            if memories is not None
+            else [
+                {
+                    "memory_id": "mem_01",
+                    "category": "user_preference",
+                    "content": "Prefers local inference",
+                    "timestamp": now - 3600,
+                }
+            ]
+        )
+        user_hist = (
+            history
+            if history is not None
+            else [
+                {"turn_id": "turn_01", "role": "user", "text": "Analyze COPPER architecture", "timestamp": now - 1800},
+                {
+                    "turn_id": "turn_02",
+                    "role": "assistant",
+                    "text": "Analyzing system modules...",
+                    "timestamp": now - 1795,
+                },
+            ]
+        )
+        user_ents = (
+            entities
+            if entities is not None
+            else [{"entity_id": "ent_01", "name": "COPPER", "type": "ArchitectureFramework", "confidence": 0.99}]
+        )
 
         counts = {
             "memories": len(user_mems),
@@ -86,9 +106,7 @@ class DataPortabilityExporter:
             archive_hash=archive_hash,
         )
 
-        verification_digest = hashlib.sha256(
-            f"{archive_hash}:{meta.export_id}:{now}".encode("utf-8")
-        ).hexdigest()
+        verification_digest = hashlib.sha256(f"{archive_hash}:{meta.export_id}:{now}".encode()).hexdigest()
 
         package = DataPortabilityPackage(
             metadata=meta,

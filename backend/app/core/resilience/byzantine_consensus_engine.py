@@ -10,11 +10,9 @@ from __future__ import annotations
 
 import hashlib
 import json
-import secrets
-import time
-from dataclasses import dataclass, field
+from dataclasses import dataclass
 from enum import Enum
-from typing import Any, Optional
+from typing import Any
 
 
 class PBFTPhase(str, Enum):
@@ -54,11 +52,11 @@ class ByzantineConsensusEngine:
         self.quorum_size = 2 * self.f_max_faulty + 1
 
         self._prepare_votes: dict[int, dict[str, str]] = {}  # seq -> {sender: digest}
-        self._commit_votes: dict[int, dict[str, str]] = {}   # seq -> {sender: signature}
-        self._committed_state: dict[int, str] = {}           # seq -> digest
+        self._commit_votes: dict[int, dict[str, str]] = {}  # seq -> {sender: signature}
+        self._committed_state: dict[int, str] = {}  # seq -> digest
 
     def _sign_payload(self, payload: str) -> str:
-        return hashlib.sha256(f"{self.node_id}:{payload}".encode("utf-8")).hexdigest()
+        return hashlib.sha256(f"{self.node_id}:{payload}".encode()).hexdigest()
 
     def create_pre_prepare(self, sequence_number: int, proposal_data: dict[str, Any]) -> PBFTMessage:
         """Primary node creates pre-prepare message for new transaction/block proposal."""
@@ -74,7 +72,7 @@ class ByzantineConsensusEngine:
             signature=sig,
         )
 
-    def process_prepare(self, msg: PBFTMessage) -> Optional[PBFTMessage]:
+    def process_prepare(self, msg: PBFTMessage) -> PBFTMessage | None:
         """Replica records prepare vote. Returns COMMIT message once 2f+1 prepares collected."""
         seq = msg.sequence_number
         if seq not in self._prepare_votes:
@@ -125,14 +123,16 @@ class ByzantineConsensusEngine:
         commit_msg = None
 
         # Simulate quorum of prepare messages from replicas
-        for node in self.cluster_nodes[:self.quorum_size]:
+        for node in self.cluster_nodes[: self.quorum_size]:
             msg = PBFTMessage(
                 phase=PBFTPhase.PREPARE,
                 view_number=self.view_number,
                 sequence_number=sequence_number,
                 digest=pre_prep.digest,
                 sender_id=node,
-                signature=self._sign_payload(f"{PBFTPhase.PREPARE}:{self.view_number}:{sequence_number}:{pre_prep.digest}"),
+                signature=self._sign_payload(
+                    f"{PBFTPhase.PREPARE}:{self.view_number}:{sequence_number}:{pre_prep.digest}"
+                ),
             )
             c = self.process_prepare(msg)
             if c is not None:
@@ -140,14 +140,16 @@ class ByzantineConsensusEngine:
 
         # Simulate quorum of commit messages
         decision = None
-        for node in self.cluster_nodes[:self.quorum_size]:
+        for node in self.cluster_nodes[: self.quorum_size]:
             c_msg = PBFTMessage(
                 phase=PBFTPhase.COMMIT,
                 view_number=self.view_number,
                 sequence_number=sequence_number,
                 digest=pre_prep.digest,
                 sender_id=node,
-                signature=self._sign_payload(f"{PBFTPhase.COMMIT}:{self.view_number}:{sequence_number}:{pre_prep.digest}"),
+                signature=self._sign_payload(
+                    f"{PBFTPhase.COMMIT}:{self.view_number}:{sequence_number}:{pre_prep.digest}"
+                ),
             )
             decision = self.process_commit(c_msg)
 

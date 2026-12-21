@@ -11,8 +11,7 @@ from __future__ import annotations
 import math
 import random
 import re
-from dataclasses import dataclass, field
-from typing import Any, Optional
+from dataclasses import dataclass
 
 
 @dataclass
@@ -46,10 +45,10 @@ class SyntheticPrivacyGenerator:
         u = min(0.4999999, max(-0.4999999, u))
         return -scale * math.copysign(1.0, u) * math.log(1.0 - 2.0 * abs(u))
 
-    def compute_privacy_parameters(self, sensitivity: float, epsilon: Optional[float] = None) -> PrivacyBudgetGuarantee:
+    def compute_privacy_parameters(self, sensitivity: float, epsilon: float | None = None) -> PrivacyBudgetGuarantee:
         eps = epsilon if epsilon is not None else self.default_epsilon
         laplace_scale = sensitivity / max(eps, 1e-6)
-        variance = 2.0 * (laplace_scale ** 2)
+        variance = 2.0 * (laplace_scale**2)
 
         return PrivacyBudgetGuarantee(
             epsilon=eps,
@@ -64,7 +63,7 @@ class SyntheticPrivacyGenerator:
         base_value: float,
         metric_name: str,
         sensitivity: float = 1.0,
-        epsilon: Optional[float] = None,
+        epsilon: float | None = None,
     ) -> tuple[float, PrivacyBudgetGuarantee]:
         """Apply differential privacy noise to a continuous telemetry metric."""
         budget = self.compute_privacy_parameters(sensitivity, epsilon)

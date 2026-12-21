@@ -62,11 +62,7 @@ class CreativeFatigueDetector:
         current_ctr = sorted_pts[-1].ctr
         peak_ctr = max(ctrs) if ctrs else current_ctr
 
-        ctr_decay = (
-            max(0.0, (peak_ctr - current_ctr) / peak_ctr)
-            if peak_ctr > 0
-            else 0.0
-        )
+        ctr_decay = max(0.0, (peak_ctr - current_ctr) / peak_ctr) if peak_ctr > 0 else 0.0
 
         is_fatigued = False
         if current_freq >= self.frequency_threshold and ctr_decay >= self.decay_threshold:

@@ -9,8 +9,7 @@ Implements Stage 12 Zero-Trust Security Architecture:
 from __future__ import annotations
 
 import secrets
-from dataclasses import dataclass, field
-from typing import Optional
+from dataclasses import dataclass
 
 
 @dataclass

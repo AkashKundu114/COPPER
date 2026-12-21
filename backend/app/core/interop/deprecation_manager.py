@@ -6,9 +6,8 @@ and RFC 8594-compliant HTTP deprecation metadata.
 
 from __future__ import annotations
 
-import time
-from dataclasses import dataclass, field
-from datetime import datetime, timezone
+from dataclasses import dataclass
+from datetime import UTC, datetime
 from typing import Any
 
 from app.core.logger import logger
@@ -40,7 +39,7 @@ class DeprecationManager:
         deprecated_since: str | None = None,
     ) -> DeprecationNotice:
         """Registers a formal deprecation schedule for an API contract or component."""
-        dep_since = deprecated_since or datetime.now(timezone.utc).strftime("%Y-%m-%d")
+        dep_since = deprecated_since or datetime.now(UTC).strftime("%Y-%m-%d")
         notice = DeprecationNotice(
             component_name=component_name,
             current_version=current_version,
@@ -81,8 +80,8 @@ class DeprecationManager:
 
         notice = self._notices[component_name]
         try:
-            sunset_dt = datetime.strptime(notice.sunset_date, "%Y-%m-%d").replace(tzinfo=timezone.utc)
-            return datetime.now(timezone.utc) >= sunset_dt
+            sunset_dt = datetime.strptime(notice.sunset_date, "%Y-%m-%d").replace(tzinfo=UTC)
+            return datetime.now(UTC) >= sunset_dt
         except ValueError:
             return False
 

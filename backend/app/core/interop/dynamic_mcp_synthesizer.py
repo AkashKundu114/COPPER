@@ -9,8 +9,8 @@ Implements Stage 8 Interoperability & Integration Architecture:
 from __future__ import annotations
 
 import json
-from dataclasses import dataclass, field
-from typing import Any, Callable, Awaitable, Optional
+from dataclasses import dataclass
+from typing import Any
 
 
 @dataclass
@@ -25,9 +25,9 @@ class MCPToolDefinition:
 @dataclass
 class MCPResponse:
     jsonrpc: str = "2.0"
-    id: Optional[str | int] = None
-    result: Optional[dict[str, Any]] = None
-    error: Optional[dict[str, Any]] = None
+    id: str | int | None = None
+    result: dict[str, Any] | None = None
+    error: dict[str, Any] | None = None
 
 
 class DynamicMCPSynthesizer:
@@ -54,7 +54,9 @@ class DynamicMCPSynthesizer:
                     clean_path = path.strip("/").replace("/", "_").replace("{", "").replace("}", "")
                     operation_id = f"{method.lower()}_{clean_path}"
 
-                description = operation.get("summary") or operation.get("description") or f"Call {method.upper()} {path}"
+                description = (
+                    operation.get("summary") or operation.get("description") or f"Call {method.upper()} {path}"
+                )
 
                 # Extract schema parameters
                 properties: dict[str, Any] = {}
@@ -144,13 +146,15 @@ class DynamicMCPSynthesizer:
                     "content": [
                         {
                             "type": "text",
-                            "text": json.dumps({
-                                "status": "executed",
-                                "tool": tool_name,
-                                "endpoint": tool.endpoint_path,
-                                "method": tool.http_method,
-                                "arguments_received": arguments,
-                            }),
+                            "text": json.dumps(
+                                {
+                                    "status": "executed",
+                                    "tool": tool_name,
+                                    "endpoint": tool.endpoint_path,
+                                    "method": tool.http_method,
+                                    "arguments_received": arguments,
+                                }
+                            ),
                         }
                     ],
                     "isError": False,

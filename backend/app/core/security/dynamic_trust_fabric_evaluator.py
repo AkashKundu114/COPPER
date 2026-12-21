@@ -9,16 +9,15 @@ Implements Stage 13 Zero-Trust Security Architecture:
 from __future__ import annotations
 
 import time
-from dataclasses import dataclass, field
+from dataclasses import dataclass
 from enum import Enum
-from typing import Optional
 
 
 class TrustTier(str, Enum):
-    TRUSTED = "TRUSTED"           # Score >= 0.80: Full privileged access
-    PROBATIONARY = "PROBATIONARY" # Score 0.50 - 0.79: Standard read/write with auditing
-    RESTRICTED = "RESTRICTED"     # Score 0.30 - 0.49: Read-only safe tools
-    REVOKED = "REVOKED"           # Score < 0.30: Immediate access isolation
+    TRUSTED = "TRUSTED"  # Score >= 0.80: Full privileged access
+    PROBATIONARY = "PROBATIONARY"  # Score 0.50 - 0.79: Standard read/write with auditing
+    RESTRICTED = "RESTRICTED"  # Score 0.30 - 0.49: Read-only safe tools
+    REVOKED = "REVOKED"  # Score < 0.30: Immediate access isolation
 
 
 @dataclass

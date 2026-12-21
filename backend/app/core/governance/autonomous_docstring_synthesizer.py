@@ -10,7 +10,6 @@ from __future__ import annotations
 
 import ast
 from dataclasses import dataclass, field
-from typing import Optional
 
 
 @dataclass
@@ -48,10 +47,7 @@ class AutonomousDocstringSynthesizer:
         for node in ast.walk(tree):
             if isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef, ast.ClassDef)):
                 total += 1
-                has_doc = (
-                    ast.get_docstring(node) is not None
-                    and len(ast.get_docstring(node).strip()) > 0
-                )
+                has_doc = ast.get_docstring(node) is not None and len(ast.get_docstring(node).strip()) > 0
 
                 if has_doc:
                     documented += 1

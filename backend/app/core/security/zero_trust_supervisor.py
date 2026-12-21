@@ -9,11 +9,12 @@ from __future__ import annotations
 
 import hashlib
 import time
-from dataclasses import asdict, dataclass, field
+from dataclasses import asdict, dataclass
 from typing import Any
 
 from app.core.logger import logger
-from app.core.security.access_control import Permission, Principal, PrincipalType, Role
+from app.core.security.access_control import Permission
+from app.core.security.auth import PrincipalType
 from app.core.security.security_coordinator import SecurityContext, SecurityVerificationResult, security_coordinator
 
 
@@ -46,7 +47,9 @@ class ZeroTrustSecuritySupervisor:
         self.coordinator = coordinator
         self._revocation_list: dict[str, RevokedTokenRecord] = {}
 
-    def revoke_token(self, token_id: str, reason: str = "Compromised or Expired", operator: str = "security_sentinel") -> None:
+    def revoke_token(
+        self, token_id: str, reason: str = "Compromised or Expired", operator: str = "security_sentinel"
+    ) -> None:
         """Adds a compromised or retired credential to the immutable revocation registry."""
         self._revocation_list[token_id] = RevokedTokenRecord(
             token_id=token_id,
@@ -89,7 +92,7 @@ class ZeroTrustSecuritySupervisor:
         """Generates a cryptographic perimeter attestation certifying zero-trust posture."""
         ts = time.time()
         attestation_id = f"ZTS-CERT-{hashlib.sha256(str(ts).encode()).hexdigest()[:12].upper()}"
-        
+
         # Verify airgap policy
         airgap_ok = True
         perimeter_healthy = True
@@ -106,7 +109,9 @@ class ZeroTrustSecuritySupervisor:
             perimeter_healthy=perimeter_healthy,
             signature=sig,
         )
-        logger.info(f"[ZeroTrustSupervisor] Attestation generated: {attestation_id} (Revocations: {len(self._revocation_list)})")
+        logger.info(
+            f"[ZeroTrustSupervisor] Attestation generated: {attestation_id} (Revocations: {len(self._revocation_list)})"
+        )
         return attestation
 
 

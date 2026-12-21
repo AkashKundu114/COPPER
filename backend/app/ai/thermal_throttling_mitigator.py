@@ -11,14 +11,13 @@ from __future__ import annotations
 import time
 from dataclasses import dataclass, field
 from enum import Enum
-from typing import Optional
 
 
 class ThermalState(str, Enum):
-    NOMINAL = "NOMINAL"       # < 65C
-    WARM = "WARM"             # 65C - 75C
-    HOT = "HOT"               # 75C - 83C
-    CRITICAL = "CRITICAL"     # >= 83C
+    NOMINAL = "NOMINAL"  # < 65C
+    WARM = "WARM"  # 65C - 75C
+    HOT = "HOT"  # 75C - 83C
+    CRITICAL = "CRITICAL"  # >= 83C
 
 
 @dataclass

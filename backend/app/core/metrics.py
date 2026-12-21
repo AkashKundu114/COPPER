@@ -86,7 +86,7 @@ class Histogram:
         self._counts: dict[tuple[tuple[str, str], ...], float] = defaultdict(float)
         self._sums: dict[tuple[tuple[str, str], ...], float] = defaultdict(float)
         self._bucket_counts: dict[tuple[tuple[str, str], ...], dict[float, int]] = defaultdict(
-            lambda: {b: 0 for b in self.buckets}
+            lambda: dict.fromkeys(self.buckets, 0)
         )
 
     def observe(self, value: float, labels: dict[str, str] | None = None) -> None:
@@ -104,7 +104,7 @@ class Histogram:
         return {
             "count": self._counts.get(key, 0.0),
             "sum": self._sums.get(key, 0.0),
-            "buckets": dict(self._bucket_counts.get(key, {b: 0 for b in self.buckets})),
+            "buckets": dict(self._bucket_counts.get(key, dict.fromkeys(self.buckets, 0))),
         }
 
     def get_samples(self) -> list[MetricSample]:
@@ -146,10 +146,16 @@ class PrometheusMetricsRegistry:
             "End-to-end LLM inference latency in seconds",
             buckets=[0.1, 0.25, 0.5, 1.0, 2.0, 5.0, 10.0, 30.0],
         )
-        self.llm_tokens_generated = Counter("copper_llm_tokens_generated_total", "Total tokens generated across all models")
+        self.llm_tokens_generated = Counter(
+            "copper_llm_tokens_generated_total", "Total tokens generated across all models"
+        )
         self.llm_prompt_tokens = Counter("copper_llm_prompt_tokens_total", "Total prompt tokens evaluated")
-        self.llm_tokens_per_second = Gauge("copper_llm_tokens_per_second", "Instantaneous token generation velocity (tokens/sec)")
-        self.inference_queue_depth = Gauge("copper_inference_queue_depth", "Current queue depth of pending inference tasks")
+        self.llm_tokens_per_second = Gauge(
+            "copper_llm_tokens_per_second", "Instantaneous token generation velocity (tokens/sec)"
+        )
+        self.inference_queue_depth = Gauge(
+            "copper_inference_queue_depth", "Current queue depth of pending inference tasks"
+        )
 
         # 3. Agents & Tools
         self.agent_executions = Counter("copper_agent_executions_total", "Total agent task executions")
@@ -175,12 +181,18 @@ class PrometheusMetricsRegistry:
             "Epistemic memory retrieval latency in seconds",
             buckets=[0.005, 0.01, 0.025, 0.05, 0.1, 0.25, 1.0],
         )
-        self.database_status = Gauge("copper_database_connection_status", "Database connection health (1 = healthy, 0 = degraded)")
+        self.database_status = Gauge(
+            "copper_database_connection_status", "Database connection health (1 = healthy, 0 = degraded)"
+        )
 
         # 6. Security & Guardian
-        self.security_events = Counter("copper_security_events_total", "Security events intercepted by firewall and auth")
+        self.security_events = Counter(
+            "copper_security_events_total", "Security events intercepted by firewall and auth"
+        )
         self.guardian_verdicts = Counter("copper_guardian_verdicts_total", "Guardian safety verdicts evaluated")
-        self.telemetry_pipeline_status = Gauge("copper_telemetry_pipeline_status", "Telemetry exporter status (1 = healthy, 0 = degraded)")
+        self.telemetry_pipeline_status = Gauge(
+            "copper_telemetry_pipeline_status", "Telemetry exporter status (1 = healthy, 0 = degraded)"
+        )
 
         self._all_metrics = [
             self.cpu_utilization,
@@ -316,13 +328,7 @@ class PrometheusMetricsRegistry:
 
         for m in self._all_metrics:
             lines.append(f"# HELP {m.name} {m.description}")
-            m_type = (
-                "counter"
-                if isinstance(m, Counter)
-                else "histogram"
-                if isinstance(m, Histogram)
-                else "gauge"
-            )
+            m_type = "counter" if isinstance(m, Counter) else "histogram" if isinstance(m, Histogram) else "gauge"
             lines.append(f"# TYPE {m.name} {m_type}")
 
             for sample in m.get_samples():

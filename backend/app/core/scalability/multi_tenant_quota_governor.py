@@ -9,8 +9,7 @@ Implements Stage 13 Scalability Architecture:
 from __future__ import annotations
 
 import time
-from dataclasses import dataclass, field
-from typing import Optional
+from dataclasses import dataclass
 
 
 @dataclass
@@ -60,7 +59,9 @@ class MultiTenantQuotaGovernor:
         # Refill tokens according to elapsed time
         elapsed = now - bucket.last_leak_epoch
         bucket.last_leak_epoch = now
-        bucket.current_tokens = min(bucket.capacity_tokens, bucket.current_tokens + (elapsed * bucket.fill_rate_per_sec))
+        bucket.current_tokens = min(
+            bucket.capacity_tokens, bucket.current_tokens + (elapsed * bucket.fill_rate_per_sec)
+        )
 
         if bucket.current_tokens >= tokens_count:
             bucket.current_tokens -= tokens_count

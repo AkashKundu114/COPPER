@@ -6,7 +6,7 @@ and VRAM saturation limits per agent, task, and billing cycle.
 
 from __future__ import annotations
 
-from dataclasses import asdict, dataclass, field
+from dataclasses import asdict, dataclass
 from typing import Any
 
 from app.core.logger import logger

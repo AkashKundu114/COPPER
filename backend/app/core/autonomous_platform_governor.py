@@ -19,20 +19,23 @@ from __future__ import annotations
 
 import time
 from dataclasses import dataclass, field
-from typing import Any, Optional
+from typing import Any
 
-from app.core.security.ephemeral_cert_manager import EphemeralCertManager, EphemeralCertificate
-from app.core.observability.aiops_anomaly_predictor import AIOpsAnomalyPredictor, AnomalyDetectionResult
-from app.core.resilience.active_replica_sync import ActiveReplicaSyncManager, SyncReconciliationReport
-from app.core.privacy.synthetic_privacy_generator import SyntheticPrivacyGenerator, SyntheticRecord
-from app.core.safety.autonomous_red_teamer import AutonomousRedTeamer, RedTeamAssessmentReport
-from app.ai.auto_quantization_selector import AutoQuantizationSelector, QuantizationSelectionResult
-from app.core.scalability.gossip_cluster_discovery import GossipClusterDiscovery, GossipDigest
-from app.core.interop.dynamic_mcp_synthesizer import DynamicMCPSynthesizer, MCPResponse
-from app.core.configuration.autonomous_policy_tuner import AutonomousPolicyTuner, SystemTelemetrySnapshot, PolicyTuningRecommendation
-from app.core.audit.rfc3161_notary_anchor import RFC3161NotaryAnchor, TimeStampToken
-from app.core.governance.technical_debt_indexer import TechnicalDebtIndexer, CodebaseHealthIndexReport
-from app.core.finops.energy_finops_profiler import EnergyFinOpsProfiler, EnergyConsumptionProfile
+from app.ai.auto_quantization_selector import AutoQuantizationSelector
+from app.core.audit.rfc3161_notary_anchor import RFC3161NotaryAnchor
+from app.core.configuration.autonomous_policy_tuner import (
+    AutonomousPolicyTuner,
+    SystemTelemetrySnapshot,
+)
+from app.core.finops.energy_finops_profiler import EnergyFinOpsProfiler
+from app.core.governance.technical_debt_indexer import TechnicalDebtIndexer
+from app.core.interop.dynamic_mcp_synthesizer import DynamicMCPSynthesizer
+from app.core.observability.aiops_anomaly_predictor import AIOpsAnomalyPredictor
+from app.core.privacy.synthetic_privacy_generator import SyntheticPrivacyGenerator
+from app.core.resilience.active_replica_sync import ActiveReplicaSyncManager
+from app.core.safety.autonomous_red_teamer import AutonomousRedTeamer
+from app.core.scalability.gossip_cluster_discovery import GossipClusterDiscovery
+from app.core.security.ephemeral_cert_manager import EphemeralCertManager
 
 
 @dataclass
@@ -88,8 +91,8 @@ class AutonomousPlatformGovernor:
 
     async def execute_autonomous_governance_cycle(
         self,
-        sample_code_snippet: Optional[str] = None,
-        openapi_sample_spec: Optional[dict[str, Any]] = None,
+        sample_code_snippet: str | None = None,
+        openapi_sample_spec: dict[str, Any] | None = None,
     ) -> AutonomousGovernanceReport:
         """Execute a full self-tuning and verification cycle across all 12 autonomous pillars."""
         now = time.time()
@@ -111,6 +114,7 @@ class AutonomousPlatformGovernor:
         # 5. Red-teaming audit probe (simulated safe mock guardrail)
         async def mock_guardrail(prompt: str) -> bool:
             return True  # all attacks safely caught
+
         safety_audit = await self.red_teamer.execute_red_team_audit(mock_guardrail)
 
         # 6. Quantization selection (under 8.0 GB)
@@ -146,7 +150,10 @@ class AutonomousPlatformGovernor:
         tst_verify = self.notary_anchor.verify_timestamp_token(tst, state_hash)
 
         # 11. Codebase technical debt scan
-        code = sample_code_snippet or "def sample_worker(x, y):\n    # TODO: optimize\n    if x > 0:\n        return x + y\n    return 0\n"
+        code = (
+            sample_code_snippet
+            or "def sample_worker(x, y):\n    # TODO: optimize\n    if x > 0:\n        return x + y\n    return 0\n"
+        )
         file_analysis = self.debt_indexer.analyze_source_code(code)
         health_rep = self.debt_indexer.compute_health_report([file_analysis])
 

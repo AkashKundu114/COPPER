@@ -58,9 +58,7 @@ class ClusterCoordinator:
         self._nodes[self.node_id] = self_meta
         if self_meta.is_leader:
             self.leader_id = self.node_id
-        logger.info(
-            f"[ClusterCoordinator] Initialized node '{self.node_id}' under profile '{self.profile.value}'"
-        )
+        logger.info(f"[ClusterCoordinator] Initialized node '{self.node_id}' under profile '{self.profile.value}'")
 
     async def send_heartbeat(self, active_tasks: int = 0, vram_free_gb: float = 8.0) -> None:
         """Sends periodic node heartbeat and refreshes status in cluster registry."""
@@ -93,11 +91,7 @@ class ClusterCoordinator:
         """Returns the cluster topology and health metrics."""
         now = time.time()
         # Clean stale nodes (heartbeat > 60s)
-        active_nodes = {
-            nid: meta
-            for nid, meta in self._nodes.items()
-            if (now - meta.last_heartbeat) < 60.0
-        }
+        active_nodes = {nid: meta for nid, meta in self._nodes.items() if (now - meta.last_heartbeat) < 60.0}
         self._nodes = active_nodes
 
         return {

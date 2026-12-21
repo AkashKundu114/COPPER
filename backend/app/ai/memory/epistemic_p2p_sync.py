@@ -17,7 +17,7 @@ import os
 import time
 import uuid
 from dataclasses import asdict, dataclass
-from typing import Any, Optional
+from typing import Any
 
 from cryptography.hazmat.primitives.ciphers.aead import AESGCM
 
@@ -49,7 +49,7 @@ class EpistemicP2PSyncCoordinator:
 
     MAX_TIMESTAMP_SKEW_SEC = 300.0  # 5 minutes anti-replay window
 
-    def __init__(self, local_device_id: Optional[str] = None):
+    def __init__(self, local_device_id: str | None = None):
         self.local_device_id = local_device_id or f"copper_device_{uuid.uuid4().hex[:8]}"
         self._paired_devices: dict[str, bytes] = {}  # device_id -> 32-byte shared secret key
         self._seen_payload_ids: set[str] = set()
@@ -86,7 +86,9 @@ class EpistemicP2PSyncCoordinator:
         now = time.time()
 
         # Compute HMAC signature over header and ciphertext
-        sig_data = f"{payload_id}:{self.local_device_id}:{recip_id}:{now}:{base64.b64encode(ciphertext).decode()}".encode()
+        sig_data = (
+            f"{payload_id}:{self.local_device_id}:{recip_id}:{now}:{base64.b64encode(ciphertext).decode()}".encode()
+        )
         signature = hmac.new(key, sig_data, hashlib.sha256).hexdigest()
 
         return EncryptedSyncPayload(
@@ -118,7 +120,9 @@ class EpistemicP2PSyncCoordinator:
         # 2. Anti-Replay: Check timestamp skew
         now = time.time()
         if abs(now - payload.timestamp) > self.MAX_TIMESTAMP_SKEW_SEC:
-            raise ValueError(f"Payload timestamp skew ({abs(now - payload.timestamp):.1f}s) exceeds window of {self.MAX_TIMESTAMP_SKEW_SEC}s.")
+            raise ValueError(
+                f"Payload timestamp skew ({abs(now - payload.timestamp):.1f}s) exceeds window of {self.MAX_TIMESTAMP_SKEW_SEC}s."
+            )
 
         # 3. Verify HMAC signature
         expected_sig_data = f"{payload.payload_id}:{sender_id}:{payload.recipient_device_id}:{payload.timestamp}:{payload.ciphertext_b64}".encode()

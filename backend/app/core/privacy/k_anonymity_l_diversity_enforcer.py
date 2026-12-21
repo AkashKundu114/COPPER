@@ -9,7 +9,7 @@ Implements Stage 10 Privacy & Data Governance Framework:
 from __future__ import annotations
 
 from dataclasses import dataclass, field
-from typing import Any, Optional
+from typing import Any
 
 
 @dataclass
@@ -70,8 +70,12 @@ class KAnonymityLDiversityEnforcer:
         """Evaluate dataset equivalence classes against k-anonymity and l-diversity thresholds."""
         if not records:
             return AnonymizationComplianceReport(
-                total_records=0, total_classes=0, min_k_achieved=0, min_l_achieved=0,
-                is_fully_compliant=True, suppressed_records_count=0
+                total_records=0,
+                total_classes=0,
+                min_k_achieved=0,
+                min_l_achieved=0,
+                is_fully_compliant=True,
+                suppressed_records_count=0,
             )
 
         # Group records into equivalence classes based on generalized quasi-identifiers

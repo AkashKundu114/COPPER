@@ -83,7 +83,7 @@ class ArchitecturalContractVerifier:
                         continue
                     file_path = Path(root) / f
                     try:
-                        with open(file_path, "r", encoding="utf-8") as source_f:
+                        with open(file_path, encoding="utf-8") as source_f:
                             tree = ast.parse(source_f.read(), filename=str(file_path))
                     except Exception as e:
                         logger.warning(f"Failed to parse {file_path}: {e}")
@@ -120,6 +120,7 @@ class ArchitecturalContractVerifier:
 
         # 1. Verify Tool Contract Registry compatibility
         from app.core.interop.tool_contract import ToolContractWrapper
+
         has_run = hasattr(ToolContractWrapper, "execute_contract")
         checks.append(
             InterfaceComplianceCheck(
@@ -133,6 +134,7 @@ class ArchitecturalContractVerifier:
 
         # 2. Verify Distributed Lock Contract
         from app.core.scalability.distributed_lock import DistributedLockManager
+
         has_acq = hasattr(DistributedLockManager, "acquire_lock")
         has_rel = hasattr(DistributedLockManager, "release_lock")
         is_lock_ok = has_acq and has_rel
@@ -148,6 +150,7 @@ class ArchitecturalContractVerifier:
 
         # 3. Verify Dynamic Policy Enforcer Contract
         from app.core.configuration.runtime_enforcer import DynamicPolicyEnforcer
+
         has_eval = hasattr(DynamicPolicyEnforcer, "evaluate_operation")
         checks.append(
             InterfaceComplianceCheck(

@@ -1,11 +1,9 @@
 """REST Endpoints for Real-Time Human-in-the-Loop Operator Approval."""
 
-from typing import Any, Optional
-from pydantic import BaseModel, Field
 from fastapi import APIRouter, HTTPException
+from pydantic import BaseModel, Field
 
 from app.core.safety.operator_approval_manager import operator_approval_manager
-from app.core.logger import logger
 
 router = APIRouter(prefix="/approval", tags=["operator-approval"])
 
@@ -13,8 +11,8 @@ router = APIRouter(prefix="/approval", tags=["operator-approval"])
 class ApprovalDecisionRequest(BaseModel):
     ticket_id: str = Field(..., description="Unique approval ticket ID")
     approved: bool = Field(..., description="Whether the operator approves the consequential action")
-    reason: Optional[str] = Field("", description="Optional operator justification")
-    confirmed_by: Optional[str] = Field("operator", description="Operator identity or signature")
+    reason: str | None = Field("", description="Optional operator justification")
+    confirmed_by: str | None = Field("operator", description="Operator identity or signature")
 
 
 class CreateTicketRequest(BaseModel):
@@ -22,7 +20,7 @@ class CreateTicketRequest(BaseModel):
     target: str
     actor: str = "agent"
     reason: str
-    timeout_seconds: Optional[float] = 60.0
+    timeout_seconds: float | None = 60.0
 
 
 @router.get("/tickets")
@@ -53,7 +51,7 @@ async def decide_ticket(req: ApprovalDecisionRequest):
     )
     if not success:
         raise HTTPException(status_code=400, detail="Failed to resolve ticket (invalid ID or already decided).")
-    
+
     return {
         "status": "success",
         "ticket_id": req.ticket_id,

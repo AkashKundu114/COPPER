@@ -9,9 +9,8 @@ Implements Stage 9 Configuration & Policy Management Architecture:
 from __future__ import annotations
 
 import copy
-import json
 from dataclasses import dataclass, field
-from typing import Any, Optional
+from typing import Any
 
 
 @dataclass
@@ -35,15 +34,18 @@ class DriftRemediationReport:
 class DriftRemediationOrchestrator:
     """Detects and reconciles runtime configuration drift against declared baselines."""
 
-    def __init__(self, baseline_manifest: Optional[dict[str, Any]] = None) -> None:
-        self.baseline_manifest: dict[str, Any] = copy.deepcopy(baseline_manifest or {
-            "model_runtime.max_vram_gb": 8.0,
-            "model_runtime.default_quantization": "INT4",
-            "security.zero_trust_strict": True,
-            "security.mcp_sandbox_enabled": True,
-            "finops.power_cap_watts": 160.0,
-            "network.local_first_mode": True,
-        })
+    def __init__(self, baseline_manifest: dict[str, Any] | None = None) -> None:
+        self.baseline_manifest: dict[str, Any] = copy.deepcopy(
+            baseline_manifest
+            or {
+                "model_runtime.max_vram_gb": 8.0,
+                "model_runtime.default_quantization": "INT4",
+                "security.zero_trust_strict": True,
+                "security.mcp_sandbox_enabled": True,
+                "finops.power_cap_watts": 160.0,
+                "network.local_first_mode": True,
+            }
+        )
         self.active_runtime_config: dict[str, Any] = copy.deepcopy(self.baseline_manifest)
 
     def set_runtime_override(self, key: str, value: Any) -> None:

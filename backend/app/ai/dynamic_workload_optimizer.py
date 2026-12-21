@@ -7,10 +7,9 @@ asserting strict compliance with the host 8.0 GB VRAM boundary.
 
 from __future__ import annotations
 
-import asyncio
 import hashlib
 import time
-from dataclasses import asdict, dataclass, field
+from dataclasses import asdict, dataclass
 from typing import Any
 
 from app.ai.llm.quantization_vram import quantization_vram_estimator
@@ -95,7 +94,9 @@ class DynamicWorkloadOptimizer:
         oldest = min(candidates, key=lambda s: s.last_accessed)
         del self._slots[oldest.model_name]
         self._eviction_count += 1
-        logger.info(f"[DynamicWorkloadOptimizer] Evicted idle model '{oldest.model_name}' ({oldest.vram_allocated_gb}GB freed)")
+        logger.info(
+            f"[DynamicWorkloadOptimizer] Evicted idle model '{oldest.model_name}' ({oldest.vram_allocated_gb}GB freed)"
+        )
         return oldest.model_name
 
     def evict_idle_models(self) -> int:

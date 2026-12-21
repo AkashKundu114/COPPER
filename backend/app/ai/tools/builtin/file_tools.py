@@ -29,13 +29,19 @@ def _get_allowed_roots() -> list[Path]:
     return [r for r in roots if r.exists()]
 
 
-def validate_safe_path(target_path: str | Path, allow_nonexistent: bool = False) -> tuple[bool, Path | None, str | None]:
+def validate_safe_path(
+    target_path: str | Path, allow_nonexistent: bool = False
+) -> tuple[bool, Path | None, str | None]:
     """Validates that target_path is confined to permitted directory roots (project workspace,"""
     try:
         resolved = Path(target_path).resolve()
 
         if resolved.name.startswith(".env") or resolved.name.lower() in RESTRICTED_FILENAMES:
-            return False, None, f"Access denied: access to sensitive credential/configuration file '{resolved.name}' is prohibited."
+            return (
+                False,
+                None,
+                f"Access denied: access to sensitive credential/configuration file '{resolved.name}' is prohibited.",
+            )
 
         for part in resolved.parts:
             if part.lower() in {".ssh", ".aws", ".azure", ".gnupg"}:
@@ -43,12 +49,20 @@ def validate_safe_path(target_path: str | Path, allow_nonexistent: bool = False)
 
         for sys_dir in RESTRICTED_SYSTEM_DIRS:
             if str(sys_dir).strip() and (resolved == sys_dir or sys_dir in resolved.parents):
-                return False, None, f"Access denied: path '{target_path}' is inside protected system directory '{sys_dir}'."
+                return (
+                    False,
+                    None,
+                    f"Access denied: path '{target_path}' is inside protected system directory '{sys_dir}'.",
+                )
 
         allowed_roots = _get_allowed_roots()
         is_allowed = any(resolved == root or root in resolved.parents for root in allowed_roots)
         if not is_allowed:
-            return False, None, f"Access denied: path '{target_path}' is outside permitted workspace and document boundaries."
+            return (
+                False,
+                None,
+                f"Access denied: path '{target_path}' is outside permitted workspace and document boundaries.",
+            )
 
         return True, resolved, None
     except Exception as e:
@@ -155,7 +169,9 @@ async def file_write(path: str, content: str, mode: str = "overwrite") -> dict[s
                     )
         except Exception as wal_err:
             logger.error(f"TaskWAL mutation recording failed for '{p}': {wal_err}")
-            raise RuntimeError(f"TaskWAL mutation recording failed, aborting write to preserve crash consistency: {wal_err}") from wal_err
+            raise RuntimeError(
+                f"TaskWAL mutation recording failed, aborting write to preserve crash consistency: {wal_err}"
+            ) from wal_err
 
         write_mode = "a" if mode.lower() == "append" else "w"
         with open(p, write_mode, encoding="utf-8") as f:

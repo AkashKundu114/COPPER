@@ -7,10 +7,9 @@ changes or triggers immediate automated rollback with immutable change audit log
 
 from __future__ import annotations
 
-import copy
 import hashlib
 import time
-from dataclasses import asdict, dataclass, field
+from dataclasses import asdict, dataclass
 from typing import Any
 
 from app.core.configuration.change_manager import ConfigChangeManager
@@ -121,8 +120,7 @@ class CanaryConfigRolloutSupervisor:
         )
 
         logger.info(
-            f"[CanaryConfigRollout] Rollout '{rollout_id}' complete: Promoted={promoted}, "
-            f"ChecksPassed={canary_passed}"
+            f"[CanaryConfigRollout] Rollout '{rollout_id}' complete: Promoted={promoted}, ChecksPassed={canary_passed}"
         )
         return report
 

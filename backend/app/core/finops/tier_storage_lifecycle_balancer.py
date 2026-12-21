@@ -9,9 +9,9 @@ Implements Stage 9 Cost & Resource Governance Architecture:
 from __future__ import annotations
 
 import time
-from dataclasses import dataclass, field
+from dataclasses import dataclass
 from enum import IntEnum
-from typing import Any, Optional
+from typing import Any
 
 
 class StorageTier(IntEnum):
@@ -45,13 +45,13 @@ class TierStorageLifecycleBalancer:
 
     # Tier maximum capacity limits in Megabytes
     DEFAULT_CAPACITIES_MB = {
-        StorageTier.VRAM: 8192.0,      # 8.0 GB strict VRAM cap
-        StorageTier.RAM: 32768.0,     # 32.0 GB host RAM
-        StorageTier.SSD: 524288.0,    # 512 GB local SSD
+        StorageTier.VRAM: 8192.0,  # 8.0 GB strict VRAM cap
+        StorageTier.RAM: 32768.0,  # 32.0 GB host RAM
+        StorageTier.SSD: 524288.0,  # 512 GB local SSD
         StorageTier.COLD_ARCHIVE: 2097152.0,  # 2 TB archive
     }
 
-    def __init__(self, tier_capacities: Optional[dict[StorageTier, float]] = None) -> None:
+    def __init__(self, tier_capacities: dict[StorageTier, float] | None = None) -> None:
         self.capacities = tier_capacities or dict(self.DEFAULT_CAPACITIES_MB)
         self._artifacts: dict[str, StorageArtifact] = {}
 
@@ -73,7 +73,7 @@ class TierStorageLifecycleBalancer:
         self._artifacts[artifact_id] = art
         return art
 
-    def access_artifact(self, artifact_id: str) -> Optional[StorageArtifact]:
+    def access_artifact(self, artifact_id: str) -> StorageArtifact | None:
         art = self._artifacts.get(artifact_id)
         if art:
             art.last_accessed = time.time()
@@ -113,7 +113,7 @@ class TierStorageLifecycleBalancer:
                         from_tier=StorageTier.RAM,
                         to_tier=StorageTier.SSD,
                         size_mb=art.size_mb,
-                        reason=f"Stale in RAM: demoted to SSD disk cache.",
+                        reason="Stale in RAM: demoted to SSD disk cache.",
                     )
                 )
 

@@ -9,8 +9,8 @@ Implements Stage 9 Performance & Optimization Architecture:
 from __future__ import annotations
 
 import time
-from dataclasses import dataclass, field
-from typing import Any, Optional
+from dataclasses import dataclass
+from typing import Any
 
 
 @dataclass

@@ -114,7 +114,9 @@ class OllamaClient:
                     if any(k in m_name for k in ["14b", "12b", "coder-abliterated"]):
                         async with httpx.AsyncClient(timeout=5.0) as client:
                             await client.post(f"{self.base_url}/api/chat", json={"model": m_name, "keep_alive": 0})
-                            logger.info(f"[VRAM] Evicted competing model '{m_name}' to dedicate GPU to '{target_model}'")
+                            logger.info(
+                                f"[VRAM] Evicted competing model '{m_name}' to dedicate GPU to '{target_model}'"
+                            )
         except Exception as e:
             logger.debug(f"[VRAM] Error evicting competing models: {e}")
 

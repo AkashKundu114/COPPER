@@ -110,7 +110,7 @@ class ToolContractWrapper:
                 execution_time_ms=round(dur, 2),
             )
 
-        except asyncio.TimeoutError:
+        except TimeoutError:
             dur = (time.perf_counter() - t_start) * 1000.0
             logger.warning(f"[ToolContract] Tool '{tool.name}' timed out after {timeout}s")
             return ContractExecutionResult(

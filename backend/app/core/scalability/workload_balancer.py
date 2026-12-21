@@ -6,11 +6,10 @@ and applies load throttling when host memory or VRAM boundaries approach saturat
 
 from __future__ import annotations
 
-import asyncio
 import hashlib
 import time
-from dataclasses import asdict, dataclass, field
-from typing import Any, Callable, Coroutine
+from dataclasses import asdict, dataclass
+from typing import Any
 
 from app.core.logger import logger
 

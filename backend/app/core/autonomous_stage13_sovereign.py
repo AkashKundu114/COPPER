@@ -18,21 +18,25 @@ Unifies all 12 Stage 13 architectural subsystems into the sovereign immune and o
 from __future__ import annotations
 
 import time
-from dataclasses import dataclass, field
-from typing import Any, Optional
+from dataclasses import dataclass
 
-from app.core.security.dynamic_trust_fabric_evaluator import DynamicTrustFabricEvaluator, TrustEvaluationResult, TrustTier
-from app.core.observability.neuromorphic_anomaly_spiker import NeuromorphicAnomalySpiker, AnomalySpikeEvent
-from app.core.resilience.verifiable_delay_consensus_timer import VerifiableDelayConsensusTimer, VDFOutput
+from app.ai.sparse_activation_kernel_governor import SparseActivationKernelGovernor
+from app.core.audit.verifiable_credential_issuer import VerifiableCredentialIssuer
+from app.core.configuration.autonomous_policy_compiler import AutonomousPolicyCompiler
+from app.core.finops.carbon_negative_energy_scheduler import CarbonNegativeEnergyScheduler
+from app.core.governance.autonomous_docstring_synthesizer import (
+    AutonomousDocstringSynthesizer,
+)
+from app.core.interop.dynamic_graphql_mcp_gateway import DynamicGraphQLMCPGateway
+from app.core.observability.neuromorphic_anomaly_spiker import NeuromorphicAnomalySpiker
 from app.core.privacy.oblivious_ram_simulator import ObliviousRAMSimulator
-from app.core.safety.autonomous_zero_day_immune_system import AutonomousZeroDayImmuneSystem, ImmuneDefenseReport
-from app.ai.sparse_activation_kernel_governor import SparseActivationKernelGovernor, MoERoutingDecision
-from app.core.scalability.multi_tenant_quota_governor import MultiTenantQuotaGovernor, QuotaAdmissionDecision
-from app.core.interop.dynamic_graphql_mcp_gateway import DynamicGraphQLMCPGateway, GraphQLResponse
-from app.core.configuration.autonomous_policy_compiler import AutonomousPolicyCompiler, CompiledPolicy
-from app.core.audit.verifiable_credential_issuer import VerifiableCredentialIssuer, VerifiableCredential
-from app.core.governance.autonomous_docstring_synthesizer import AutonomousDocstringSynthesizer, DocumentationCoverageReport
-from app.core.finops.carbon_negative_energy_scheduler import CarbonNegativeEnergyScheduler, GreenScheduleResult
+from app.core.resilience.verifiable_delay_consensus_timer import VerifiableDelayConsensusTimer
+from app.core.safety.autonomous_zero_day_immune_system import AutonomousZeroDayImmuneSystem
+from app.core.scalability.multi_tenant_quota_governor import MultiTenantQuotaGovernor
+from app.core.security.dynamic_trust_fabric_evaluator import (
+    DynamicTrustFabricEvaluator,
+    TrustTier,
+)
 
 
 @dataclass
@@ -117,6 +121,7 @@ class AutonomousStage13Sovereign:
         # 8. Dynamic GraphQL Gateway
         async def resolve_system_health(args):
             return "HEALTHY"
+
         self.graphql_gateway.register_resolver("health", resolve_system_health)
         gql_res = await self.graphql_gateway.execute_query("{ health }")
         gql_ok = gql_res.data is not None and "health" in gql_res.data
@@ -126,7 +131,9 @@ class AutonomousStage13Sovereign:
         rule_eval = self.policy_compiler.evaluate_compiled_policy("rule-vram-safe", {"max_vram_gb": 4.5})
 
         # 10. W3C Verifiable Credential
-        vc = self.vc_issuer.issue_credential("did:copper:agent-worker-01", {"task": "sovereign_cycle", "status": "verified"})
+        vc = self.vc_issuer.issue_credential(
+            "did:copper:agent-worker-01", {"task": "sovereign_cycle", "status": "verified"}
+        )
         vc_ok = self.vc_issuer.verify_credential(vc)
 
         # 11. Docstring Synthesis

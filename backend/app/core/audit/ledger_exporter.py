@@ -9,7 +9,7 @@ from __future__ import annotations
 import hashlib
 import json
 import time
-from dataclasses import dataclass, field
+from dataclasses import dataclass
 from typing import Any
 
 from app.core.audit.audit_service import AuditService, audit_service
@@ -56,9 +56,7 @@ class AuditLedgerExporter:
         export_time = time.time()
         blocks_dicts = [b.to_dict() for b in raw_events]
         bundle_payload = json.dumps(blocks_dicts, sort_keys=True)
-        package_sig = hashlib.sha256(
-            f"{export_time}:{export_requestor}:{bundle_payload}".encode("utf-8")
-        ).hexdigest()
+        package_sig = hashlib.sha256(f"{export_time}:{export_requestor}:{bundle_payload}".encode()).hexdigest()
 
         genesis_hash = raw_events[0].entry_hash if raw_events else ""
         head_hash = raw_events[-1].entry_hash if raw_events else ""

@@ -8,9 +8,7 @@ from __future__ import annotations
 
 import json
 import logging
-import os
-import sys
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from pathlib import Path
 from typing import Any
 
@@ -31,7 +29,7 @@ class JSONLogFormatter(logging.Formatter):
     def format(self, record: logging.LogRecord) -> str:
         # Base structured payload
         log_payload: dict[str, Any] = {
-            "timestamp": datetime.now(timezone.utc).isoformat(),
+            "timestamp": datetime.now(UTC).isoformat(),
             "service": self.service_name,
             "level": record.levelname,
             "logger": record.name,
@@ -118,7 +116,7 @@ def configure_structured_logging(
 structured_logger = configure_structured_logging()
 
 
-def get_json_logger(name: str = "copper", log_file: Optional[str] = None) -> logging.Logger:
+def get_json_logger(name: str = "copper", log_file: str | None = None) -> logging.Logger:
     """Returns a logger instance configured with JSONLogFormatter and RedactingFilter."""
     logger = logging.getLogger(name)
     logger.setLevel(logging.INFO)

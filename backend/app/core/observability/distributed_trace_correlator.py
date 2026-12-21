@@ -12,14 +12,14 @@ import re
 import secrets
 import time
 from dataclasses import dataclass, field
-from typing import Any, Optional
+from typing import Any
 
 
 @dataclass
 class DistributedSpan:
     trace_id: str
     span_id: str
-    parent_span_id: Optional[str]
+    parent_span_id: str | None
     operation_name: str
     node_id: str
     start_time_epoch: float
@@ -37,7 +37,7 @@ class DistributedTraceCorrelator:
         self.local_node_id = local_node_id
         self._spans_by_trace: dict[str, list[DistributedSpan]] = {}
 
-    def generate_traceparent(self, trace_id: Optional[str] = None, parent_span_id: Optional[str] = None) -> str:
+    def generate_traceparent(self, trace_id: str | None = None, parent_span_id: str | None = None) -> str:
         """Format a W3C traceparent header string."""
         tid = trace_id or secrets.token_hex(16)
         sid = parent_span_id or secrets.token_hex(8)
@@ -54,9 +54,9 @@ class DistributedTraceCorrelator:
         self,
         operation_name: str,
         trace_id: str,
-        parent_span_id: Optional[str],
+        parent_span_id: str | None,
         duration_ms: float,
-        attributes: Optional[dict[str, Any]] = None,
+        attributes: dict[str, Any] | None = None,
     ) -> DistributedSpan:
         """Record an executed span under a distributed trace."""
         span_id = secrets.token_hex(8)

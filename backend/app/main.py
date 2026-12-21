@@ -35,7 +35,6 @@ from app.api.routes import (
     approval,
     audit,
     auth,
-    audit,
     briefing,
     cache,
     catalog,
@@ -105,6 +104,7 @@ async def lifespan(app: FastAPI):
     model_tier_manager.start()
     try:
         from app.core.inference_queue import inference_queue
+
         await inference_queue.start()
     except Exception as e:
         logger.warning(f"Inference queue startup error: {e}")
@@ -156,6 +156,7 @@ async def lifespan(app: FastAPI):
 
     try:
         from app.core.inference_queue import inference_queue
+
         await inference_queue.stop()
     except Exception as e:
         logger.warning(f"Inference queue shutdown error: {e}")
@@ -256,6 +257,7 @@ app = FastAPI(
 app.add_middleware(SecurityHeadersMiddleware)
 app.add_middleware(RequestSizeLimitMiddleware)
 from app.core.security.rate_limiter import RateLimiterMiddleware
+
 if getattr(settings, "RATE_LIMIT_ENABLED", True):
     app.add_middleware(RateLimiterMiddleware)
 app.add_middleware(
@@ -279,6 +281,8 @@ async def unhandled_exception_handler(request: Request, exc: Exception):
             "message": "An internal server error occurred.",
         },
     )
+
+
 app.include_router(ambient.router, prefix="/api/v1")
 app.include_router(chat.router, prefix="/api/v1")
 app.include_router(clipboard.router, prefix="/api/v1")

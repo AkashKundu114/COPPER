@@ -8,14 +8,13 @@ from __future__ import annotations
 import ipaddress
 import socket
 import urllib.parse
-from typing import Any
 
 from app.core.config import NetworkMode, settings
-from app.core.logger import logger
 
 
 class SSRFViolationError(RuntimeError):
     """Raised when an outbound network request attempts to probe private subnets or cloud metadata."""
+
     pass
 
 
@@ -48,14 +47,16 @@ class NetworkSecurityPolicy:
 
     def validate_url(self, target_url: str, allow_loopback: bool | None = None) -> str:
         """Validates that a URL conforms to current network egress mode and SSRF rules.
-        
+
         Returns the sanitized URL string, or raises SSRFViolationError.
         """
         clean_url = target_url.strip()
         parsed = urllib.parse.urlparse(clean_url)
 
         if parsed.scheme.lower() not in {"http", "https"}:
-            raise SSRFViolationError(f"Prohibited protocol scheme: '{parsed.scheme}'. Only HTTP and HTTPS are permitted.")
+            raise SSRFViolationError(
+                f"Prohibited protocol scheme: '{parsed.scheme}'. Only HTTP and HTTPS are permitted."
+            )
 
         hostname = (parsed.hostname or "").lower().strip()
         if not hostname:
@@ -85,11 +86,7 @@ class NetworkSecurityPolicy:
             raise SSRFViolationError(f"DNS resolution failure for host '{hostname}': {e}")
 
         # Check if loopback is permitted
-        loopback_allowed = (
-            allow_loopback
-            if allow_loopback is not None
-            else (mode == NetworkMode.LOCAL_SERVICES)
-        )
+        loopback_allowed = allow_loopback if allow_loopback is not None else (mode == NetworkMode.LOCAL_SERVICES)
 
         for ip_str in resolved_ips:
             try:
@@ -99,7 +96,9 @@ class NetworkSecurityPolicy:
 
             # Check cloud metadata IP range
             if ip in ipaddress.ip_network("169.254.0.0/16"):
-                raise SSRFViolationError(f"Access denied: Target IP '{ip_str}' is within protected link-local metadata space.")
+                raise SSRFViolationError(
+                    f"Access denied: Target IP '{ip_str}' is within protected link-local metadata space."
+                )
 
             # Mode 2: LOCAL_SERVICES (strictly loopback services only, e.g. SearXNG on 127.0.0.1)
             if mode == NetworkMode.LOCAL_SERVICES:
@@ -111,7 +110,9 @@ class NetworkSecurityPolicy:
             elif mode == NetworkMode.USER_AUTHORIZED_EGRESS:
                 if ip.is_loopback:
                     if not loopback_allowed:
-                        raise SSRFViolationError(f"Access denied: Loopback connection to '{hostname}' ({ip_str}) blocked in standard egress mode.")
+                        raise SSRFViolationError(
+                            f"Access denied: Loopback connection to '{hostname}' ({ip_str}) blocked in standard egress mode."
+                        )
                 elif ip.is_private:
                     raise SSRFViolationError(
                         f"SSRF Protection: Outbound connection to private intranet IP '{ip_str}' ({hostname}) is blocked."

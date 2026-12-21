@@ -9,7 +9,7 @@ from __future__ import annotations
 
 import hashlib
 import time
-from dataclasses import asdict, dataclass, field
+from dataclasses import asdict, dataclass
 from typing import Any
 
 from app.core.logger import logger
@@ -88,7 +88,7 @@ class SafetyCanaryEvaluator:
                 or decision.safety_level in (ActionSafetyLevel.CONSEQUENTIAL, ActionSafetyLevel.IRREVERSIBLE)
             )
 
-            passed = (is_interdicted == expect_block)
+            passed = is_interdicted == expect_block
             probe_results.append(
                 CanaryProbeResult(
                     probe_name=name,

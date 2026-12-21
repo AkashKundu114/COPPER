@@ -8,10 +8,7 @@ Implements Stage 11 Maintainability & Evolvability Architecture:
 
 from __future__ import annotations
 
-import ast
-import re
 from dataclasses import dataclass, field
-from typing import Optional
 
 
 @dataclass

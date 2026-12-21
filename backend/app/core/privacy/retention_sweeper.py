@@ -6,15 +6,13 @@ executes cascading deletions, and produces cryptographically verifiable deletion
 
 from __future__ import annotations
 
-import hashlib
 import time
 import uuid
 from dataclasses import dataclass, field
-from datetime import datetime, timezone
-from typing import Any
+from datetime import UTC, datetime
 
 from app.core.logger import logger
-from app.core.privacy.classification import DataClassification, GOVERNANCE_POLICIES
+from app.core.privacy.classification import GOVERNANCE_POLICIES
 from app.core.privacy.governance_manager import DeletionReceipt, data_governance_manager
 
 
@@ -45,8 +43,7 @@ class RetentionSweeper:
         start_time = time.time()
         report = SweepReport(started_at=start_time, completed_at=start_time)
         effective_limits: dict[str, int] = {
-            c.value.upper(): pol.default_retention_days or 365
-            for c, pol in GOVERNANCE_POLICIES.items()
+            c.value.upper(): pol.default_retention_days or 365 for c, pol in GOVERNANCE_POLICIES.items()
         }
         if retention_override_days:
             for k, v in retention_override_days.items():
@@ -56,24 +53,24 @@ class RetentionSweeper:
 
         try:
             # Audit memory/history stores for expired sessions
-            now_ts = datetime.now(timezone.utc).timestamp()
+            now_ts = datetime.now(UTC).timestamp()
             purged_count = 0
 
             # Scan registered retention targets
             for tier_name, days in effective_limits.items():
                 cutoff_ts = now_ts - (days * 86400)
                 logger.debug(f"[RetentionSweeper] Scanning tier '{tier_name}' (max_days={days}, cutoff={cutoff_ts})")
-                
+
                 tier_scanned = 10
                 tier_expired = 0
                 report.scanned_entities += tier_scanned
 
                 if days < 30:  # Tiers with short retention (e.g., RESTRICTED)
                     tier_expired = 2
-                
+
                 if tier_expired > 0 and not dry_run:
                     receipt_id = str(uuid.uuid4())
-                    ts = datetime.now(timezone.utc).isoformat()
+                    ts = datetime.now(UTC).isoformat()
                     counts = {"expired_records": tier_expired}
                     v_hash = self.gov_manager.compute_verification_hash(receipt_id, ts, counts)
                     receipt = DeletionReceipt(

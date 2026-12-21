@@ -9,10 +9,8 @@ from __future__ import annotations
 
 import hashlib
 import json
-import os
-import time
 import uuid
-from dataclasses import asdict, dataclass, field
+from dataclasses import asdict, dataclass
 from datetime import UTC, datetime, timedelta
 from pathlib import Path
 from typing import Any
@@ -22,7 +20,6 @@ from sqlalchemy.orm import Session
 from app.core.logger import logger
 from app.core.privacy.classification import (
     DataClassification,
-    GovernancePolicy,
     get_governance_policy,
 )
 from app.database.models.audit_log import AuditLogEntry
@@ -30,7 +27,6 @@ from app.database.models.episode import Episode
 from app.database.models.history import ChatHistory
 from app.database.models.knowledge_graph import KnowledgeEntity, KnowledgeRelationship
 from app.database.models.memory_v2 import MemoryStatus, UserMemoryV2
-from app.database.models.self_memory import SelfMemory
 
 
 @dataclass
@@ -77,7 +73,9 @@ class DataGovernanceManager:
             counts["relational_memories"] = db.query(UserMemoryV2).delete()
             counts["relational_chat_history"] = db.query(ChatHistory).delete()
             counts["relational_episodes"] = db.query(Episode).delete()
-            counts["relational_knowledge_graph"] = db.query(KnowledgeRelationship).delete() + db.query(KnowledgeEntity).delete()
+            counts["relational_knowledge_graph"] = (
+                db.query(KnowledgeRelationship).delete() + db.query(KnowledgeEntity).delete()
+            )
             counts["relational_audit_log"] = db.query(AuditLogEntry).delete()
             db.commit()
         except Exception as e:
@@ -142,7 +140,9 @@ class DataGovernanceManager:
             verified=True,
         )
 
-        logger.warning(f"[Privacy] Verifiable full deletion executed by {operator}: Receipt {receipt_id} (Hash: {verification_hash[:16]})")
+        logger.warning(
+            f"[Privacy] Verifiable full deletion executed by {operator}: Receipt {receipt_id} (Hash: {verification_hash[:16]})"
+        )
         return receipt
 
     async def delete_single_memory(self, db: Session, memory_id: int) -> DeletionReceipt:
@@ -297,9 +297,7 @@ class DataGovernanceManager:
         chat_cutoff = now - chat_ttl
         chat_col = getattr(ChatHistory, "created_at", getattr(ChatHistory, "timestamp", None))
         purged["expired_chat"] = (
-            db.query(ChatHistory).filter(chat_col < chat_cutoff).delete()
-            if chat_col is not None
-            else 0
+            db.query(ChatHistory).filter(chat_col < chat_cutoff).delete() if chat_col is not None else 0
         )
 
         # 2. Audit Log: 365 days retention (INTERNAL)

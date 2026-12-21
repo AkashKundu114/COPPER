@@ -80,7 +80,9 @@ async def resilient_call(
             except CircuitBreakerOpenError as cb_err:
                 circuit_tripped = True
                 attempts.append(
-                    RecoveryAttempt(strategy=f"circuit_breaker:{circuit_breaker_name}", succeeded=False, error=str(cb_err))
+                    RecoveryAttempt(
+                        strategy=f"circuit_breaker:{circuit_breaker_name}", succeeded=False, error=str(cb_err)
+                    )
                 )
                 logger.warning(f"[self-healing] Circuit open for {incident_label}: {cb_err}")
                 break

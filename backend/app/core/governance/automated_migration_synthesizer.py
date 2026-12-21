@@ -9,7 +9,6 @@ Implements Stage 10 Maintainability & Evolvability Architecture:
 from __future__ import annotations
 
 from dataclasses import dataclass, field
-from typing import Any, Optional
 
 
 @dataclass
@@ -17,7 +16,7 @@ class ColumnSchemaSpec:
     name: str
     data_type: str  # "TEXT", "INTEGER", "REAL", "BLOB"
     is_nullable: bool = True
-    default_value: Optional[str] = None
+    default_value: str | None = None
 
 
 @dataclass
@@ -74,7 +73,9 @@ class AutomatedMigrationSynthesizer:
                         default_str = f" DEFAULT {c.default_value}" if c.default_value else ""
                         up_sqls.append(f"ALTER TABLE {tbl_name} ADD COLUMN {col_name} {c.data_type}{default_str};")
                         # Note: SQLite historically doesn't drop columns easily, so down migration flags note
-                        down_sqls.append(f"-- ROLLBACK: Manual rollback needed for dropped column {col_name} on {tbl_name}")
+                        down_sqls.append(
+                            f"-- ROLLBACK: Manual rollback needed for dropped column {col_name} on {tbl_name}"
+                        )
                         added_cols += 1
 
         return MigrationPlan(

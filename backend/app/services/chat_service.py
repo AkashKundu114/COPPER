@@ -193,9 +193,7 @@ class ChatService:
 
             raw_agent_type = cache_match.agent_type or "chat"
             normalized_agent_type = (
-                raw_agent_type.split(".", 1)[1].lower()
-                if raw_agent_type.startswith("AgentType.")
-                else raw_agent_type
+                raw_agent_type.split(".", 1)[1].lower() if raw_agent_type.startswith("AgentType.") else raw_agent_type
             )
 
             await context_engine.append_message(session_id, "user", message)
@@ -353,7 +351,9 @@ class ChatService:
                     if agent:
                         response = await agent.run(message, history, memory_context, provider, session_id=session_id)
                     else:
-                        system = get_system_prompt(AgentType.CHAT, memory_context, self_context, model_name=target_model)
+                        system = get_system_prompt(
+                            AgentType.CHAT, memory_context, self_context, model_name=target_model
+                        )
                         messages = build_messages(system, history, message)
                         response = await langchain_manager.ainvoke(
                             messages, provider, model=target_model, metrics_collector=ollama_metrics
@@ -433,9 +433,7 @@ class ChatService:
                         pass
 
                 if not semantic_cache.is_error_response(response):
-                    stored_agent_type = (
-                        agent_type.value if hasattr(agent_type, "value") else str(agent_type)
-                    )
+                    stored_agent_type = agent_type.value if hasattr(agent_type, "value") else str(agent_type)
                     await semantic_cache.store(
                         message,
                         response,

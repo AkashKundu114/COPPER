@@ -13,7 +13,7 @@ import hmac
 import secrets
 import time
 from dataclasses import dataclass, field
-from typing import Any, Optional
+from typing import Any
 
 
 @dataclass
@@ -57,10 +57,10 @@ class ZKSnarkProofAttester:
         vk = ZKSnarkVerificationKey(
             vk_id=f"vk-{circuit_name[:8]}-{secrets.token_hex(4)}",
             circuit_name=circuit_name,
-            alpha_point=hashlib.sha256(f"{priv_pk}:alpha".encode("utf-8")).hexdigest()[:32],
-            beta_point=hashlib.sha256(f"{priv_pk}:beta".encode("utf-8")).hexdigest()[:32],
-            gamma_point=hashlib.sha256(f"{priv_pk}:gamma".encode("utf-8")).hexdigest()[:32],
-            delta_point=hashlib.sha256(f"{priv_pk}:delta".encode("utf-8")).hexdigest()[:32],
+            alpha_point=hashlib.sha256(f"{priv_pk}:alpha".encode()).hexdigest()[:32],
+            beta_point=hashlib.sha256(f"{priv_pk}:beta".encode()).hexdigest()[:32],
+            gamma_point=hashlib.sha256(f"{priv_pk}:gamma".encode()).hexdigest()[:32],
+            delta_point=hashlib.sha256(f"{priv_pk}:delta".encode()).hexdigest()[:32],
         )
         self._circuits[circuit_name] = vk
         return vk
@@ -76,13 +76,13 @@ class ZKSnarkProofAttester:
             raise ValueError(f"Unknown circuit: {circuit_name}")
 
         pk = self._proving_keys[circuit_name]
-        pub_hash = hashlib.sha256(f"{sorted(public_inputs.items())}".encode("utf-8")).hexdigest()
-        wit_hash = hashlib.sha256(f"{sorted(private_witness.items())}".encode("utf-8")).hexdigest()
+        pub_hash = hashlib.sha256(f"{sorted(public_inputs.items())}".encode()).hexdigest()
+        wit_hash = hashlib.sha256(f"{sorted(private_witness.items())}".encode()).hexdigest()
 
         # Simulated Groth16 curve points (pi_a, pi_b, pi_c)
-        pi_a = hmac.new(pk.encode("utf-8"), f"A:{wit_hash}:{pub_hash}".encode("utf-8"), hashlib.sha256).hexdigest()
-        pi_b = hmac.new(pk.encode("utf-8"), f"B:{wit_hash}:{pub_hash}".encode("utf-8"), hashlib.sha256).hexdigest()
-        pi_c = hmac.new(pk.encode("utf-8"), f"C:{pi_a}:{pi_b}".encode("utf-8"), hashlib.sha256).hexdigest()
+        pi_a = hmac.new(pk.encode("utf-8"), f"A:{wit_hash}:{pub_hash}".encode(), hashlib.sha256).hexdigest()
+        pi_b = hmac.new(pk.encode("utf-8"), f"B:{wit_hash}:{pub_hash}".encode(), hashlib.sha256).hexdigest()
+        pi_c = hmac.new(pk.encode("utf-8"), f"C:{pi_a}:{pi_b}".encode(), hashlib.sha256).hexdigest()
 
         return ZKSnarkProof(
             proof_id=f"snark-{secrets.token_hex(8)}",
@@ -104,7 +104,7 @@ class ZKSnarkProofAttester:
             return False
 
         # Verify public inputs hash consistency
-        expected_pub_hash = hashlib.sha256(f"{sorted(public_inputs.items())}".encode("utf-8")).hexdigest()
+        expected_pub_hash = hashlib.sha256(f"{sorted(public_inputs.items())}".encode()).hexdigest()
         if proof.public_inputs_hash != expected_pub_hash:
             return False
 
@@ -113,5 +113,5 @@ class ZKSnarkProofAttester:
             return False
 
         # Verify pairing equation e(A, B) = e(alpha, beta) * e(pub, gamma) * e(C, delta)
-        expected_c = hmac.new(pk.encode("utf-8"), f"C:{proof.pi_a}:{proof.pi_b}".encode("utf-8"), hashlib.sha256).hexdigest()
+        expected_c = hmac.new(pk.encode("utf-8"), f"C:{proof.pi_a}:{proof.pi_b}".encode(), hashlib.sha256).hexdigest()
         return hmac.compare_digest(proof.pi_c, expected_c)

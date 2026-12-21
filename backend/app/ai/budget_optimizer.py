@@ -135,12 +135,8 @@ class BudgetOptimizer:
             max_key = max(optimized_alloc, key=optimized_alloc.get)
             optimized_alloc[max_key] = round(optimized_alloc[max_key] + diff, 2)
 
-        proj_curr = sum(
-            self.predict_conversions(current_alloc[cid], curves[cid][0], curves[cid][1]) for cid in cids
-        )
-        proj_opt = sum(
-            self.predict_conversions(optimized_alloc[cid], curves[cid][0], curves[cid][1]) for cid in cids
-        )
+        proj_curr = sum(self.predict_conversions(current_alloc[cid], curves[cid][0], curves[cid][1]) for cid in cids)
+        proj_opt = sum(self.predict_conversions(optimized_alloc[cid], curves[cid][0], curves[cid][1]) for cid in cids)
 
         imp_pct = round(((proj_opt - proj_curr) / max(0.01, proj_curr)) * 100, 2)
 

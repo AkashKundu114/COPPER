@@ -10,7 +10,6 @@ from __future__ import annotations
 
 import time
 from dataclasses import dataclass, field
-from typing import Optional
 
 
 @dataclass
@@ -46,7 +45,7 @@ class CarbonFootprintTracker:
         batch_id: str,
         tokens_generated: int,
         kwh_consumed: float,
-        region: Optional[str] = None,
+        region: str | None = None,
     ) -> CarbonEmissionRecord:
         """Calculate and log carbon emissions for an executed inference batch."""
         factor = self.GRID_INTENSITIES.get(region or self.default_region, self.emission_factor)

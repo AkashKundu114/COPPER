@@ -250,7 +250,6 @@ def start_scheduler():
         logger.info("CHRYSALIS Training Data Curation scheduled (daily)")
         logger.info("COPPER Predictive Pattern Analysis scheduled (daily 7:30 AM)")
 
-
         try:
             from app.ai.ambient.context_watcher import context_watcher
 

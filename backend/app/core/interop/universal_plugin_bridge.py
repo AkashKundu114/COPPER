@@ -8,10 +8,10 @@ Implements Stage 12 Interoperability & Integration Architecture:
 
 from __future__ import annotations
 
-import json
+from collections.abc import Awaitable, Callable
 from dataclasses import dataclass, field
 from enum import Enum
-from typing import Any, Callable, Awaitable, Optional
+from typing import Any
 
 
 class PluginRuntimeType(str, Enum):

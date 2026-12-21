@@ -12,7 +12,6 @@ import hmac
 import json
 import time
 from dataclasses import asdict, dataclass
-from typing import Any
 
 from app.core.logger import logger
 from app.core.security.auth import key_manager
@@ -52,7 +51,7 @@ class AgentTokenService:
     ) -> str:
         """Issues an HMAC-SHA256 signed capability token for an agent."""
         now = time.time()
-        token_id = hashlib.sha256(f"{agent_id}:{now}".encode("utf-8")).hexdigest()[:16]
+        token_id = hashlib.sha256(f"{agent_id}:{now}".encode()).hexdigest()[:16]
         payload = AgentTokenPayload(
             token_id=token_id,
             agent_id=agent_id,

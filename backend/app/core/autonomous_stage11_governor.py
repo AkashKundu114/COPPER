@@ -18,21 +18,22 @@ Unifies all 12 Stage 11 architectural subsystems into an integrated self-evolvin
 from __future__ import annotations
 
 import time
-from dataclasses import dataclass, field
-from typing import Any, Optional
+from dataclasses import dataclass
 
-from app.core.security.zk_snark_proof_attester import ZKSnarkProofAttester, ZKSnarkProof
-from app.core.observability.semantic_telemetry_synthesizer import SemanticTelemetrySynthesizer, OperationalSummaryBrief
-from app.core.resilience.anti_entropy_merkle_sync import AntiEntropyMerkleSync, AntiEntropySyncDiff
-from app.core.privacy.membership_inference_defense import MembershipInferenceDefense, MIASafetyAssessment
-from app.core.safety.constitutional_self_critique_engine import ConstitutionalSelfCritiqueEngine, ConstitutionalRevisionReport
-from app.ai.speculative_decoding_orchestrator import SpeculativeDecodingOrchestrator, SpeculativeBatchResult
-from app.core.scalability.sharded_wal_partitioner import ShardedWALPartitioner, ShardedWriteRecord
-from app.core.interop.zero_copy_ipc_ring_buffer import ZeroCopyIPCRingBuffer, IPCBufferSlot
-from app.core.configuration.formal_verification_policy_prover import FormalVerificationPolicyProver, FormalProofResult
-from app.core.audit.confidential_audit_enclave import ConfidentialAuditEnclave, SealedAuditPackage
-from app.core.governance.autonomous_code_refactorer import AutonomousCodeRefactorer, RefactoringPlan
-from app.core.finops.workload_cost_arbitrage_engine import WorkloadCostArbitrageEngine, ArbitrageDecision
+from app.ai.speculative_decoding_orchestrator import SpeculativeDecodingOrchestrator
+from app.core.audit.confidential_audit_enclave import ConfidentialAuditEnclave
+from app.core.configuration.formal_verification_policy_prover import FormalVerificationPolicyProver
+from app.core.finops.workload_cost_arbitrage_engine import WorkloadCostArbitrageEngine
+from app.core.governance.autonomous_code_refactorer import AutonomousCodeRefactorer
+from app.core.interop.zero_copy_ipc_ring_buffer import ZeroCopyIPCRingBuffer
+from app.core.observability.semantic_telemetry_synthesizer import SemanticTelemetrySynthesizer
+from app.core.privacy.membership_inference_defense import MembershipInferenceDefense
+from app.core.resilience.anti_entropy_merkle_sync import AntiEntropyMerkleSync
+from app.core.safety.constitutional_self_critique_engine import (
+    ConstitutionalSelfCritiqueEngine,
+)
+from app.core.scalability.sharded_wal_partitioner import ShardedWALPartitioner
+from app.core.security.zk_snark_proof_attester import ZKSnarkProofAttester
 
 
 @dataclass
@@ -135,7 +136,9 @@ class AutonomousStage11Governor:
         refactor_plan = self.code_refactorer.analyze_and_refactor(sample_code)
 
         # 12. FinOps workload cost arbitrage
-        arb_res = self.arbitrage_engine.arbitrate_task("task-101", is_interactive_user_task=True, current_vram_used_gb=2.5)
+        arb_res = self.arbitrage_engine.arbitrate_task(
+            "task-101", is_interactive_user_task=True, current_vram_used_gb=2.5
+        )
 
         all_resilient = (
             snark_ok

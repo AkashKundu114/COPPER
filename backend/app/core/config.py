@@ -14,6 +14,7 @@ class NetworkMode(str, Enum):
     USER_AUTHORIZED_EGRESS: Full local services plus user-authorized outbound web requests
         passing through application-layer PII/credential redaction.
     """
+
     OFFLINE_AIRGAP = "offline_airgap"
     LOCAL_SERVICES = "local_services"
     USER_AUTHORIZED_EGRESS = "user_authorized_egress"

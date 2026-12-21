@@ -7,13 +7,11 @@ to prevent accuracy collapse on out-of-distribution prompts.
 
 import json
 from pathlib import Path
-from typing import Any
 
 import joblib
 import torch
 import torch.nn as nn
 
-from app.core.constants import AgentType
 from app.core.logger import logger
 
 MODEL_DIR = Path(__file__).resolve().parent
@@ -103,10 +101,7 @@ class GPUSemanticRouter:
             pred_class = self.classes[top_idx.item()]
             confidence = round(float(top_prob.item()), 4)
 
-            prob_dict = {
-                cls_name: round(float(probs[i].item()), 4)
-                for i, cls_name in enumerate(self.classes)
-            }
+            prob_dict = {cls_name: round(float(probs[i].item()), 4) for i, cls_name in enumerate(self.classes)}
 
             is_ood = pred_class == OOD_CLASS or confidence < 0.35
             return pred_class, confidence, prob_dict, is_ood

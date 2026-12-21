@@ -10,14 +10,12 @@ from dataclasses import dataclass, field
 from typing import Any
 
 from app.core.configuration.change_manager import (
-    ConfigChangeAuditRecord,
     ConfigChangeManager,
     config_change_manager,
 )
 from app.core.configuration.policy_registry import (
     CentralPolicyRegistry,
     PolicyDomain,
-    RegisteredPolicy,
     central_policy_registry,
 )
 from app.core.logger import logger
@@ -50,7 +48,7 @@ class DynamicPolicyEnforcer:
     ) -> PolicyEvaluationResult:
         """Evaluates whether an operation satisfies all active policies within a domain."""
         policies = self.registry.get_policies_for_domain(domain)
-        
+
         for pol in policies:
             if not pol.is_active:
                 continue
@@ -75,7 +73,9 @@ class DynamicPolicyEnforcer:
                 est_vram = operation_context.get("estimated_vram_gb", 0.0)
                 max_allowed = pol.rules.get("max_vram_gb", 8.0)
                 if est_vram > max_allowed:
-                    reason = f"Policy violation [{pol.policy_id}]: Model VRAM {est_vram}GB exceeds ceiling {max_allowed}GB"
+                    reason = (
+                        f"Policy violation [{pol.policy_id}]: Model VRAM {est_vram}GB exceeds ceiling {max_allowed}GB"
+                    )
                     logger.warning(f"[DynamicPolicyEnforcer] {reason}")
                     return PolicyEvaluationResult(
                         allowed=False,
@@ -116,7 +116,11 @@ class DynamicPolicyEnforcer:
     ) -> tuple[bool, str]:
         """Atomically applies a configuration change with schema verification and rollback protection."""
         # 1. Reject invalid VRAM allocations above 8.0 GB
-        if property_name in ("max_vram_gb", "vram_budget_gb") and isinstance(new_value, (int, float)) and new_value > 8.0:
+        if (
+            property_name in ("max_vram_gb", "vram_budget_gb")
+            and isinstance(new_value, (int, float))
+            and new_value > 8.0
+        ):
             return False, "Validation rejected: VRAM ceiling cannot exceed 8.0 GB hard limit"
 
         return self.change_manager.update_property(

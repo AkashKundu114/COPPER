@@ -10,8 +10,6 @@ from __future__ import annotations
 
 import bisect
 import hashlib
-from dataclasses import dataclass, field
-from typing import Optional
 
 
 class ConsistentHashRingRouter:
@@ -49,7 +47,7 @@ class ConsistentHashRingRouter:
             if idx < len(self._sorted_keys) and self._sorted_keys[idx] == h:
                 self._sorted_keys.pop(idx)
 
-    def get_node(self, partition_key: str) -> Optional[str]:
+    def get_node(self, partition_key: str) -> str | None:
         """Route a partition key to the nearest clockwise node on the ring."""
         if not self._ring:
             return None

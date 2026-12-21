@@ -62,7 +62,7 @@ class ObservabilityDiagnosticsEngine:
         vram_gb = vram_bytes / (1024.0 * 1024.0 * 1024.0)
         vram_compliant = vram_gb <= 8.0
         hw_latency = (time.time() - t1) * 1000.0
-        
+
         hw_status = "HEALTHY" if vram_compliant else "CRITICAL"
         subsystems.append(
             SubsystemDiagnostic(
@@ -82,7 +82,7 @@ class ObservabilityDiagnosticsEngine:
         async with self.telemetry.start_span("diagnostic_health_probe") as span:
             span.add_event("probe_event", {"purpose": "health_check"})
         trace_latency = (time.time() - t2) * 1000.0
-        
+
         recent_spans = self.telemetry.get_recent_spans(limit=5)
         subsystems.append(
             SubsystemDiagnostic(
@@ -98,7 +98,7 @@ class ObservabilityDiagnosticsEngine:
         overall = "HEALTHY" if is_all_healthy else "DEGRADED"
 
         logger.info(
-            f"[ObservabilityDiagnostics] Health check completed in {(time.time() - start_ts)*1000:.1f}ms: "
+            f"[ObservabilityDiagnostics] Health check completed in {(time.time() - start_ts) * 1000:.1f}ms: "
             f"Overall={overall}, VRAM_Compliant={vram_compliant}"
         )
 

@@ -15,7 +15,6 @@ from app.ai.agents.research_agent import research_agent
 from app.ai.agents.vision_agent import vision_agent
 from app.ai.orchestration.context_bus import context_bus
 from app.ai.orchestration.planner import PlanResult, SubTask
-from app.core.resilience.dead_letter_queue import dead_letter_queue
 from app.ai.orchestration.wal_executor import (
     RecordType,
     TaskWAL,
@@ -24,8 +23,8 @@ from app.ai.orchestration.wal_executor import (
     current_wal,
 )
 from app.ai.tools.executor import tool_executor
-from app.core.forge_sandbox import forge_sandbox
 from app.core.logger import logger
+from app.core.resilience.dead_letter_queue import dead_letter_queue
 
 STATUS_ALIASES = {
     "completed": "done",
@@ -194,7 +193,9 @@ class TaskGraphExecutor:
                     task_obj.output = out
                     if task_obj.output_key:
                         outputs_by_key[task_obj.output_key] = out
-            logger.info(f"[TaskGraph] Resuming DAG {dag_id}: restored {len(completed_task_ids)} completed tasks from WAL.")
+            logger.info(
+                f"[TaskGraph] Resuming DAG {dag_id}: restored {len(completed_task_ids)} completed tasks from WAL."
+            )
 
         while len(completed_task_ids) + len(failed_task_ids) < len(plan.tasks):
             layer_count += 1

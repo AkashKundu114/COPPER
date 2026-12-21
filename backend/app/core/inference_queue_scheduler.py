@@ -33,7 +33,7 @@ class ResidencyAwareScheduler:
 
     def calculate_priority(self, base_priority: int, target_model: str) -> tuple[float, bool]:
         """Calculates effective priority with VRAM residency affinity.
-        
+
         If target_model is already resident in VRAM, priority is boosted by subtracting
         residency_boost_weight from effective priority score.
         """

@@ -1,11 +1,12 @@
-from typing import Any
 from dataclasses import asdict
-from pydantic import BaseModel, Field
-from fastapi import APIRouter, HTTPException
+from typing import Any
 
-from app.ai.os_integration.device_sync import device_sync
-from app.ai.memory.epistemic_p2p_sync import epistemic_sync_coordinator, EncryptedSyncPayload
+from fastapi import APIRouter, HTTPException
+from pydantic import BaseModel, Field
+
 from app.ai.memory.crdt_sync import p2p_sync_engine
+from app.ai.memory.epistemic_p2p_sync import epistemic_sync_coordinator
+from app.ai.os_integration.device_sync import device_sync
 from app.core.logger import logger
 
 router = APIRouter(prefix="/sync", tags=["device-sync"])
@@ -63,6 +64,7 @@ async def get_sync_status():
 
 
 # --- End-to-End Encrypted Epistemic Memory P2P Sync ---
+
 
 @router.post("/epistemic/pair")
 async def pair_epistemic_device(req: PairDeviceRequest):

@@ -8,9 +8,8 @@ Implements Stage 11 Configuration & Policy Management Architecture:
 
 from __future__ import annotations
 
-from dataclasses import dataclass, field
+from dataclasses import dataclass
 from enum import Enum
-from typing import Any, Optional
 
 
 class ProofStatus(str, Enum):
@@ -25,7 +24,7 @@ class FormalProofResult:
     property_name: str
     verified_clauses_count: int
     mathematical_guarantee: str
-    counterexample: Optional[str] = None
+    counterexample: str | None = None
 
 
 class FormalVerificationPolicyProver:

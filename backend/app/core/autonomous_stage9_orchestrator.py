@@ -18,21 +18,22 @@ Unifies all 12 Stage 9 architectural subsystems into an integrated autonomous re
 from __future__ import annotations
 
 import time
-from dataclasses import dataclass, field
-from typing import Any, Optional
+from dataclasses import dataclass
 
-from app.core.security.zk_attestation_verifier import ZKAttestationVerifier, ZKAttestationProof
-from app.core.observability.cognitive_root_cause_analyzer import CognitiveRootCauseAnalyzer, SymptomAlert
-from app.core.resilience.byzantine_consensus_engine import ByzantineConsensusEngine, PBFTPhase
-from app.core.privacy.homomorphic_evaluator import HomomorphicEvaluator, HomomorphicCiphertext
-from app.core.safety.cognitive_hallucination_reflector import CognitiveHallucinationReflector, GroundednessEvaluation
-from app.ai.live_model_migrator import LiveModelMigrator, ModelMigrationDescriptor
-from app.core.scalability.adaptive_load_shedder import AdaptiveLoadShedder, WorkloadPriority
+from app.ai.live_model_migrator import LiveModelMigrator
+from app.core.audit.verifiable_merkle_patricia_trie import VerifiableMerklePatriciaTrie
+from app.core.configuration.drift_remediation_orchestrator import DriftRemediationOrchestrator
+from app.core.finops.tier_storage_lifecycle_balancer import StorageTier, TierStorageLifecycleBalancer
+from app.core.governance.semantic_contract_diff_detector import (
+    SemanticContractDiffDetector,
+)
 from app.core.interop.distributed_event_mesh import DistributedEventMesh, MeshEvent
-from app.core.configuration.drift_remediation_orchestrator import DriftRemediationOrchestrator, DriftRemediationReport
-from app.core.audit.verifiable_merkle_patricia_trie import VerifiableMerklePatriciaTrie, MPTInclusionProof
-from app.core.governance.semantic_contract_diff_detector import SemanticContractDiffDetector, ContractCompatibilityReport
-from app.core.finops.tier_storage_lifecycle_balancer import TierStorageLifecycleBalancer, StorageTier
+from app.core.observability.cognitive_root_cause_analyzer import CognitiveRootCauseAnalyzer, SymptomAlert
+from app.core.privacy.homomorphic_evaluator import HomomorphicEvaluator
+from app.core.resilience.byzantine_consensus_engine import ByzantineConsensusEngine
+from app.core.safety.cognitive_hallucination_reflector import CognitiveHallucinationReflector
+from app.core.scalability.adaptive_load_shedder import AdaptiveLoadShedder, WorkloadPriority
+from app.core.security.zk_attestation_verifier import ZKAttestationVerifier
 
 
 @dataclass
@@ -130,6 +131,7 @@ class AutonomousStage9Orchestrator:
         # 8. Event mesh pub/sub
         async def dummy_subscriber(evt: MeshEvent) -> bool:
             return True
+
         self.event_mesh.subscribe("copper.telemetry", dummy_subscriber)
         evt = await self.event_mesh.publish_event("copper.telemetry", "key-1", {"metric": "latency", "val": 42})
 

@@ -9,7 +9,6 @@ from __future__ import annotations
 import os
 from dataclasses import dataclass
 from pathlib import Path
-from typing import Any
 
 from app.core.logger import logger
 
@@ -21,8 +20,8 @@ class StorageQuotaStatus:
     total_used_mb: float
     quota_limit_mb: float
     utilization_pct: float
-    is_warning: bool       # >= 80% quota
-    is_critical: bool      # >= 95% quota
+    is_warning: bool  # >= 80% quota
+    is_critical: bool  # >= 95% quota
     directory_breakdown_mb: dict[str, float]
 
 
@@ -66,9 +65,13 @@ class StorageQuotaSentinel:
         is_critical = util_pct >= 95.0
 
         if is_critical:
-            logger.error(f"[StorageSentinel] CRITICAL: Storage usage is {total_used}MB ({util_pct}%) of {self.quota_limit_mb}MB quota.")
+            logger.error(
+                f"[StorageSentinel] CRITICAL: Storage usage is {total_used}MB ({util_pct}%) of {self.quota_limit_mb}MB quota."
+            )
         elif is_warning:
-            logger.warning(f"[StorageSentinel] WARNING: Storage usage is {total_used}MB ({util_pct}%) of {self.quota_limit_mb}MB quota.")
+            logger.warning(
+                f"[StorageSentinel] WARNING: Storage usage is {total_used}MB ({util_pct}%) of {self.quota_limit_mb}MB quota."
+            )
 
         return StorageQuotaStatus(
             total_used_mb=total_used,
@@ -83,7 +86,10 @@ class StorageQuotaSentinel:
         """Admission check before writing non-critical artifacts or documents."""
         status = self.evaluate_storage_quota()
         if (status.total_used_mb + artifact_size_mb) >= (self.quota_limit_mb * 0.95):
-            return False, f"Storage quota exceeded: {status.total_used_mb:.1f}MB used out of {self.quota_limit_mb:.1f}MB."
+            return (
+                False,
+                f"Storage quota exceeded: {status.total_used_mb:.1f}MB used out of {self.quota_limit_mb:.1f}MB.",
+            )
         return True, None
 
 

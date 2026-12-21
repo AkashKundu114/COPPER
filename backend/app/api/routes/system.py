@@ -250,10 +250,14 @@ def _get_git_info():
     repo = "COPPER"
     try:
         flags = subprocess.CREATE_NO_WINDOW if os.name == "nt" else 0
-        b_res = subprocess.run(["git", "branch", "--show-current"], capture_output=True, text=True, timeout=1.0, creationflags=flags)
+        b_res = subprocess.run(
+            ["git", "branch", "--show-current"], capture_output=True, text=True, timeout=1.0, creationflags=flags
+        )
         if b_res.returncode == 0 and b_res.stdout.strip():
             branch = b_res.stdout.strip()
-        c_res = subprocess.run(["git", "rev-parse", "--short", "HEAD"], capture_output=True, text=True, timeout=1.0, creationflags=flags)
+        c_res = subprocess.run(
+            ["git", "rev-parse", "--short", "HEAD"], capture_output=True, text=True, timeout=1.0, creationflags=flags
+        )
         if c_res.returncode == 0 and c_res.stdout.strip():
             commit = c_res.stdout.strip()
     except Exception:
@@ -298,15 +302,14 @@ async def get_cockpit_status():
     mini_model_name = model_manager.get_mini_model()
 
     total_offline_weight_gb = (
-        round(sum(m.get("size", 0) for m in loaded_models) / (1024**3), 2)
-        if loaded_models
-        else 0.0
+        round(sum(m.get("size", 0) for m in loaded_models) / (1024**3), 2) if loaded_models else 0.0
     )
 
     breaches_count = 0
     try:
         from app.database.models.audit_log import AuditLogEntry
         from app.database.postgres import SessionLocal
+
         with SessionLocal() as db:
             breaches_count = db.query(AuditLogEntry).filter(AuditLogEntry.category == "guardian_safety_block").count()
     except Exception:
@@ -316,7 +319,9 @@ async def get_cockpit_status():
         "git": git_info,
         "security": {
             "defcon": 5 if breaches_count == 0 else 4,
-            "defcon_label": "DEFCON 5 // SYSTEM OPTIMAL" if breaches_count == 0 else f"DEFCON 4 // {breaches_count} THREATS INTERCEPTED",
+            "defcon_label": "DEFCON 5 // SYSTEM OPTIMAL"
+            if breaches_count == 0
+            else f"DEFCON 4 // {breaches_count} THREATS INTERCEPTED",
             "air_gapped": True,
             "air_gapped_label": "100% AIR-GAPPED SDE SUITE",
             "threat_shield_pct": 100.0 if breaches_count == 0 else max(90.0, 100.0 - (breaches_count * 2.5)),
@@ -335,6 +340,8 @@ async def get_cockpit_status():
             "always_on_mini_model": mini_model_name,
             "total_offline_weight_gb": total_offline_weight_gb,
             "vram_policy": model_manager.get_vram_policy(),
-            "summary_label": f"{len(loaded_models)} models loaded • Zero external egress" if loaded_models else "Always-on sovereign core standby • Zero external egress",
+            "summary_label": f"{len(loaded_models)} models loaded • Zero external egress"
+            if loaded_models
+            else "Always-on sovereign core standby • Zero external egress",
         },
     }

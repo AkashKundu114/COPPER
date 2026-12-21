@@ -1,10 +1,9 @@
 from fastapi import APIRouter, HTTPException, Query
-from typing import Dict, Any, List
 
-from app.core.config import settings
-from app.core.telemetry import get_recent_traces, get_trace_by_id
-from app.core.metrics import metrics_registry
 from app.core.alert_sentinel import alert_sentinel
+from app.core.config import settings
+from app.core.metrics import metrics_registry
+from app.core.telemetry import get_recent_traces, get_trace_by_id
 
 router = APIRouter(prefix="/telemetry", tags=["telemetry"])
 

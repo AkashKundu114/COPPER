@@ -11,7 +11,7 @@ import hashlib
 import math
 import random
 import time
-from dataclasses import asdict, dataclass, field
+from dataclasses import asdict, dataclass
 from typing import Any
 
 from app.core.logger import logger
@@ -45,7 +45,7 @@ class DifferentialPrivacyScrubber:
     """Applies epsilon-differential privacy Laplace mechanisms to analytical telemetry queries."""
 
     DEFAULT_EPSILON: float = 1.0  # Standard privacy parameter
-    DEFAULT_K: int = 3           # Minimum anonymity group size
+    DEFAULT_K: int = 3  # Minimum anonymity group size
 
     def __init__(self, epsilon: float = DEFAULT_EPSILON, k_threshold: int = DEFAULT_K):
         self.epsilon = epsilon

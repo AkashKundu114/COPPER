@@ -90,7 +90,13 @@ class CampaignForecaster:
 
         if len(smoothed) >= 3:
             recent_delta = smoothed[-1] - smoothed[-3]
-            trend = "accelerating" if recent_delta > 0.05 * mean_spend else "decelerating" if recent_delta < -0.05 * mean_spend else "stable"
+            trend = (
+                "accelerating"
+                if recent_delta > 0.05 * mean_spend
+                else "decelerating"
+                if recent_delta < -0.05 * mean_spend
+                else "stable"
+            )
         else:
             trend = "stable"
 

@@ -18,21 +18,26 @@ Unifies all 12 Stage 10 architectural subsystems into an integrated post-quantum
 from __future__ import annotations
 
 import time
-from dataclasses import dataclass, field
-from typing import Any, Optional
+from dataclasses import dataclass
 
-from app.core.security.post_quantum_crypto_vault import PostQuantumCryptoVault, PQCKeyPair, PQCCapsule
-from app.core.observability.distributed_trace_correlator import DistributedTraceCorrelator, DistributedSpan
-from app.core.resilience.zero_loss_failover_coordinator import ZeroLossFailoverCoordinator, NodeRole
-from app.core.privacy.k_anonymity_l_diversity_enforcer import KAnonymityLDiversityEnforcer, AnonymizationComplianceReport
-from app.core.safety.semantic_jailbreak_perturbator import SemanticJailbreakPerturbator, MultiTurnSafetyAssessment
-from app.ai.thermal_throttling_mitigator import ThermalThrottlingMitigator, ThermalTelemetry, ThermalState
+from app.ai.thermal_throttling_mitigator import ThermalState, ThermalTelemetry, ThermalThrottlingMitigator
+from app.core.audit.quantum_safe_audit_chain import QuantumSafeAuditChain
+from app.core.configuration.immutable_signed_policy_pack import ImmutableSignedPolicyPackManager
+from app.core.finops.carbon_footprint_tracker import CarbonFootprintTracker
+from app.core.governance.automated_migration_synthesizer import (
+    AutomatedMigrationSynthesizer,
+    ColumnSchemaSpec,
+    TableSchemaSpec,
+)
+from app.core.interop.bidirectional_grpc_gateway import BidirectionalGRPCGateway, FrameType, MultiplexedFrame
+from app.core.observability.distributed_trace_correlator import DistributedTraceCorrelator
+from app.core.privacy.k_anonymity_l_diversity_enforcer import (
+    KAnonymityLDiversityEnforcer,
+)
+from app.core.resilience.zero_loss_failover_coordinator import ZeroLossFailoverCoordinator
+from app.core.safety.semantic_jailbreak_perturbator import SemanticJailbreakPerturbator
 from app.core.scalability.consistent_hash_ring_router import ConsistentHashRingRouter
-from app.core.interop.bidirectional_grpc_gateway import BidirectionalGRPCGateway, MultiplexedFrame, FrameType
-from app.core.configuration.immutable_signed_policy_pack import ImmutableSignedPolicyPackManager, SignedPolicyPack
-from app.core.audit.quantum_safe_audit_chain import QuantumSafeAuditChain, QuantumAuditEntry
-from app.core.governance.automated_migration_synthesizer import AutomatedMigrationSynthesizer, TableSchemaSpec, ColumnSchemaSpec
-from app.core.finops.carbon_footprint_tracker import CarbonFootprintTracker, CarbonEmissionRecord
+from app.core.security.post_quantum_crypto_vault import PostQuantumCryptoVault
 
 
 @dataclass
@@ -125,6 +130,7 @@ class AutonomousStage10Master:
 
         # 8. Binary Multiplexed Frame routing
         frame_routed = False
+
         async def mock_handler(frame: MultiplexedFrame):
             nonlocal frame_routed
             frame_routed = True
@@ -160,7 +166,9 @@ class AutonomousStage10Master:
         plan = self.migration_synthesizer.synthesize_migration(curr_schema, target_schema)
 
         # 12. Carbon emissions tracking
-        carbon_rec = self.carbon_tracker.record_inference_emissions("batch-s10", tokens_generated=512, kwh_consumed=0.00025)
+        carbon_rec = self.carbon_tracker.record_inference_emissions(
+            "batch-s10", tokens_generated=512, kwh_consumed=0.00025
+        )
 
         all_resilient = (
             kem_ok

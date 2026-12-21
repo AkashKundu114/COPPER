@@ -6,7 +6,6 @@ reconciled domain models supporting hot-reload and change auditing.
 
 from __future__ import annotations
 
-from pathlib import Path
 from pydantic import BaseModel, Field
 
 
@@ -71,6 +70,7 @@ class ObservabilityConfig(BaseModel):
 
 class COPPERConfig(BaseModel):
     """Unified master configuration container aggregating all domain schemas."""
+
     identity: AppIdentityConfig = Field(default_factory=AppIdentityConfig)
     database: DatabaseConfig = Field(default_factory=DatabaseConfig)
     model_runtime: ModelRuntimeConfig = Field(default_factory=ModelRuntimeConfig)

@@ -735,6 +735,7 @@ async def route_message_detailed(message: str, use_llm: bool = False) -> Routing
     # Stage 1.5: GPU Semantic Classifier Escalation (Neural Embedding Intent Matching)
     try:
         from app.ai.orchestration.semantic_router import gpu_semantic_router
+
         if gpu_semantic_router.is_available:
             sem_class, sem_conf, sem_probs, is_ood = gpu_semantic_router.classify(msg_clean)
             elapsed_ms = (time.perf_counter() - start_time) * 1000.0

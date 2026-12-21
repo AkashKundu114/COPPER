@@ -9,9 +9,10 @@ from __future__ import annotations
 import asyncio
 import time
 import uuid
+from collections.abc import Callable, Coroutine
 from dataclasses import asdict, dataclass, field
 from enum import Enum
-from typing import Any, Callable, Coroutine, Optional
+from typing import Any
 
 from app.core.logger import logger
 
@@ -34,8 +35,8 @@ class ApprovalTicket:
     created_at: float = field(default_factory=time.time)
     expires_at: float = field(default_factory=lambda: time.time() + 60.0)
     status: TicketStatus = TicketStatus.PENDING
-    decision_reason: Optional[str] = None
-    confirmed_by: Optional[str] = None
+    decision_reason: str | None = None
+    confirmed_by: str | None = None
 
     def is_expired(self) -> bool:
         return time.time() > self.expires_at
@@ -65,8 +66,8 @@ class OperatorApprovalManager:
         target: str,
         actor: str,
         reason: str,
-        required_controls: Optional[list[str]] = None,
-        timeout_seconds: Optional[float] = None,
+        required_controls: list[str] | None = None,
+        timeout_seconds: float | None = None,
     ) -> ApprovalTicket:
         """Creates an approval ticket and broadcasts it to connected operator clients."""
         timeout = timeout_seconds or self.default_timeout_sec
@@ -101,10 +102,12 @@ class OperatorApprovalManager:
             except Exception as e:
                 logger.debug(f"[ApprovalManager] Broadcast hook error: {e}")
 
-        logger.info(f"[ApprovalManager] Created ticket {ticket_id} for '{action}' on '{target}' (Expires in {timeout}s)")
+        logger.info(
+            f"[ApprovalManager] Created ticket {ticket_id} for '{action}' on '{target}' (Expires in {timeout}s)"
+        )
         return ticket
 
-    async def wait_for_decision(self, ticket_id: str, timeout_seconds: Optional[float] = None) -> bool:
+    async def wait_for_decision(self, ticket_id: str, timeout_seconds: float | None = None) -> bool:
         """Asynchronously awaits human operator approval decision."""
         if ticket_id not in self._tickets or ticket_id not in self._futures:
             raise KeyError(f"Ticket '{ticket_id}' not found.")
@@ -116,7 +119,7 @@ class OperatorApprovalManager:
         try:
             approved = await asyncio.wait_for(future, timeout=timeout)
             return approved
-        except asyncio.TimeoutError:
+        except TimeoutError:
             ticket.status = TicketStatus.EXPIRED
             ticket.decision_reason = "Operator approval request timed out."
             logger.warning(f"[ApprovalManager] Ticket {ticket_id} expired without decision.")
@@ -164,7 +167,7 @@ class OperatorApprovalManager:
                     active.append(t.to_dict())
         return active
 
-    def get_ticket(self, ticket_id: str) -> Optional[dict[str, Any]]:
+    def get_ticket(self, ticket_id: str) -> dict[str, Any] | None:
         ticket = self._tickets.get(ticket_id)
         return ticket.to_dict() if ticket else None
 

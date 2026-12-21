@@ -9,8 +9,7 @@ Implements Stage 11 Unified Observability Architecture:
 from __future__ import annotations
 
 import time
-from dataclasses import dataclass, field
-from typing import Any, Optional
+from dataclasses import dataclass
 
 
 @dataclass

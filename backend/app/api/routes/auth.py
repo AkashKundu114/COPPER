@@ -1,6 +1,6 @@
 """Authentication and Identity API routes for COPPER Zero-Trust Architecture."""
 
-from fastapi import APIRouter, Depends, HTTPException, Security, status
+from fastapi import APIRouter, Depends, HTTPException, status
 from pydantic import BaseModel, Field
 
 from app.core.security.access_control import Permission, access_controller

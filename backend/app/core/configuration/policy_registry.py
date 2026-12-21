@@ -11,8 +11,7 @@ from enum import Enum
 from typing import Any
 
 from app.core.logger import logger
-from app.core.privacy.classification import DataClassification, get_governance_policy
-from app.core.safety.policy_engine import safety_policy_engine
+from app.core.privacy.classification import DataClassification
 
 
 class PolicyDomain(str, Enum):
@@ -94,7 +93,9 @@ class CentralPolicyRegistry:
 
     def register_policy(self, policy: RegisteredPolicy) -> None:
         self._policies[policy.policy_id] = policy
-        logger.info(f"[CentralPolicyRegistry] Registered policy {policy.policy_id} ({policy.name}) in domain {policy.domain.value}")
+        logger.info(
+            f"[CentralPolicyRegistry] Registered policy {policy.policy_id} ({policy.name}) in domain {policy.domain.value}"
+        )
 
     def get_policy(self, policy_id: str) -> RegisteredPolicy | None:
         return self._policies.get(policy_id)

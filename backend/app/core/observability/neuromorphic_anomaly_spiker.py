@@ -9,8 +9,7 @@ Implements Stage 13 Unified Observability Architecture:
 from __future__ import annotations
 
 import time
-from dataclasses import dataclass, field
-from typing import Optional
+from dataclasses import dataclass
 
 
 @dataclass
@@ -37,7 +36,7 @@ class NeuromorphicAnomalySpiker:
         self._membrane_potentials: dict[str, float] = {}
         self._spike_history: list[AnomalySpikeEvent] = []
 
-    def integrate_reading(self, metric_name: str, input_stimulus: float) -> Optional[AnomalySpikeEvent]:
+    def integrate_reading(self, metric_name: str, input_stimulus: float) -> AnomalySpikeEvent | None:
         """Integrate metric stimulus into membrane potential and check for action potential spike."""
         current_v = self._membrane_potentials.get(metric_name, self.resting_potential)
 

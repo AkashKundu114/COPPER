@@ -12,9 +12,8 @@ import hashlib
 import hmac
 import secrets
 import time
-from dataclasses import dataclass, field
-from datetime import datetime, timezone
-from typing import Any, Optional
+from dataclasses import dataclass
+from datetime import UTC, datetime
 
 
 @dataclass
@@ -57,13 +56,13 @@ class RFC3161NotaryAnchor:
     def generate_timestamp_token(
         self,
         target_hash: str,
-        nonce: Optional[str] = None,
+        nonce: str | None = None,
     ) -> TimeStampToken:
         """Create a signed RFC 3161 timestamp token for a given Merkle root or event hash."""
         self._current_serial += 1
         serial = self._current_serial
         now_epoch = time.time()
-        now_iso = datetime.fromtimestamp(now_epoch, timezone.utc).isoformat()
+        now_iso = datetime.fromtimestamp(now_epoch, UTC).isoformat()
         token_nonce = nonce or secrets.token_hex(8)
 
         payload_str = f"{serial}:{now_epoch}:{target_hash}:{token_nonce}:{self.COPPER_TSA_OID}:{self.tsa_authority_id}"
@@ -87,7 +86,7 @@ class RFC3161NotaryAnchor:
     def verify_timestamp_token(
         self,
         token: TimeStampToken,
-        expected_hash: Optional[str] = None,
+        expected_hash: str | None = None,
     ) -> TimestampVerificationResult:
         """Verify the integrity, signature, and imprint matching of an RFC 3161 timestamp token."""
         if expected_hash and token.message_imprint_hash != expected_hash:

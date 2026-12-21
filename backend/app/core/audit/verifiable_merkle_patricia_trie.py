@@ -10,8 +10,8 @@ from __future__ import annotations
 
 import hashlib
 import json
-from dataclasses import dataclass, field
-from typing import Any, Optional
+from dataclasses import dataclass
+from typing import Any
 
 
 @dataclass
@@ -55,7 +55,7 @@ class VerifiableMerklePatriciaTrie:
     def get_root_hash(self) -> str:
         return self._root_hash
 
-    def generate_inclusion_proof(self, key: str) -> Optional[MPTInclusionProof]:
+    def generate_inclusion_proof(self, key: str) -> MPTInclusionProof | None:
         """Generate a cryptographic inclusion proof for a key in the trie."""
         if key not in self._entries:
             return None

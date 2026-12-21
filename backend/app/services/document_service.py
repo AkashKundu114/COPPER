@@ -180,7 +180,6 @@ class DocumentService:
             clean = f"{clean}.{ext.lower()}"
         return clean
 
-
     def generate_pdf(
         self,
         title: str,
@@ -1132,7 +1131,6 @@ class DocumentService:
         if str(target).startswith(str(self.output_dir.resolve())) and target.is_file():
             return target
         return None
-
 
     async def parse_document(self, file_bytes: bytes, filename: str, index_to_memory: bool = True) -> dict[str, Any]:
         ext = Path(filename).suffix.lstrip(".").lower()

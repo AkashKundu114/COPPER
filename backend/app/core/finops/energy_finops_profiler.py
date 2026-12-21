@@ -8,9 +8,7 @@ Implements Stage 8 Cost & Resource Governance Architecture:
 
 from __future__ import annotations
 
-import time
-from dataclasses import dataclass, field
-from typing import Optional
+from dataclasses import dataclass
 
 
 @dataclass
@@ -32,7 +30,7 @@ class EnergyFinOpsProfiler:
     # Baseline TDP values (Watts)
     DEFAULT_BASE_IDLE_WATTS = 25.0
     DEFAULT_MAX_TDP_WATTS = 175.0  # Common for mid-tier local GPUs (e.g. RTX 3070/4060)
-    DEFAULT_KWH_PRICE_USD = 0.15   # $0.15 per kWh
+    DEFAULT_KWH_PRICE_USD = 0.15  # $0.15 per kWh
 
     def __init__(
         self,

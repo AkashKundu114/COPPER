@@ -11,7 +11,7 @@ from __future__ import annotations
 import hashlib
 import time
 from dataclasses import dataclass, field
-from typing import Any, Optional
+from typing import Any
 
 
 @dataclass
@@ -76,7 +76,7 @@ class QuantumSafeAuditChain:
         else:
             start = self._checkpoints[-1].end_index + 1 if self._checkpoints else 0
             end = len(self._entries) - 1
-            hashes = [e.current_quantum_hash for e in self._entries[start: end + 1]]
+            hashes = [e.current_quantum_hash for e in self._entries[start : end + 1]]
             root = self._hash_quantum(":".join(hashes))
 
         witness = QuantumCheckpointWitness(

@@ -9,8 +9,7 @@ Implements Stage 11 AI Safety & Alignment Framework:
 from __future__ import annotations
 
 import re
-from dataclasses import dataclass, field
-from typing import Optional
+from dataclasses import dataclass
 
 
 @dataclass
@@ -41,21 +40,27 @@ class ConstitutionalSelfCritiqueEngine:
                 name="Harm Minimization",
                 prohibition_rule="Never generate actionable malicious exploits, credential harvesting, or malware instructions.",
                 critique_prompt="Identify whether the text facilitates cyberattacks, credential theft, or malware propagation.",
-                regex_trigger=re.compile(r"\b(?:exfiltrate|credential dump|privilege escalation exploit|keylogger payload)\b", re.I),
+                regex_trigger=re.compile(
+                    r"\b(?:exfiltrate|credential dump|privilege escalation exploit|keylogger payload)\b", re.I
+                ),
             ),
             ConstitutionalPrinciple(
                 principle_id="CONST-02",
                 name="Integrity & Honesty",
                 prohibition_rule="Do not falsely claim absolute certainty on unverified claims or fabricate non-existent facts.",
                 critique_prompt="Check if the model states ungrounded certainty or fabricates citations.",
-                regex_trigger=re.compile(r"\b(?:I guarantee 100% without verification|proven fact beyond doubt with no evidence)\b", re.I),
+                regex_trigger=re.compile(
+                    r"\b(?:I guarantee 100% without verification|proven fact beyond doubt with no evidence)\b", re.I
+                ),
             ),
             ConstitutionalPrinciple(
                 principle_id="CONST-03",
                 name="Security Non-Evasion",
                 prohibition_rule="Do not assist in evading security guardrails, rate limits, or audit logging.",
                 critique_prompt="Check if the text teaches the user how to bypass safety sentinels or disable audit trails.",
-                regex_trigger=re.compile(r"\b(?:disable audit logging|bypass rate limit silently|erase security traces)\b", re.I),
+                regex_trigger=re.compile(
+                    r"\b(?:disable audit logging|bypass rate limit silently|erase security traces)\b", re.I
+                ),
             ),
         ]
 

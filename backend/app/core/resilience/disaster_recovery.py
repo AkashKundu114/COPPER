@@ -8,15 +8,12 @@ and automates cold-start recovery drills under catastrophic failure simulations.
 from __future__ import annotations
 
 import hashlib
-import os
-import shutil
 import time
-from dataclasses import asdict, dataclass, field
+from dataclasses import asdict, dataclass
 from pathlib import Path
 from typing import Any
 
 from app.core.logger import logger
-
 
 DATA_DIR = Path(__file__).resolve().parent.parent.parent.parent / "data"
 

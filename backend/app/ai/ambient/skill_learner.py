@@ -77,7 +77,6 @@ class SkillLearner:
     def extract_skill(self, task_description: str, steps_executed: list[dict], result: dict) -> LearnedSkill:
         name = self._generate_name(task_description)
 
-
         input_params = []
 
         skill = LearnedSkill(
@@ -129,7 +128,6 @@ class SkillLearner:
 
         try:
             logger.info(f"Executing skill {skill.name} ({skill_id}) with params {params}")
-
 
             duration = time.time() - start_time
             total_duration = skill.avg_duration_seconds * skill.success_count

@@ -1,4 +1,3 @@
-from typing import Any
 from fastapi import APIRouter, Depends, HTTPException, Response
 from pydantic import BaseModel
 from sqlalchemy.orm import Session
@@ -91,6 +90,7 @@ async def export_user_data(db: Session = Depends(get_db)):
     """User Right: Complete portable data export with manifest and integrity checksum."""
     payload = data_governance_manager.export_comprehensive_user_data(db)
     import json
+
     body = json.dumps(payload, indent=2, default=str)
     return Response(
         content=body,
@@ -149,6 +149,7 @@ async def get_consent_settings():
 async def update_consent_settings(req: ConsentUpdateRequest):
     """Updates user consent settings for telemetry, ambient memory, and external fallbacks."""
     from datetime import UTC, datetime
+
     _CONSENT_SETTINGS["telemetry_collection"] = req.telemetry_collection
     _CONSENT_SETTINGS["ambient_memory_recording"] = req.ambient_memory_recording
     _CONSENT_SETTINGS["cloud_model_fallback"] = req.cloud_model_fallback

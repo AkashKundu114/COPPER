@@ -7,11 +7,9 @@ and human-in-the-loop escalation into a single atomic safety enforcement pipelin
 from __future__ import annotations
 
 from dataclasses import dataclass, field
-from typing import Any
 
 from app.core.logger import logger
 from app.core.safety.action_classifier import (
-    ActionClassification,
     ActionSafetyClassifier,
     ActionSafetyLevel,
     action_safety_classifier,
@@ -19,10 +17,9 @@ from app.core.safety.action_classifier import (
 from app.core.safety.escalation import (
     EscalationTicket,
     SafetyEscalationManager,
-    TicketStatus,
     safety_escalation_manager,
 )
-from app.core.safety.information_safety import EpistemicClaim, EpistemicStatus, InformationSafetyGuard
+from app.core.safety.information_safety import EpistemicClaim, InformationSafetyGuard
 
 
 @dataclass
@@ -62,7 +59,7 @@ class SafetyOrchestrator:
         """Evaluates whether an action is safe to proceed, requires escalation, or must be blocked."""
         # 1. Neutralize any indirect prompt injection in retrieved context
         cleaned_context, quarantined = self.info_guard.sanitize_retrieved_context(context_payload)
-        
+
         # 2. Epistemic claim classification
         claim = self.info_guard.classify_epistemic_claim(
             claim_text=f"Execute {action_name} on {target}",

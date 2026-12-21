@@ -10,7 +10,7 @@ from __future__ import annotations
 import asyncio
 import hashlib
 import time
-from dataclasses import asdict, dataclass, field
+from dataclasses import asdict, dataclass
 from typing import Any
 
 from app.core.logger import logger
@@ -148,7 +148,7 @@ class ScalabilityStressCoordinator:
         tasks = [lock_worker(f"worker-{i}") for i in range(concurrency)]
         await asyncio.gather(*tasks, return_exceptions=True)
 
-        mutual_exclusion_preserved = (max_concurrent_detected <= 1)
+        mutual_exclusion_preserved = max_concurrent_detected <= 1
         return mutual_exclusion_preserved, max_concurrent_detected, metrics
 
     async def run_full_stress_suite(

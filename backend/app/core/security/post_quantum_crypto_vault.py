@@ -13,7 +13,6 @@ import hmac
 import secrets
 import time
 from dataclasses import dataclass, field
-from typing import Any, Optional
 
 
 @dataclass
@@ -54,7 +53,7 @@ class PostQuantumCryptoVault:
         """Generate a simulated post-quantum lattice KEM keypair using high-entropy entropy pools."""
         priv = secrets.token_hex(32)
         # Public key derived via SHA3-512 lattice abstraction
-        pub = hashlib.sha3_512(f"{priv}:{self.vault_id}".encode("utf-8")).hexdigest()
+        pub = hashlib.sha3_512(f"{priv}:{self.vault_id}".encode()).hexdigest()
 
         pair = PQCKeyPair(
             public_key=pub,
@@ -68,7 +67,7 @@ class PostQuantumCryptoVault:
         """Encapsulate a random ephemeral shared secret against a peer's post-quantum public key."""
         ephemeral_secret = secrets.token_bytes(32)
         # Ciphertext simulates lattice-based vector transformation
-        ct = hashlib.sha3_256(f"{ephemeral_secret.hex()}:{peer_public_key}".encode("utf-8")).hexdigest()
+        ct = hashlib.sha3_256(f"{ephemeral_secret.hex()}:{peer_public_key}".encode()).hexdigest()
         shared_hash = hashlib.sha3_256(ephemeral_secret).hexdigest()
 
         capsule = PQCCapsule(
@@ -88,14 +87,14 @@ class PostQuantumCryptoVault:
         computed_hash = hashlib.sha3_256(known_secret_bytes).hexdigest()
         return hmac.compare_digest(computed_hash, capsule.shared_secret_hash)
 
-    def sign_message(self, key_id: str, message: bytes) -> Optional[PQCSignature]:
+    def sign_message(self, key_id: str, message: bytes) -> PQCSignature | None:
         """Generate a quantum-resistant signature over a message."""
         pair = self._key_pairs.get(key_id)
         if not pair:
             return None
 
         # Lattice-based signature abstraction with SHA3-512
-        sig = hashlib.sha3_512(f"{pair.private_key}:{message.hex()}".encode("utf-8")).hexdigest()
+        sig = hashlib.sha3_512(f"{pair.private_key}:{message.hex()}".encode()).hexdigest()
         return PQCSignature(
             signature_bytes=sig,
             algorithm=self.PQC_SIG_ALGO,
@@ -106,6 +105,6 @@ class PostQuantumCryptoVault:
         # Find corresponding key pair if in vault
         for pair in self._key_pairs.values():
             if pair.public_key == public_key:
-                expected = hashlib.sha3_512(f"{pair.private_key}:{message.hex()}".encode("utf-8")).hexdigest()
+                expected = hashlib.sha3_512(f"{pair.private_key}:{message.hex()}".encode()).hexdigest()
                 return hmac.compare_digest(expected, signature.signature_bytes)
         return False

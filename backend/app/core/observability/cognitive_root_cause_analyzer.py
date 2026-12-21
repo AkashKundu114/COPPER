@@ -10,7 +10,6 @@ from __future__ import annotations
 
 import time
 from dataclasses import dataclass, field
-from typing import Any, Optional
 
 
 @dataclass
@@ -52,7 +51,9 @@ class CognitiveRootCauseAnalyzer:
         self.register_node("disk_io", "SQLite WAL Storage", prior=0.05)
         self.register_node("inference_engine", "Local Model Inference", prior=0.10, upstreams=["gpu_vram"])
         self.register_node("queue_manager", "Inference Queue Manager", prior=0.06, upstreams=["inference_engine"])
-        self.register_node("agent_runtime", "Agent Orchestration Engine", prior=0.07, upstreams=["queue_manager", "disk_io"])
+        self.register_node(
+            "agent_runtime", "Agent Orchestration Engine", prior=0.07, upstreams=["queue_manager", "disk_io"]
+        )
         self.register_node("api_gateway", "FastAPI Gateway", prior=0.04, upstreams=["agent_runtime"])
 
     def register_node(
@@ -60,7 +61,7 @@ class CognitiveRootCauseAnalyzer:
         node_id: str,
         component_name: str,
         prior: float = 0.05,
-        upstreams: Optional[list[str]] = None,
+        upstreams: list[str] | None = None,
     ) -> None:
         self._topology[node_id] = CausalNode(
             node_id=node_id,

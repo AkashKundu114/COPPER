@@ -9,11 +9,11 @@ from __future__ import annotations
 
 import hashlib
 import time
-from dataclasses import asdict, dataclass, field
+from dataclasses import asdict, dataclass
 from typing import Any
 
-from app.core.audit.audit_event import AuditEvent, GENESIS_HASH
-from app.core.audit.verifier import AuditIntegrityVerifier, VerificationResult
+from app.core.audit.audit_event import GENESIS_HASH, AuditEvent
+from app.core.audit.verifier import AuditIntegrityVerifier
 from app.core.logger import logger
 
 

@@ -73,16 +73,8 @@ def get_dashboard(db: Session = Depends(get_db)) -> dict[str, Any]:
     total_revenue = sum(float(c.get("revenue", 0.0)) for c in campaigns) * 24.0
     overall_roas = round(total_revenue / max(1.0, total_spend), 2) if total_spend > 0 else 0.0
 
-    avg_ctr = (
-        round(sum(float(c.get("ctr", 0.0)) for c in campaigns) / len(campaigns), 4)
-        if campaigns
-        else 0.035
-    )
-    avg_cpc = (
-        round(sum(float(c.get("cpc", 0.0)) for c in campaigns) / len(campaigns), 2)
-        if campaigns
-        else 1.85
-    )
+    avg_ctr = round(sum(float(c.get("ctr", 0.0)) for c in campaigns) / len(campaigns), 4) if campaigns else 0.035
+    avg_cpc = round(sum(float(c.get("cpc", 0.0)) for c in campaigns) / len(campaigns), 2) if campaigns else 1.85
 
     opt_preview = budget_optimizer.optimize_from_db(db)
 
@@ -102,14 +94,10 @@ def get_dashboard(db: Session = Depends(get_db)) -> dict[str, Any]:
 
 
 @router.post("/optimize-budget", summary="Optimize portfolio budget allocation")
-def optimize_budget_endpoint(
-    body: OptimizeBudgetRequest, db: Session = Depends(get_db)
-) -> dict[str, Any]:
+def optimize_budget_endpoint(body: OptimizeBudgetRequest, db: Session = Depends(get_db)) -> dict[str, Any]:
     """Computes mathematically optimal budget allocation across campaigns to maximize conversions."""
     ensure_simulated_campaign_data(db)
-    opt = budget_optimizer.optimize_from_db(
-        db, total_budget=body.total_budget, campaign_ids=body.campaign_ids
-    )
+    opt = budget_optimizer.optimize_from_db(db, total_budget=body.total_budget, campaign_ids=body.campaign_ids)
     return opt.to_dict()
 
 

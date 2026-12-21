@@ -101,7 +101,6 @@ class VectorStore:
                 pass
         return 0
 
-
     async def delete(self, ids: list[str]) -> int:
         """Deletes documents by their ID list from the ChromaDB collection."""
         if not ids or not self.collection:
