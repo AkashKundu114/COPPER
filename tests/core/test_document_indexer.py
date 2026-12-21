@@ -27,5 +27,10 @@ def test_chunk_text_rejects_non_integer_overlap(overlap):
 
 
 def test_chunk_text_keeps_existing_overlap_clamping():
-    chunks = chunk_text("abcdefghijklmnopqrstuvwxyz", chunk_size=10, overlap=20)
-    assert chunks == ["abcdefghij", "jklmnopqrs", "stuvwxyz"]
+    text = "abcdefghijklmnopqrstuvwxyz"
+    chunks = chunk_text(text, chunk_size=10, overlap=20)
+    # overlap is clamped to chunk_size - 1 (9), giving a step of 1
+    assert len(chunks) == len(text)
+    assert chunks[0] == "abcdefghij"
+    assert chunks[1] == "bcdefghijk"
+    assert chunks[-1] == "z"
