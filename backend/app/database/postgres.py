@@ -11,6 +11,8 @@ from sqlalchemy.orm import Session, declarative_base, sessionmaker
 from app.core.config import settings
 
 db_url = getattr(settings, "DATABASE_URL", f"sqlite:///{settings.DB_PATH}")
+if db_url.startswith("postgresql://"):
+    db_url = db_url.replace("postgresql://", "postgresql+psycopg2://", 1)
 engine_kwargs = {}
 if db_url.startswith("sqlite"):
     engine_kwargs["connect_args"] = {"check_same_thread": False, "timeout": 30.0}
@@ -24,6 +26,7 @@ else:
 engine = create_engine(db_url, **engine_kwargs)
 
 if db_url.startswith("sqlite"):
+
     @event.listens_for(engine, "connect")
     def _set_sqlite_pragma(dbapi_connection, connection_record):
         try:
@@ -33,6 +36,7 @@ if db_url.startswith("sqlite"):
             cursor.close()
         except Exception:
             pass
+
 
 SessionLocal = sessionmaker(autocommit=False, autoflush=False, bind=engine)
 Base = declarative_base()
@@ -124,7 +128,11 @@ def check_db_health() -> dict[str, Any]:
             conn.execute(text("SELECT 1"))
         latency_ms = round((time.perf_counter() - t0) * 1000.0, 2)
         metrics_registry.record_database_health(True)
-        return {"status": "healthy", "latency_ms": latency_ms, "db_type": "sqlite" if db_url.startswith("sqlite") else "postgres"}
+        return {
+            "status": "healthy",
+            "latency_ms": latency_ms,
+            "db_type": "sqlite" if db_url.startswith("sqlite") else "postgres",
+        }
     except Exception as exc:
         metrics_registry.record_database_health(False)
         return {"status": "degraded", "error": str(exc), "latency_ms": -1.0}

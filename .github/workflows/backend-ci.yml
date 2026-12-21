@@ -91,7 +91,7 @@ jobs:
         python-version: ["3.11", "3.12"]
 
     env:
-      DATABASE_URL: postgresql://copper:copperpass@localhost:5432/copper
+      DATABASE_URL: postgresql+psycopg2://copper:copperpass@localhost:5432/copper
       REDIS_URL: redis://localhost:6379/0
       DISPLAY: ":99"
       MPLBACKEND: Agg
@@ -173,7 +173,7 @@ jobs:
 
       - name: Run test suite with coverage
         env:
-          DATABASE_URL: postgresql://copper:copperpass@localhost:5432/copper
+          DATABASE_URL: postgresql+psycopg2://copper:copperpass@localhost:5432/copper
           REDIS_URL: redis://localhost:6379/0
           DISPLAY: ":99"
           XAUTHORITY: ${{ runner.temp }}/.Xauthority
