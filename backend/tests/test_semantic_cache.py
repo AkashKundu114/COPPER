@@ -43,6 +43,10 @@ async def test_cache_semantic_paraphrase_hit_and_dissimilar_miss():
     query = "What is the capital of France?"
     response = "The capital of France is Paris."
 
+    probe_emb = await semantic_cache.compute_embedding(query)
+    if len(probe_emb) == 32:
+        pytest.skip("Semantic embedding backend unavailable (Ollama/ONNX); SHA-256 fallback cannot match paraphrases")
+
     await semantic_cache.store(
         query=query,
         response=response,
