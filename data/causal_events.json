@@ -1037,5 +1037,92 @@
       "test_runner"
     ],
     "metadata": {}
+  },
+  "fcd9da31-27e5-4ce4-96b9-03d19d87bfc2": {
+    "event_id": "fcd9da31-27e5-4ce4-96b9-03d19d87bfc2",
+    "description": "Task completed: 'Optimize database indexes' (Project: Backend)",
+    "timestamp": "2026-12-18T13:35:09.318116",
+    "category": "task_completion",
+    "source": "task_manager",
+    "entities": [
+      "Backend"
+    ],
+    "metadata": {
+      "priority": "high"
+    }
+  },
+  "e63e5c80-5ceb-474c-9892-840ecc49d8f0": {
+    "event_id": "e63e5c80-5ceb-474c-9892-840ecc49d8f0",
+    "description": "Meeting concluded: 'Sprint Review' with 3 action items",
+    "timestamp": "2026-12-18T13:35:09.320069",
+    "category": "meeting_conclusion",
+    "source": "meeting_intelligence",
+    "entities": [
+      "Sprint Review"
+    ],
+    "metadata": {
+      "duration_seconds": 1800
+    }
+  },
+  "eee4b268-b740-4195-97e8-e4b84c9ce542": {
+    "event_id": "eee4b268-b740-4195-97e8-e4b84c9ce542",
+    "description": "User started coding on memory module",
+    "timestamp": "2026-12-18T13:38:22.244693",
+    "category": "workspace",
+    "source": "context_watcher",
+    "entities": [
+      "memory",
+      "Code.exe"
+    ],
+    "metadata": {}
+  },
+  "ff113e42-c009-4e3f-b06e-3f5e99c38353": {
+    "event_id": "ff113e42-c009-4e3f-b06e-3f5e99c38353",
+    "description": "High context switching detected due to compile error",
+    "timestamp": "2026-12-18T13:38:22.246734",
+    "category": "cognitive",
+    "source": "cognitive_load",
+    "entities": [
+      "memory",
+      "compile_error"
+    ],
+    "metadata": {}
+  },
+  "56b0ae61-6870-459f-bfdb-c616e7d11b79": {
+    "event_id": "56b0ae61-6870-459f-bfdb-c616e7d11b79",
+    "description": "API test event",
+    "timestamp": "2026-12-18T13:41:15.184434",
+    "category": "system",
+    "source": "pytest",
+    "entities": [
+      "test_runner"
+    ],
+    "metadata": {}
+  },
+  "5133f38c-835a-40b0-85d6-ac19466211d3": {
+    "event_id": "5133f38c-835a-40b0-85d6-ac19466211d3",
+    "description": "Task completed: 'Optimize database indexes' (Project: Backend)",
+    "timestamp": "2026-12-18T13:47:54.202293",
+    "category": "task_completion",
+    "source": "task_manager",
+    "entities": [
+      "Backend"
+    ],
+    "metadata": {
+      "priority": "high"
+    }
+  },
+  "7310d690-de7d-42ea-93af-5d7486724346": {
+    "event_id": "7310d690-de7d-42ea-93af-5d7486724346",
+    "description": "Meeting concluded: 'Sprint Review' with 3 action items",
+    "timestamp": "2026-12-18T13:47:54.205188",
+    "category": "meeting_conclusion",
+    "source": "meeting_intelligence",
+    "entities": [
+      "Sprint Review"
+    ],
+    "metadata": {
+      "duration_seconds": 1800
+    }
   }
 }

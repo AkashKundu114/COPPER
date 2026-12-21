@@ -117,5 +117,12 @@
     "relationship": "leads_to",
     "confidence": 0.9,
     "evidence": ""
+  },
+  {
+    "cause_id": "eee4b268-b740-4195-97e8-e4b84c9ce542",
+    "effect_id": "ff113e42-c009-4e3f-b06e-3f5e99c38353",
+    "relationship": "leads_to",
+    "confidence": 0.9,
+    "evidence": ""
   }
 ]

@@ -318,5 +318,35 @@
     "nudges_sent": 0,
     "created_at": "2026-12-18T07:54:56.661362+00:00",
     "completed_at": "2026-12-18T07:54:56.662094+00:00"
+  },
+  {
+    "commitment_id": "0d6b38ed-b5ee-4f9a-ab03-f3d4f7163abc",
+    "title": "Deploy v2.4 staging release",
+    "deadline": "2026-09-12 18:00",
+    "status": "fulfilled",
+    "urgency": "high",
+    "nudges_sent": 0,
+    "created_at": "2026-12-18T08:05:12.013273+00:00",
+    "completed_at": "2026-12-18T08:05:12.014267+00:00"
+  },
+  {
+    "commitment_id": "f6d5381c-ae9d-4b34-a8f5-2a4dc0d4106e",
+    "title": "Complete COPPER AI OS release b792ce00-7644-4959-8ffa-df19b65a190f",
+    "deadline": "2026-12-31T23:59:59Z",
+    "status": "fulfilled",
+    "urgency": "high",
+    "nudges_sent": 0,
+    "created_at": "2026-12-18T08:07:56.771205+00:00",
+    "completed_at": "2026-12-18T08:07:56.772049+00:00"
+  },
+  {
+    "commitment_id": "0448edd4-9d4f-456a-a822-0aa3bebdcfad",
+    "title": "Deploy v2.4 staging release",
+    "deadline": "2026-09-12 18:00",
+    "status": "fulfilled",
+    "urgency": "high",
+    "nudges_sent": 0,
+    "created_at": "2026-12-18T08:17:56.857776+00:00",
+    "completed_at": "2026-12-18T08:17:56.858911+00:00"
   }
 ]
