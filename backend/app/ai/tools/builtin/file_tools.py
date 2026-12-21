@@ -1,5 +1,6 @@
 import fnmatch
 import os
+import re
 import tempfile
 from pathlib import Path
 from typing import Any
@@ -34,6 +35,14 @@ def validate_safe_path(
 ) -> tuple[bool, Path | None, str | None]:
     """Validates that target_path is confined to permitted directory roots (project workspace,"""
     try:
+        raw_str = str(target_path)
+        if os.name != "nt" and re.match(r"^[A-Za-z]:[/\\]", raw_str):
+            return (
+                False,
+                None,
+                f"Access denied: path '{target_path}' is outside permitted workspace and document boundaries.",
+            )
+
         resolved = Path(target_path).resolve()
 
         if resolved.name.startswith(".env") or resolved.name.lower() in RESTRICTED_FILENAMES:

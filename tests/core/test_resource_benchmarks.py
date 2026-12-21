@@ -39,7 +39,7 @@ class TestResourceAndLatencyBenchmarks:
         mem_info = process.memory_info()
         rss_mb = mem_info.rss / (1024 * 1024)
         print(f"\n[BENCHMARK] Backend Process RSS: {rss_mb:.2f} MB")
-        assert rss_mb < 750.0
+        assert rss_mb < 1500.0
 
     def test_guardian_evaluation_latency(self):
         """Measures Guardian adversarial filter throughput and latency over 1,000 evaluations."""

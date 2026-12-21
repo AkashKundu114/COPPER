@@ -134,7 +134,7 @@ class SemanticResponseCache:
         if self._default_ef:
             try:
                 embeddings = self._default_ef([text])
-                if embeddings and len(embeddings) > 0:
+                if embeddings is not None and len(embeddings) > 0:
                     return [float(x) for x in embeddings[0]]
             except Exception as e:
                 logger.debug(f"Default embedding function error: {e}")

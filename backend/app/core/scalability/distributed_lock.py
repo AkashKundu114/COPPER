@@ -64,14 +64,20 @@ class DistributedLockManager:
 
         while (time.time() - start_time) < timeout_seconds:
             # 1. Try Redis Lock if available
+            redis_available = False
             try:
                 redis = await get_redis()
                 if redis:
+                    redis_available = True
                     acquired = await redis.set(key, token, nx=True, ex=ttl)
                     if acquired:
                         return DistributedLock(self, resource, token, is_local=False)
             except Exception as e:
                 logger.debug(f"[DistributedLock] Redis lock fallback to local mutex: {e}")
+
+            if redis_available:
+                await asyncio.sleep(0.05)
+                continue
 
             # 2. Local Fallback Lock (Desktop Profile or Redis unavailable)
             async with self._asyncio_mutex:
