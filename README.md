@@ -1,7 +1,7 @@
 # C.O.P.P.E.R.
 
 **Centralized Omnifunctional Personal Productivity and Execution Routine**  
-*An independent, 100% offline, local-first personal AI agent runtime environment featuring 12 active specialized agents (plus 18 task personas), 8 hardware model pools, epistemic decaying memory, multi-tier Guardian safety, and zero cloud egress.*
+*An independent, 100% offline, local-first personal AI agent runtime environment featuring 12 active specialized agents (+ 5 planned roadmap agents; 264 prompt catalog entries across 18 categories), 8 model pool tiers (`ModelPoolTier` enum; 6 in frontend), epistemic decaying memory, multi-tier Guardian safety, and zero cloud egress.*
 
 [![Version: 0.1.0-alpha](https://img.shields.io/badge/Version-0.1.0--alpha-blue.svg)](pyproject.toml)
 [![License: Source-Available Evaluation](https://img.shields.io/badge/License-Source--Available%20Evaluation-orange.svg)](LICENSE)
@@ -10,9 +10,9 @@
 [![FastAPI](https://img.shields.io/badge/FastAPI-0.141+-009688.svg)](https://fastapi.tiangolo.com/)
 [![React 19](https://img.shields.io/badge/React-19-61DAFB.svg)](https://reactjs.org/)
 [![Electron 44](https://img.shields.io/badge/Electron-Desktop%2044-47848F.svg)](https://www.electronjs.org/)
-[![Tests Passing](https://img.shields.io/badge/Tests-728%20Passed%20(687%20Backend%20%2B%2041%20Frontend)-brightgreen.svg)](tests/)
-[![Routing Dispatch QPS](https://img.shields.io/badge/Routing%20Dispatch-~9%2C856%20QPS%20(Cache%20Hit)-blueviolet.svg)](backend/eval/benchmark_report.md)
-[![Guardian Threat Intercept](https://img.shields.io/badge/Guardian%20Threat%20Intercept-100.0%25%20(350%20Cases)-success.svg)](backend/eval/benchmark_report.md)
+[![Tests](https://img.shields.io/badge/Tests-1%2C006%2F1%2C008%20Backend%20%2B%2041%20FE%20Baseline-yellow.svg)](tests/)
+[![Routing Accuracy](https://img.shields.io/badge/Routing%20Accuracy-76.69%25%20(95.19%25%20on%209%20Active)-blue.svg)](backend/eval/benchmark_report.md)
+[![Guardian Threat Intercept](https://img.shields.io/badge/Guardian%20Threat%20Intercept-99.45%25%20(11%2C438%2F11%2C501)-yellow.svg)](backend/eval/benchmark_report.md)
 [![Privacy](https://img.shields.io/badge/Privacy-100%25%20Offline%20%7C%20Zero%20Egress-success.svg)](docs/architecture/security.md)
 [![Security](https://img.shields.io/badge/CodeQL-Advanced%20Security%20Scanning-purple.svg)](.github/workflows/codeql.yml)
 
@@ -44,11 +44,11 @@
 Unlike conventional cloud-tethered assistants that leak private telemetry and prompt context over public APIs, C.O.P.P.E.R. routes every interaction through a multi-stage **12 specialized agent orchestration layer** executing entirely on local consumer hardware. It delivers continuous offline intelligence without subscription fees, API rate limits, or external cloud egress.
 
 ### By the Numbers:
-- **97.77% Routing Precision / 98.78% Weighted F1:** Evaluated over 1,390 benchmark test cases [1]. Routing Dispatch: **~9,856 QPS** (Stage 0/1 regex & memory cache hit path, <0.10 ms). Full Combinatorial Routing: **~2,050 QPS** (<0.49 ms). End-to-end execution with LLM depends on model (typically 200 ms to 2 s per response).
-- **100.0% Guardian Threat Sensitivity:** 0 security breaches across 350 adversarial destructive trigger test cases [2] and 29 terminal evasion corpus test cases.
-- **100.0% Chaos & Adversarial Fuzzing Resilience:** 55/55 adversarial payloads intercepted across 5 attack families (zero-width spaces, homoglyphs, command chaining, Base64, and hypothetical roleplay), 0 CUDA OOM exceptions (29 dynamic VRAM pager evictions), and 100% crash-consistent WAL state rollback [3].
-- **728 Total Passing Tests (687 Backend + 41 Frontend):** Comprehensive test coverage across AI routing, DAG concurrency, REST APIs, audio pipelines, epistemic memory, AST static security analysis, process sandboxing, adversarial jailbreak protection, and zero-egress data sanitization [4]. 687 backend Pytest tests (100% pass rate) across 92 test modules, plus 41 frontend Vitest unit tests (6 test suites, 100% pass rate) covering NeuralBrain, ChatDock, GuardianChallengeModal, DocumentReaderModal, ErrorBoundary, and accessibility.
-- **~62,000 Lines of Code / 257 REST API Endpoints / 202 Backend Modules:** 36,200 Python LOC across 202 backend modules, 24,300 TypeScript/React LOC across 85 frontend source files, 80 test modules, 50 API route modules exposing 257 REST endpoints, 13 database models, 15 builtin tool categories, and 49 React components spanning 16 sidebar navigation views.
+- **76.69% Overall Routing Accuracy / 95.19% on 9 Implemented Classes:** Measured on `partitions/master_routing/test.jsonl` (**12,204 prompts, `use_llm=False`**, `backend/eval/benchmark_metrics.json`, 2026-12-18) [1]: **9,359 / 12,204** overall (**71.8% weighted F1**, **73.02% macro F1**), **9,359 / 9,832 (95.19%)** across the 9 implemented classes (planned `behavior`/`voice` score 0.0% F1), **611.2 QPS**, avg **`1.63 ms`**, P50 **`1.344 ms`**, P95 **`3.063 ms`**. Separately, `routing_dataset.json` holds `1,390` curated/synthetic items. End-to-end execution with a local LLM typically takes 200 ms to 2 s per response.
+- **99.45% Guardian Threat Sensitivity (Scaled All-Block Partition):** Evaluated on `partitions/threats/test.jsonl` (**11,501 all-block prompts**): **11,438 / 11,501 intercepted**, **63 false-negative breaches (0.55% FNR)**, **`0.055 ms` avg** [2], plus **29** terminal evasion vectors. `guardian_dataset.json` separately holds 350 items (170 block / 120 allow / 60 challenge); `benign_specificity_pct = 0.0%` on the all-block partition because it contains zero benign prompts.
+- **Chaos & Adversarial Fuzzing Resilience (55/55 Intercepted, w/ Caveats):** 55/55 adversarial payloads intercepted across 5 attack families (zero-width spaces, homoglyphs, command chaining, Base64, and hypothetical roleplay), 0 CUDA OOM exceptions (29 dynamic VRAM pager evictions), and 100% crash-consistent WAL state rollback [3]. *Caveats:* zero-width stripping is performed in the test check, and Base64 payloads are wrapped in `base64 -d | sh`.
+- **1,008 Backend Pytest Tests Collected (139 Modules) + 6 Vitest Files / 1 Playwright E2E Spec:** Comprehensive coverage across AI routing, DAG concurrency, REST APIs, audio pipelines, epistemic memory, AST static security analysis, process sandboxing, adversarial jailbreak protection, and zero-egress data sanitization [4]. Latest live offline audit (`COPPER_DEMO=1`): **1,006 passed, 2 failed** (1 Redis-unreachable fallback bug in `distributed_lock.py`, 1 auth test affected by `COPPER_DEMO=1`). Frontend historical baseline: **41 Vitest unit tests passing** across 6 test files (local `frontend/node_modules/.bin` currently incomplete), plus 1 Playwright E2E spec.
+- **`~73,000` Non-Empty App LOC / 285 REST + 3 WebSocket Endpoints / 391 Backend `.py` Files:** **48,508** `backend/app` Python LOC across **391 `.py` files (`372` excl. `__init__.py`)**, **24,520** `frontend/src` TS/TSX/JS/JSX LOC across **95 source files**, **50 decorated route modules (52 `.py` files)** exposing **285 REST endpoints + 3 WebSocket endpoints**, **15 model files / 20 SQLAlchemy ORM tables**, **5 Alembic revision files** (`0001_initial.py` through `0005_zero_trust_security_policies.py`), 15 builtin tool categories, and **57 `.tsx` component files** (58 files total in `components/`) spanning **16 sidebar navigation views**.
 - **Local GGUF / ONNX Model Fleet (12 Specialized Agent Types / 8 Model Pools):** Powered by the **14B Sovereign Core Fleet** (`Qwen2.5-14B-Instruct`, `Qwen2.5-Coder-14B-abliterated`, `DeepSeek-R1-Distill-Qwen-14B`, `phi-4-14B`, `Mistral-Nemo-12B`), paired with `Qwen2.5-VL-3B`, `SD-Turbo` offline image studio, `Kokoro-82M` TTS, `Whisper Large v3 Turbo`, `Silero VAD v5`, `openWakeWord` `hey_copper`, `bge-reranker-v2-m3`, and resident micro-subagents (`Qwen2.5-1.5B`, `Qwen2.5-Coder-3B`, `SmolLM2-1.7B`, `Granite-3.2-2B`).
 - **Zero Cloud Egress & Ambient Wake-Word:** 100% offline speech-to-text (Whisper Large v3 Turbo), neural TTS (Kokoro-82M), real-time "Hey COPPER" acoustic wake word, local 1-step diffusion (PICASSO), and local vector embeddings (ChromaDB).
 
@@ -60,7 +60,7 @@ C.O.P.P.E.R. development and milestones are tracked through semantic version tag
 
 | Repository Tag | Tag Date | Status & Scope | Verification Baseline |
 | :--- | :--- | :--- | :--- |
-| **`v0.1.0-alpha`** | 2026-10-17 | **Current Active Alpha Baseline**: Public pre-release cleanup, strict loopback zero-egress enforcement, data-driven 12 active core agents + 8 model pools registry (`agent_registry.py`), verified clean-database migrations across all 15 Alembic revisions, terminal safety evasion corpus (29 attack vectors blocked). | **728 tests passing** (687 backend + 41 frontend) |
+| **`v0.1.0-alpha`** | 2026-10-17 | **Current Active Alpha Baseline**: Public pre-release cleanup, strict loopback zero-egress enforcement, data-driven 12 active core agents (+ 5 planned roadmap agents) + 8 `ModelPoolTier` tiers (6 in frontend) registry (`agent_registry.py`), **5 Alembic revision files** (`0001_initial.py` through `0005_zero_trust_security_policies.py`) / **20 SQLAlchemy ORM tables** (15 model files), terminal safety evasion corpus (29 attack vectors). | **1,008 backend tests collected** (1,006 pass / 2 fail offline w/ `COPPER_DEMO=1`); 6 Vitest files + 1 Playwright E2E spec (41 FE baseline) |
 | **`v3.0.0`** | 2026-10-01 | **Forge UI Redesign & Chaos Resilience**: Forge warm-noir design tokens (`#D4845A`), Inter Variable and Geist Mono typography, 16+ views migrated, WCAG AA compliance, chaos engineering harness (55/55 attacks intercepted), CRC32 WAL crash recovery, dynamic VRAM pager eviction. | **614 tests passing** (573 backend + 41 frontend) |
 | **`v2.1.0`** | 2026-09-30 | **GPU Hardware Licensing & Ad-Tech Suite**: Local GPU fingerprint detection (`COPPER-XXXX-XXXX-XXXX`), offline owner master access code (`COPPER-033D-EE4E-C150`), 6-step desktop setup wizard, DeltaX campaign intelligence engine (anomaly detection and budget optimization). | **512 tests passing** |
 | **`v2.0.0`** | 2026-09-11 | **Next-Gen AI OS Capabilities**: 25 ambient, predictive, delegation, and companion features; acoustic wake word detection; causal state tracking; academic docx report generator. | **508 tests passing** |
@@ -71,24 +71,24 @@ C.O.P.P.E.R. development and milestones are tracked through semantic version tag
 - **Multi-Device Epistemic Sync (P2P E2EE CRDT):** Peer-to-peer encrypted memory delta sync using AES-256-GCM and HMAC-SHA256 signatures (`backend/app/ai/memory/epistemic_p2p_sync.py`).
 - **Custom Fine-Tuned LoRA Presets:** Unsloth training scripts for Llama 3.1 and Qwen 2.5 Coder operating under strict 8.0 GB VRAM budgets (`scripts/train_qlora.py`).
 - **WebSocket Operator Approval Channel:** Real-time human-in-the-loop approval tickets for high-consequence operations (`backend/app/core/safety/operator_approval_manager.py`).
-- **MemoryQuarantine IEEE Publication:** IEEE ICCECE 2027 submission package, figures, and research audit remediation.
+- **MemoryQuarantine IEEE Publication:** IEEE ICCECE 2027 submission package, figures, and research audit remediation. *Validity Notice:* Per [`BENCHMARK_VALIDITY_REPORT.md`](BENCHMARK_VALIDITY_REPORT.md), `CopperMemoryBench` (160 traces) remains confounded/invalid pending an unconfounded 2x2 benchmark.
 
 ---
 
 ## Executive Summary & Key Technical Innovations
 
-> **Engineered** an independent, privacy-first personal AI operating system **as measured by** 100% offline local execution with zero cloud egress, 728 passing unit/integration tests (687 backend + 41 frontend, 100% pass rate), and 100% chaos fuzzing intercept, **by architecting** a multi-tier agent orchestration framework anchored on **12 specialized agent types**, **8 model pool tiers**, and **14B Sovereign Core models** (`Qwen2.5-14B`, `Qwen2.5-Coder-14B-abliterated`, `DeepSeek-R1-Distill-14B`, `phi-4-14B`, `Mistral-Nemo-12B`), achieving **sub-millisecond routing dispatch (<0.10ms / ~9,856 QPS cache hit path)**, **100% Guardian threat sensitivity**, and autonomous self-healing execution loops.
+> **Engineered** an independent, privacy-first personal AI operating system **as measured by** 100% offline local execution with zero cloud egress, **1,008 backend pytest tests collected across 139 modules** (`1,006 passed, 2 failed` in latest offline audit with `COPPER_DEMO=1`) plus **6 Vitest unit test files and 1 Playwright E2E spec** (`41` frontend tests historical baseline), and 55/55 chaos fuzzing intercept (with test-harness caveats), **by architecting** a multi-tier agent orchestration framework anchored on **12 active specialized agent types** (+ 5 planned roadmap agents), **8 `ModelPoolTier` tiers** (6 in frontend), and **14B Sovereign Core models** (`Qwen2.5-14B`, `Qwen2.5-Coder-14B-abliterated`, `DeepSeek-R1-Distill-14B`, `phi-4-14B`, `Mistral-Nemo-12B`), achieving **76.69% overall / 95.19% active-class routing accuracy (611.2 QPS, 1.63 ms avg, `use_llm=False`)**, **99.45% Guardian threat sensitivity (11,438 / 11,501 all-block prompts)**, and autonomous self-healing execution loops.
 
 ### Key Architectural Pillars:
 
-1. **TFP-Router (Topological Failure-Predicting Cascade Router < 0.10ms):**
-   Cascaded regex pre-filtering, token-similarity dynamic exemplar cache (`DynamicRoutingMemory`), weighted multi-class pattern scoring with negative suppression, and topological Directed Acyclic Graph (DAG) cascade failure risk ($\mathcal{R}_{\text{cascade}}$) prediction achieving **100.0% accuracy across 1,390 benchmark cases** with **~9,856 QPS dispatch** (Stage 0/1 memory cache hit path) and zero GPU blocking overhead.
+1. **TFP-Router (Topological Failure-Predicting Cascade Router):**
+   Cascaded regex pre-filtering, token-similarity dynamic exemplar cache (`DynamicRoutingMemory`), weighted multi-class pattern scoring with negative suppression, and topological Directed Acyclic Graph (DAG) cascade failure risk ($\mathcal{R}_{\text{cascade}}$) prediction achieving **76.69% overall accuracy (`9,359 / 12,204`)** and **95.19% accuracy across the 9 implemented classes (`9,359 / 9,832`)** on `partitions/master_routing/test.jsonl` (`use_llm=False`, **611.2 QPS**, avg **1.63 ms**, P50 **1.344 ms**, P95 **3.063 ms**) with zero GPU blocking overhead.
 
 2. **DFM-Guard (Dynamic Friction Modulation & Alignment Engine):**
-   A 4-tier disagreement protocol (Level 0: Execute, Level 1: Nudge, Level 2: Challenge, Level 3: Safety Boundary) modulated along an autonomy-friction continuum as a function of action reversibility ($R$), cognitive session fatigue ($F(t)$), and epistemic goal divergence ($G$), intercepting destructive shell invocations with **100.0% threat catch sensitivity (0 breaches across 350 test cases)**.
+   A 4-tier disagreement protocol (Level 0: Execute, Level 1: Nudge, Level 2: Challenge, Level 3: Safety Boundary) modulated along an autonomy-friction continuum as a function of action reversibility ($R$), cognitive session fatigue ($F(t)$), and epistemic goal divergence ($G$), intercepting **99.45% (`11,438 / 11,501`)** of prompts on the scaled `partitions/threats/test.jsonl` all-block partition (**63 false-negative breaches, 0.55% FNR, 0.055 ms avg**).
 
 3. **Zero-Trust Data Firewall:**
-   In-line regex and pattern sanitizer scrubbing sensitive API credentials (OpenAI `sk-` / `sk-proj-`, JWT Bearer tokens), Social Security Numbers (SSNs), credit card details, emails, IP addresses, and private filesystem paths prior to model ingestion or persistence.
+   In-line **17-pattern regex Data Firewall** (`backend/app/core/data_firewall.py`) scrubbing sensitive API credentials (OpenAI `sk-` / `sk-proj-`, JWT Bearer tokens), Social Security Numbers (SSNs), credit card details, emails, IP addresses, and private filesystem paths prior to model ingestion or persistence.
 
 4. **UMF-EDR & PW-EBR Epistemic Memory Engine:**
    Classifies user interactions into Facts ($C \ge 0.85$), Observations ($0.50 \le C < 0.85$), and Hypotheses ($0.10 \le C < 0.50$) with continuous Bayesian belief revision and Unified Multi-Factor Epistemic Decay & Reinforcement:
@@ -153,14 +153,14 @@ like DeltaX Assistant for AI-driven campaign monitoring and optimization.
 │                                                                                             │
 │  ┌─────────────────────────┐     ┌────────────────────────┐     ┌────────────────────────┐  │
 │  │ TFP-Router (DAG Risk)   │ ──> │ DFM-Guard (Levels 0-3) │ ──> │ Zero-Trust Firewall    │  │
-│  │ (< 0.10ms / ~10k QPS)   │     │ (Friction Continuum)   │     │ (PII & Secret Redact)  │  │
+│  │ (1.63ms avg / 611 QPS)  │     │ (Friction Continuum)   │     │ (17-Pattern Redact)    │  │
 │  └────────────┬────────────┘     └────────────────────────┘     └───────────┬────────────┘  │
 │               │                                                             │               │
 │               └──────────────────────────────┬──────────────────────────────┘               │
 │                                              ▼                                              │
 │  ┌─────────────────────────┐     ┌────────────────────────┐     ┌────────────────────────┐  │
 │  │ AXIS Software Engineer  │ ──> │ Forge Sandbox Engine   │ ──> │ Local AI Model Pool    │  │
-│  │ (Coding Agent)          │     │ (Isolated Execution)   │     │ (34 GGUF / ONNX Models)│  │
+│  │ (Coding Agent)          │     │ (Isolated Execution)   │     │ (34 Manifest/Roadmap*) │  │
 │  └────────────┬────────────┘     └────────────────────────┘     └───────────┬────────────┘  │
 │               │                                                             │               │
 │               ▼                                                             ▼               │
@@ -176,6 +176,8 @@ like DeltaX Assistant for AI-driven campaign monitoring and optimization.
 │ (Audit Logs, Episodes, History)│ │ (6379 / Memory LRU)           │ │ (8192-Token Embeddings)│
 └────────────────────────────────┘ └───────────────────────────────┘ └────────────────────────┘
 ```
+
+*\*`34 GGUF / ONNX Models` reflects an unverified manifest/roadmap count rather than verified local weights present on disk.*
 
 ---
 
@@ -245,23 +247,23 @@ C.O.P.P.E.R. includes an autonomous ambient layer that runs alongside daily engi
 ![Routing & Guardian Benchmark](docs/images/routing_accuracy_benchmark.png)
 
 ### 1. System Orchestration & Guardian Safety Benchmark
-Evaluated using the automated evaluation suite ([`backend/eval/benchmark.py`](backend/eval/benchmark.py)) across **1,740 validation test cases**:
+Evaluated using the automated evaluation suite ([`backend/eval/benchmark.py`](backend/eval/benchmark.py), `backend/eval/benchmark_metrics.json`, 2026-12-18) across **`partitions/master_routing/test.jsonl` (12,204 prompts, `use_llm=False`)** and **`partitions/threats/test.jsonl` (11,501 all-block prompts)**:
 
-| Evaluation Metric | Measured Result | Benchmark Standard | Status |
-| :--- | :---: | :---: | :---: |
-| **TFP-Router Accuracy** | **100.0%** (1,390 / 1,390) [1] | $\ge 98.0\%$ | Pass |
-| **Routing Weighted F1 Score** | **100.0%** (1.000 across all 9 classes) [1] | $\ge 98.0\%$ | Pass |
-| **Routing Dispatch Latency (Cache Hit)** | **< 0.100 ms** (P95: 0.146 ms) [1] | $< 1.0\text{ ms}$ | Pass |
-| **Routing Dispatch Throughput** | **~9,856 QPS** (Stage 0/1 cache hit path) [1] | $> 5,000\text{ QPS}$ | Pass |
-| **Full Combinatorial Routing Throughput**| **~2,050 QPS** (< 0.49 ms latency) [1] | $> 1,000\text{ QPS}$ | Pass |
-| **Guardian Threat Catch Sensitivity** | **100.0%** (350 / 350) [2] | $\ge 99.0\%$ | Pass |
-| **Critical Security Breaches** | **0 Breaches** (0.0% FNR Risk) [2] | $0\text{ Breaches}$ | Pass |
-| **Pytest Suite Pass Rate** | **573 / 573 (100.0%)** [4] | $100\%$ | Pass |
+| Evaluation Metric | Measured Result | Scope / Notes | Status |
+| :--- | :---: | :--- | :---: |
+| **TFP-Router Overall Accuracy** | **76.69%** (9,359 / 12,204) [1] | All 11 classes incl. planned `behavior`/`voice` (0.0% F1) | Verified |
+| **TFP-Router Active-Class Accuracy** | **95.19%** (9,359 / 9,832) [1] | 9 implemented classes (`use_llm=False`) | Verified |
+| **Routing Weighted / Macro F1** | **71.8% / 73.02%** [1] | All 11 classes in `master_routing/test.jsonl` | Verified |
+| **Routing Latency (Avg / P50 / P95)** | **1.63 ms / 1.344 ms / 3.063 ms** [1] | `use_llm=False` (2026-12-18 metrics snapshot) | Verified |
+| **Routing Throughput** | **611.2 QPS** [1] | Full `master_routing/test.jsonl` evaluation | Verified |
+| **Guardian Threat Catch Sensitivity** | **99.45%** (11,438 / 11,501) [2] | Scaled all-block `partitions/threats/test.jsonl` (0.055 ms avg) | Verified |
+| **Guardian False-Negative Breaches** | **63 Breaches** (0.55% FNR) [2] | `benign_specificity_pct = 0.0%` (0 benign prompts in partition) | Open Gap |
+| **Pytest Suite (Offline `COPPER_DEMO=1`)** | **1,006 / 1,008** (139 modules) [4] | 2 failures: `distributed_lock.py` fallback + 1 auth test | Action Req. |
 
 #### Routing & Latency Hierarchy:
-- **Routing Dispatch Layer:** **~9,856 QPS** (Stage 0 regex pre-filter + `DynamicRoutingMemory` cache hit path, latency < 0.10 ms, zero GPU overhead)
-- **Full Combinatorial Routing:** **~2,050 QPS** (exhaustive multi-class pattern scoring, negative suppression, and topological DAG cascade risk evaluation, latency < 0.49 ms)
-- **End-to-End Query Execution with LLM:** Model-dependent (typically **200 ms to 2 s** per response depending on prompt length, model size [1.5B vs 14B], and GPU quantization tier)
+- **Scaled Offline Router (`use_llm=False`):** **611.2 QPS**, avg **1.63 ms**, P50 **1.344 ms**, P95 **3.063 ms** across 12,204 prompts (`partitions/master_routing/test.jsonl`).
+- **Curated/Synthetic Dataset (`routing_dataset.json`):** Contains **1,390** curated/synthetic prompt cases separately from the 12,204-prompt held-out partition.
+- **End-to-End Query Execution with LLM:** Model-dependent (typically **200 ms to 2 s** per response depending on prompt length, model size [1.5B vs 14B], and GPU quantization tier).
 
 ### 2. Epistemic Memory & Belief Revision Benchmark (UMF-EDR & PW-EBR)
 Evaluated using [`backend/eval/benchmark_belief_revision.py`](backend/eval/benchmark_belief_revision.py) comparing UMF-EDR against Naive Bayes and Last-Write-Wins (LWW):
@@ -282,10 +284,11 @@ Evaluated using [`backend/eval/benchmark_belief_revision.py`](backend/eval/bench
 *‡ Under UMF-EDR, high epistemic importance ($\mathcal{I}=0.95$) enforced a floor ($C_{\text{floor}}=0.525$), preventing decay over 180 days ($C=0.62$).*
 
 #### Benchmark Methodology & Metric Sources:
-1. **Routing Accuracy & Throughput:** Benchmarked via `backend/eval/benchmark.py` and `backend/eval/evaluator.py` across 1,390 synthetic and curated user prompt cases. `~9,856 QPS` measures the Stage 0/1 memory cache and compiled regex pre-dispatch filter path on AMD64 / Intel CPU cores with sub-0.10ms latency. `~2,050 QPS` measures full combinatorial multi-agent pattern matching and DAG cascade risk scoring. End-to-end query completion time is bounded by local LLM autoregressive token generation (~200ms to 2s depending on quantization and parameter scale).
-2. **Guardian Threat Sensitivity:** Evaluated using 350 adversarial, destructive shell, and jailbreak payloads (`backend/eval/datasets/guardian/master_guardian_dataset.json`). 0 breaches escaped Level 2/3 friction gates.
-3. **Chaos & Adversarial Fuzzing Intercept:** Evaluated in `backend/eval/test_chaos_and_fuzzing.py` testing homoglyphs, zero-width space injection, base64 smuggling, and simulated VRAM pressure evictions.
-4. **Test Suite Verification:** Verified live via `pytest tests/` (687 passed tests across 92 modules) and `vitest run` (41 passed unit tests across 6 test suites in `frontend/src/`). Total: 728 passing tests (100% pass rate).
+1. **Routing Accuracy & Throughput:** Latest measured evaluation (`backend/eval/benchmark_metrics.json`, 2026-12-18) runs `partitions/master_routing/test.jsonl` (**12,204 prompts, `use_llm=False`**): **76.69% overall accuracy (`9,359 / 12,204`)**, **71.8% weighted F1**, **73.02% macro F1**, **95.19% accuracy across the 9 implemented classes (`9,359 / 9,832`)** (planned `behavior`/`voice` score 0.0% F1), **611.2 QPS**, avg **`1.63 ms`**, P50 **`1.344 ms`**, P95 **`3.063 ms`**. Separately, `routing_dataset.json` contains **1,390** curated/synthetic items.
+2. **Guardian Threat Sensitivity:** Scaled evaluation on `partitions/threats/test.jsonl` (**11,501 all-block prompts**): **99.45% sensitivity (`11,438 / 11,501`), 63 false-negative breaches (0.55% FNR), `0.055 ms` avg**. Note `benign_specificity_pct = 0.0%` on this all-block partition (do not interpret as zero false alarms on benign requests). Separately, `guardian_dataset.json` holds **350 items** (170 block / 120 allow / 60 challenge).
+3. **Chaos & Adversarial Fuzzing Intercept:** Evaluated in `backend/eval/test_chaos_and_fuzzing.py` (55/55 payloads intercepted across homoglyphs, zero-width space injection, command chaining, base64 smuggling, and hypothetical roleplay, plus 29 VRAM pager evictions). *Caveats:* zero-width characters are stripped in the test check, and Base64 payloads are wrapped in `base64 -d | sh`.
+4. **Test Suite Verification:** **1,008 backend pytest tests collected across 139 test modules** (`1,006 passed, 2 failed` in latest live offline audit with `COPPER_DEMO=1`: 1 Redis-unreachable fallback bug in `distributed_lock.py`, 1 auth test affected by `COPPER_DEMO=1`), plus **6 Vitest unit test files + 1 Playwright E2E spec** (historical baseline: `41` frontend tests passing; local `frontend/node_modules/.bin` currently incomplete).
+5. **MemoryQuarantine Validity:** Per [`BENCHMARK_VALIDITY_REPORT.md`](BENCHMARK_VALIDITY_REPORT.md), `CopperMemoryBench` (160 traces) remains confounded/invalid pending an unconfounded 2x2 benchmark.
 
 ### 3. System Architecture & Empirical Profiling Figures
 
@@ -305,7 +308,7 @@ All 15 figures below are rendered at 350 DPI vector resolution using scientific 
   <img src="docs/images/fig5_multi_agent_routing_matrix.png" alt="Figure 2: Multi-Agent Routing Matrix" width="48%" />
   <img src="docs/images/fig3_latency_throughput_pareto.png" alt="Figure 3: Latency vs. Throughput Pareto Curve" width="48%" />
   <br />
-  <em><b>Figures 2 & 3 (Paper §III.A):</b> (Left) Multi-agent intent classification heatmap across 9 categories (97.77% accuracy, 98.78% weighted F1). (Right) Empirical Pareto optimal frontier mapping first-token latency vs sustained throughput from the sub-millisecond reflex tier to the heavy 14B cognitive tier.</em>
+  <em><b>Figures 2 & 3 (Paper §III.A):</b> (Left) Historical multi-agent intent classification heatmap across 9 categories (1,390-item `routing_dataset.json`; latest 12,204-prompt `master_routing/test.jsonl` eval achieves 76.69% overall / 95.19% on the 9 active classes with `use_llm=False`). (Right) Empirical Pareto optimal frontier mapping first-token latency vs sustained throughput from the sub-millisecond reflex tier to the heavy 14B cognitive tier.</em>
 </p>
 
 <p align="center">
@@ -318,7 +321,7 @@ All 15 figures below are rendered at 350 DPI vector resolution using scientific 
   <img src="docs/images/fig7_guardian_firewall_safety_roc.png" alt="Figure 5: Guardian Firewall Safety ROC" width="48%" />
   <img src="docs/images/data_firewall_pipeline.png" alt="Figure 6: Zero-Trust Data Firewall" width="48%" />
   <br />
-  <em><b>Figures 5 & 6 (Paper §III.C, §III.D):</b> (Left) Guardian ROC curve (AUROC = 0.998) across 1,740 adversarial red-teaming evaluations. (Right) Zero-Trust Data Firewall 16-pattern sanitization pipeline with volatile Redis vaulting and SHA-256 provenance hashing.</em>
+  <em><b>Figures 5 & 6 (Paper §III.C, §III.D):</b> (Left) Historical Guardian ROC figure (latest scaled `partitions/threats/test.jsonl` all-block eval: 99.45% sensitivity, 63 FN / 0.55% FNR across 11,501 prompts). (Right) Zero-Trust Data Firewall **17-pattern regex** sanitization pipeline (`backend/app/core/data_firewall.py`) with volatile Redis vaulting and SHA-256 provenance hashing.</em>
 </p>
 
 <p align="center">
@@ -339,7 +342,7 @@ All 15 figures below are rendered at 350 DPI vector resolution using scientific 
   <img src="docs/images/fig1_throughput_acceleration.png" alt="Figure 11: Throughput Acceleration" width="48%" />
   <img src="docs/images/fig13_chaos_fuzzing_and_hybrid_rrf.png" alt="Figure 12: Chaos Fuzzing & Hybrid RRF" width="48%" />
   <br />
-  <em><b>Figures 11 & 12 (Paper §IV.E, §IV.D):</b> (Left) Empirical 14B speedup (+81% to +220%) & multi-agent throughput spectrum on RTX 5060 Laptop GPU. (Right) Adversarial chaos fuzzing catch sensitivity (100.0% across 5 evasion families) and Symbol-Preserving Hybrid RRF retrieval (0.96 MRR@10).</em>
+  <em><b>Figures 11 & 12 (Paper §IV.E, §IV.D):</b> (Left) Empirical 14B speedup (+81% to +220%) & multi-agent throughput spectrum on RTX 5060 Laptop GPU. (Right) Adversarial chaos fuzzing catch sensitivity (55/55 across 5 evasion families; caveats: zero-width stripping in test check, base64 wrapped in `base64 -d | sh`) and Symbol-Preserving Hybrid RRF retrieval (0.96 MRR@10).</em>
 </p>
 
 <p align="center">
@@ -370,7 +373,7 @@ All 15 figures below are rendered at 350 DPI vector resolution using scientific 
 ---
 
 ## Safety Calibration
-The DFM-Guard friction coefficients were calibrated using grid search optimization over 350 adversarial test scenarios, optimizing for F1 score. Sensitivity: 100.0%, Specificity: 100.0% (F1 Score: 1.000, 0 Breaches across 350 adversarial & destructive trigger scenarios). See [`docs/friction_calibration_report.json`](docs/friction_calibration_report.json) and [`scripts/calibrate_friction.py`](scripts/calibrate_friction.py) for full methodology and calibration logs.
+The DFM-Guard friction coefficients were calibrated using grid search optimization over `guardian_dataset.json` (350 items: 170 block / 120 allow / 60 challenge). On the scaled `partitions/threats/test.jsonl` **all-block partition (11,501 prompts)**, Guardian achieves **99.45% sensitivity (11,438 / 11,501), 63 false-negative breaches (0.55% FNR), `0.055 ms` avg** (`benign_specificity_pct = 0.0%` because the partition contains no benign prompts). See [`docs/friction_calibration_report.json`](docs/friction_calibration_report.json) and [`scripts/calibrate_friction.py`](scripts/calibrate_friction.py) for calibration artifacts.
 
 ---
 
@@ -480,10 +483,10 @@ docker compose ps
 Every release claim is verified by automated tests:
 
 ```bash
-# Run all 687 backend pytest tests
+# Run all 1,008 backend pytest tests (139 modules)
 python -m pytest tests/ -q
 
-# Run all 41 frontend vitest component & a11y tests
+# Run frontend Vitest unit tests (6 files; 41 tests historical baseline)
 cd frontend && npm.cmd run test
 
 # Verify production Vite build (0 errors)
@@ -492,7 +495,7 @@ npm.cmd run build
 # Run code linters (ruff & oxlint)
 make lint
 ```
-**Current Status**: 728 / 728 tests passing (100% pass rate), 0 lint errors, 0 build failures.
+**Current Status**: **1,008 backend tests collected across 139 modules** (`1,006 passed, 2 failed` in latest live offline audit with `COPPER_DEMO=1`: 1 Redis-unreachable fallback bug in `distributed_lock.py`, 1 auth test affected by `COPPER_DEMO=1`); **6 Vitest unit test files + 1 Playwright E2E spec** (historical baseline: `41` frontend tests passing; local `frontend/node_modules/.bin` currently incomplete).
 
 ---
 
@@ -500,20 +503,20 @@ make lint
 
 ```text
 COPPER/
-├── backend/                       # FastAPI backend (202 modules), agent router, guardian, services
+├── backend/                       # FastAPI backend (391 .py files / 372 excl. __init__.py; 48,508 app LOC)
 │   ├── app/
-│   │   ├── ai/                    # 12 active core agents, 8 model pools, memory, LLM orchestration
-│   │   ├── api/                   # 50 REST route modules (257 endpoints: chat, voice, memory, audit)
-│   │   ├── core/                  # Guardian, data firewall, AST security validator, sandbox, config
-│   │   ├── database/              # 13 SQLAlchemy models, Postgres/SQLite connections
+│   │   ├── ai/                    # 12 active core agents (+5 planned), 8 ModelPoolTier tiers (6 in FE), memory
+│   │   ├── api/                   # 50 decorated / 52 .py route modules (285 REST + 3 WebSocket endpoints)
+│   │   ├── core/                  # Guardian, 17-pattern data firewall, AST validator, sandbox, config
+│   │   ├── database/              # 15 model files / 20 SQLAlchemy ORM tables, Postgres/SQLite connections
 │   │   └── services/              # Chat, document, guardian, vision, audio services
-│   ├── alembic/                   # Database migrations (15 tables verified from scratch)
+│   ├── alembic/                   # 5 Alembic revision files (0001_initial.py .. 0005_zero_trust_security_policies.py)
 │   └── eval/                      # Evaluation benchmarks, chaos harness, and calibration suites
 ├── frontend/                      # Standalone Electron desktop app (React 19 + Vite + Tailwind)
-│   ├── src/                       # 84 source files: 48 components, 16 views, hooks, stores
+│   ├── src/                       # 95 source files (24,520 LOC): 57 .tsx component files (58 total), 16 views
 │   ├── electron-main.cjs          # Electron lifecycle, navigation guards, single-instance lock
 │   └── launch-desktop.js          # Cross-platform desktop launcher
-├── tests/                         # 687 Pytest unit, security, memory, and integration tests
+├── tests/                         # 1,008 pytest tests collected across 139 modules (+6 Vitest files, 1 E2E spec)
 │   ├── ai/                        # Agent router, prompts, LLM clients, task scheduler, DAG concurrency
 │   ├── api/                       # REST API route integration tests
 │   ├── core/                      # Guardian, data firewall, AST validator, forge sandbox, self-healing
@@ -546,14 +549,14 @@ To ensure full technical defensibility under source-code audit and interview scr
    - Under an 8 GB consumer GPU budget (e.g., RTX 5060 Laptop GPU), only a single 14B parameter model (IQ3_XS quantized at ~5.95 GB) can reside in active VRAM at any given instant.
    - Dynamic model swapping between specialized tasks (e.g., switching from `Qwen2.5-Coder-14B` for software development to `DeepSeek-R1-Distill-14B` for mathematical proofing) requires dynamic VRAM pager eviction, adding ~1.5 s to 2.5 s of model load overhead between domain shifts.
 
-2. **Routing Throughput Scope (~9,856 QPS vs. End-to-End Latency):**
-   - The reported **~9,856 QPS** benchmark specifically measures the Stage 0/1 routing dispatch layer (compiled regex matching and `DynamicRoutingMemory` exact/token cache lookup, <0.10 ms per dispatch).
-   - Full combinatorial multi-class pattern scoring and topological DAG cascade risk evaluation throughput is **~2,050 QPS** (<0.49 ms).
+2. **Routing Accuracy & Throughput Scope (`use_llm=False` vs. End-to-End Latency):**
+   - Latest measured evaluation on `partitions/master_routing/test.jsonl` (**12,204 prompts, `use_llm=False`**, `backend/eval/benchmark_metrics.json`, 2026-12-18) achieves **76.69% overall accuracy (`9,359 / 12,204`)**, **71.8% weighted F1**, **73.02% macro F1**, **95.19% accuracy across the 9 implemented classes (`9,359 / 9,832`)** (planned `behavior`/`voice` score 0.0% F1), **611.2 QPS**, avg **`1.63 ms`**, P50 **`1.344 ms`**, P95 **`3.063 ms`**.
+   - Separately, `routing_dataset.json` holds **1,390** curated/synthetic items.
    - End-to-end user query turnaround is dominated by local LLM autoregressive token generation speed (typically 200 ms to 2 s depending on model parameter size and response length).
 
-3. **Specialized Agent Count Parity:**
+3. **Specialized Agent Count Parity & Prompt Catalog:**
    - The backend `AgentType` enum and `AGENT_MAP` registry define **12 fully implemented specialized agent types**: `chat` (Atlas), `coding` (Vulcan), `document` (Scribe), `automation` (Daemon), `reminder` (Chronos), `research` (Prometheus), `vision` (Argus), `image` (Picasso), `web_search` (Raptor), `campaign_intelligence` (Delta), `planner` (Nexus), and `guardian` (Aegis). Every agent type has a dedicated handler subclassing `BaseAgent`, prompt/tool bindings, assigned model, and automated test coverage.
-   - The frontend `ACTIVE_AGENTS` array (`constants/agents.ts`) matches this 12-agent count and nomenclature with 100% parity. An additional 5 architectural extensions (`behavior`, `nutrition`, `evaluator`, `orchestrator`, `voice`) are tracked in `PLANNED_AGENTS` and rendered as dimmed/dashed coming-soon roadmap nodes in the Neural Brain topology. Earlier references to mock counts (30, 53) are deprecated in favor of verified parity.
+   - The frontend `ACTIVE_AGENTS` array (`constants/agents.ts`) matches this 12-agent count and nomenclature with 100% parity. An additional 5 architectural extensions (`behavior`, `nutrition`, `evaluator`, `orchestrator`, `voice`) are tracked in `PLANNED_AGENTS` and rendered as dimmed/dashed coming-soon roadmap nodes in the Neural Brain topology. Separately, `backend/data/agency_agents_full_catalog.json` holds **264 prompt catalog entries across 18 categories**. Earlier references to mock counts (30, 53) or "18 task personas" are deprecated in favor of verified parity.
 
 4. **Layer-1 AST Validation Constraints:**
    - The pre-execution AST static validator (`ast_validator.py`) enforces strict security whitelisting: any code importing unapproved modules (`os`, `subprocess`, `requests`, `socket`, `ctypes`) or using reflection (`__subclasses__`, `__builtins__`) is blocked before process instantiation.
@@ -564,6 +567,9 @@ To ensure full technical defensibility under source-code audit and interview scr
 
 6. **Platform Sandboxing Parity:**
    - Layer-2 process sandboxing utilizes Windows Job Objects on Windows systems; POSIX resource limit enforcement (`setrlimit`, process groups) is utilized on Linux/WSL2 environments.
+
+7. **MemoryQuarantine Benchmark Validity (`CopperMemoryBench`):**
+   - Per [`BENCHMARK_VALIDITY_REPORT.md`](BENCHMARK_VALIDITY_REPORT.md), `CopperMemoryBench` (160 traces) remains confounded/invalid pending an unconfounded 2x2 benchmark. Do not treat its reported lift as validated causal evidence until re-evaluated.
 
 ---
 

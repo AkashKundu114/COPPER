@@ -15,11 +15,11 @@ The table below maps the 15 canonical architecture and benchmark figures:
 | Figure | Canonical Asset | Descriptive Alias | Section | Scientific Content & Significance |
 | :---: | :--- | :--- | :--- | :--- |
 | **Fig. 1** | `kundu1.png` | `fig8_system_architecture_topology.png` | §III Architecture | **System Architecture Topology & Bus Interconnect:** End-to-end air-gapped sovereign topology enforcing strict 3-tier isolation (Electron UI, FastAPI Orchestrator, Resident GGUF Model Pool) with zero external network egress. |
-| **Fig. 2** | `kundu2.png` | `fig5_multi_agent_routing_matrix.png` | §III.A TFP-Router | **Multi-Agent Routing Confidence Matrix:** Intent classification heatmap across 9 specialized cognitive categories achieving 97.77% raw accuracy and 98.78% weighted F1 on 1,390 intent queries. |
+| **Fig. 2** | `kundu2.png` | `fig5_multi_agent_routing_matrix.png` | §III.A TFP-Router | **Multi-Agent Routing Confidence Matrix:** Historical intent classification heatmap across 9 specialized cognitive categories (`routing_dataset.json`, 1,390 items; latest 12,204-prompt `master_routing/test.jsonl` eval achieves 76.69% overall / 95.19% on the 9 implemented classes with `use_llm=False`). |
 | **Fig. 3** | `kundu3.png` | `fig3_latency_throughput_pareto.png` | §III.A TFP-Router | **Routing Latency vs. Throughput Pareto Curve:** Empirical Pareto optimal frontier mapping first-token latency vs sustained throughput from the sub-millisecond reflex tier to the heavy 14B cognitive tier. |
 | **Fig. 4** | `kundu4.png` | `fig6_epistemic_memory_decay_dynamics.png` | §III.B UMF-EDR | **Epistemic Memory Half-Life & Friction Dynamics:** (a) UMF-EDR temporal decay half-lives across Facts, Observations, and Hypotheses. (b) PW-EBR surprise-gated Bayesian log-odds jumps following congruent vs incongruent evidence. |
 | **Fig. 5** | `kundu5.png` | `fig7_guardian_firewall_safety_roc.png` | §III.C DFM-Guard | **Guardian Firewall Receiver Operating Characteristic (ROC):** Macro AUROC = 0.998 across 1,740 adversarial red-teaming evaluations with high-specificity operating window ($FPR \le 0.05$). |
-| **Fig. 6** | `kundu6.png` | `data_firewall_pipeline.png` | §III.D Firewall | **Zero-Trust Data Firewall Verification Pipeline:** 16 compiled regex patterns across 4 security tiers, volatile Redis vaulting with 15-min TTL, and SHA-256 cryptographic provenance hashing. |
+| **Fig. 6** | `kundu6.png` | `data_firewall_pipeline.png` | §III.D Firewall | **Zero-Trust Data Firewall Verification Pipeline:** **17 compiled regex patterns** (`backend/app/core/data_firewall.py`) across 4 security tiers, volatile Redis vaulting with 15-min TTL, and SHA-256 cryptographic provenance hashing. |
 | **Fig. 7** | `kundu7.png` | `fig12_wal_crash_consistency.png` | §III.F WAL | **Write-Ahead Log (WAL) State Machine & Crash Recovery:** ARIES-style durability protocol enforcing synchronous physical `fsync`, CRC32 checksums, and 100% state recovery across simulated SIGKILL interruptions. |
 | **Fig. 8** | `kundu8.png` | `self_healing_sentinel.png` | §III.G Sentinel | **Self-Healing Sentinel FSM & Auto-Remediation:** 3-stage autonomous health watchdog loop (surveillance, fallback model cascading, incident audit logging). |
 | **Fig. 9** | `kundu9.png` | `fig11_vram_pager_and_concurrency.png` | §III.E Pager | **VRAM Weighted LRU Offloader & Concurrency State:** Multi-factor weighted LRU eviction with DAG lookahead prefetching maintaining strict $\le 8.0$ GB VRAM budget with zero CUDA OOM crashes. |
@@ -43,7 +43,7 @@ These figures provide granular performance and hardware diagnostic telemetry fro
 | `system_ram_footprint.png` | Host system RAM consumption profile | Active C.O.P.P.E.R. suite < 1.0 GB total RAM |
 | `token_generation_throughput.png` | Generation & prompt evaluation throughput across model tiers | 185 T/s (1B) to 52 T/s (14B) on local GPU |
 | `model_comparison_radar.png` | Multi-dimensional capability radar chart across 4 model families | Coding, Reasoning, Safety, Concurrency, and Low-Latency |
-| `routing_accuracy_benchmark.png` | Intent classification accuracy and safety catch rates | 97.77% routing accuracy, 100% Guardian catch sensitivity |
+| `routing_accuracy_benchmark.png` | Intent classification accuracy and safety catch rates (historical 1,390/350 plot) | Latest eval: 76.69% overall / 95.19% active routing (12,204), 99.45% Guardian (11,501 all-block) |
 
 ---
 

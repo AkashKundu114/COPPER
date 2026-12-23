@@ -7,10 +7,10 @@
 ```text
 +-----------------------------------------------------------------------------------+
 | PHASE 1: CORE ENGINE & RECONCILIATION (Q3 2026) - [COMPLETED]                     |
-| - FastAPI Backend Architecture & SQLite/Postgres DB Models (13 models)             |
+| - FastAPI Backend Architecture & SQLite/Postgres DB Models (15 files / 20 tables)   |
 | - 12 Active Agent + 5 Roadmap Neural Visualizer UI with Molten Copper Theme       |
 | - Epistemic Learner (Fact/Observation/Hypothesis Classification)                  |
-| - 257 REST API Endpoints across 50 Route Modules                                  |
+| - 285 REST + 3 WebSocket Endpoints (50 decorated / 52 .py route modules)          |
 +-----------------------------------------------------------------------------------+
                                         |
                                         v
@@ -59,7 +59,7 @@
 | **v0.9.0** | Jun 2026 | Pre-reconciliation prototype: basic FastAPI, SQLite, single-agent Ollama chat. | **Delivered** |
 | **v1.0.0** | Aug 2026 | Full-stack chat, 30 agents, neural visualizer, epistemic memory, Guardian Levels 0-3, Data Firewall, Security Center. | **Delivered** |
 | **v1.1.0** | Aug 2026 | Comprehensive test suite, CI/CD quality gates, ruff + oxlint, PR templates. | **Delivered** |
-| **v1.2.0** | Sep 2026 | TFP-Router (<0.10ms / ~9,856 QPS), UMF-EDR & PW-EBR epistemic memory, DFM-Guard adaptive friction, formal evaluation suites. | **Delivered** |
+| **v1.2.0** | Sep 2026 | TFP-Router (1.63ms avg / 611.2 QPS on 12,204-prompt eval, `use_llm=False`), UMF-EDR & PW-EBR epistemic memory, DFM-Guard adaptive friction, formal evaluation suites. | **Delivered** |
 | **v2.5.0** | Sep 2026 | Acoustic wake-word, Whisper Large v3 Turbo, Kokoro-82M TTS, SD-Turbo image studio, ambient intelligence layer. | **Delivered** |
 | **v3.0.0** | Sep 2026 | 14B Sovereign Core Fleet, chaos engineering (100% fuzzing intercept), VRAM pager, WAL crash recovery, 573 backend + 41 frontend (614 total) tests (100% passing), observability stack. | **Delivered** |
 | **v4.0.0** | Q1 2027 | Encrypted multi-device sync, LoRA fine-tuning, mobile companion app. | **Planned** |

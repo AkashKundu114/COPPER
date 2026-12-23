@@ -47,7 +47,7 @@ flowchart TD
         direction TB
         FastAPI["FastAPI Gateway (main.py)<br/>• Localhost Only (127.0.0.1:8000)<br/>• SSE / WebSocket Manager"]
         Firewall["Zero-Trust Data Firewall (data_firewall.py)<br/>• Regex PII Masking<br/>• Secret Redaction (sk-*, JWT)"]
-        Router["TFP-Router (agent_router.py)<br/>• Cascade (<0.1ms / ~9,856 QPS)<br/>• Memory Cache -> Regex -> 1B Micro-LLM"]
+        Router["TFP-Router (agent_router.py)<br/>• Cascade (1.63ms avg / 611.2 QPS, use_llm=False)<br/>• Memory Cache -> Regex -> 1B Micro-LLM"]
         Guardian["Guardian Safety Engine (guardian.py)<br/>• 4-Tier Disagreement Hierarchy<br/>• Consequential Action Intercept"]
         
         ReactUI -- HTTP / WS --> FastAPI

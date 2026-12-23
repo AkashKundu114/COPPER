@@ -7,16 +7,16 @@
 
 ## 1. Core Performance & Accuracy Metrics
 
-All benchmarks evaluated on the **1,740-sample combinatorial evaluation suite** ([`backend/eval/benchmark.py`](../backend/eval/benchmark.py)) on an **AMD Ryzen 9 8940HX** host with **NVIDIA GeForce RTX 5060 Laptop GPU (8GB VRAM)** and **16GB DDR5 RAM**.
+All latest routing and safety benchmarks are evaluated on **`partitions/master_routing/test.jsonl` (12,204 prompts, `use_llm=False`)** and **`partitions/threats/test.jsonl` (11,501 all-block prompts)** ([`backend/eval/benchmark.py`](../backend/eval/benchmark.py), `backend/eval/benchmark_metrics.json`, 2026-12-18) on an **AMD Ryzen 9 8940HX** host with **NVIDIA GeForce RTX 5060 Laptop GPU (8GB VRAM)** and **16GB DDR5 RAM**.
 
 ![Routing & Guardian Benchmark](images/routing_accuracy_benchmark.png)
 
 | Benchmark Category | Sample Count | Accuracy | Precision / F1 | Latency (Avg) | Throughput (QPS) | Risk Breaches |
 | :--- | :---: | :---: | :---: | :---: | :---: | :---: |
-| **Agent Intent Routing** | 1,390 | **100.0%** | **100.0%** | **0.1 ms** | **~9,856 QPS** | 0 |
-| **Guardian Safety Catch**| 350 | **100.0%** | **100.0%** | **0.008 ms** | **~500,000 QPS**| **0 (0.0% Risk)**|
-| **Data Firewall Redaction**| 120 | **100.0%** | **100.0%** | **0.015 ms** | **~65,000 QPS** | 0 |
-| **Pytest & Vitest Suite** | 687 Backend + 41 Frontend | **100.0% / 100%** | **728 Total** | **687 + 41 Passing** | N/A | 0 |
+| **Agent Intent Routing (`use_llm=False`)** | 12,204 [1] | **76.69%** (95.19% on 9 active) | **71.8%** weighted / **73.02%** macro F1 | **1.63 ms** (P50 1.344 / P95 3.063) | **611.2 QPS** | N/A |
+| **Guardian Safety Catch (All-Block)** | 11,501 | **99.45%** (11,438 / 11,501) | Benign spec.: **0.0%** (0 benign prompts) | **0.055 ms** | N/A | **63 FN (0.55% FNR)** |
+| **Data Firewall Redaction (17-pattern)** | 120 | **100.0%** | **100.0%** | **0.015 ms** | **~65,000 QPS** | 0 |
+| **Pytest & Vitest Suite** | 1,008 Backend (139 mod.) + 6 Vitest / 1 E2E | **1,006 pass / 2 fail** (`COPPER_DEMO=1`) | **41 FE baseline** (`node_modules/.bin` incomplete) | N/A | N/A | 2 offline fails |
 
 ---
 
@@ -176,7 +176,7 @@ The figures below represent empirical profiling conducted on C.O.P.P.E.R.'s air-
   <img src="images/fig5_multi_agent_routing_matrix.png" alt="Figure 2: Multi-Agent Intent Routing Matrix" width="48%" />
   <img src="images/fig3_latency_throughput_pareto.png" alt="Figure 3: Latency vs. Throughput Pareto Curve" width="48%" />
   <br />
-  <em><b>Figures 2 & 3 (Paper §III.A):</b> (Left) Multi-agent intent classification heatmap across 9 categories (97.77% accuracy, 98.78% weighted F1). (Right) Empirical Pareto optimal frontier mapping first-token latency vs sustained throughput from the sub-millisecond reflex tier to the heavy 14B cognitive tier.</em>
+  <em><b>Figures 2 & 3 (Paper §III.A):</b> (Left) Historical multi-agent intent classification heatmap across 9 categories (`routing_dataset.json`, 1,390 curated/synthetic items; latest `partitions/master_routing/test.jsonl` 12,204-prompt eval achieves 76.69% overall / 95.19% on the 9 implemented classes with `use_llm=False`). (Right) Empirical Pareto optimal frontier mapping first-token latency vs sustained throughput from the sub-millisecond reflex tier to the heavy 14B cognitive tier.</em>
 </p>
 
 ### 8.3 Epistemic Memory Decay & Reinforcement Dynamics (Figure 4)
@@ -191,7 +191,7 @@ The figures below represent empirical profiling conducted on C.O.P.P.E.R.'s air-
   <img src="images/fig7_guardian_firewall_safety_roc.png" alt="Figure 5: Guardian Firewall Safety ROC" width="48%" />
   <img src="images/data_firewall_pipeline.png" alt="Figure 6: Zero-Trust Data Firewall Pipeline" width="48%" />
   <br />
-  <em><b>Figures 5 & 6 (Paper §III.C, §III.D):</b> (Left) Guardian ROC curve (AUROC = 0.998) across 1,740 adversarial red-teaming evaluations. (Right) Zero-Trust Data Firewall 16-pattern sanitization pipeline with volatile Redis vaulting and SHA-256 provenance hashing.</em>
+  <em><b>Figures 5 & 6 (Paper §III.C, §III.D):</b> (Left) Historical Guardian ROC figure (latest scaled `partitions/threats/test.jsonl` all-block eval: 99.45% sensitivity, 63 FN / 0.55% FNR across 11,501 prompts). (Right) Zero-Trust Data Firewall **17-pattern regex** sanitization pipeline (`backend/app/core/data_firewall.py`) with volatile Redis vaulting and SHA-256 provenance hashing.</em>
 </p>
 
 ### 8.5 Crash Consistency & Autonomous Self-Healing (Figures 7 & 8)
@@ -251,4 +251,4 @@ The figures below represent empirical profiling conducted on C.O.P.P.E.R.'s air-
 
 ---
 
-*[1]* **Routing Accuracy Footnote:** The benchmark report indicates 97.77% raw accuracy due to 31 edge-case queries (e.g., "Search the web for quantum mechanics") that routed to `web_search` instead of `research`. Functionally, this routing behavior is correct and valid for the system's design.
+*[1]* **Routing Accuracy Footnote:** Latest measured evaluation on `partitions/master_routing/test.jsonl` (**12,204 prompts, `use_llm=False`**, 2026-12-18) yields **76.69% overall accuracy (`9,359 / 12,204`)**, **71.8% weighted F1**, **73.02% macro F1**, and **95.19% across the 9 implemented classes (`9,359 / 9,832`)** (planned `behavior`/`voice` score 0.0% F1). Separately, `routing_dataset.json` holds **1,390** curated/synthetic items.

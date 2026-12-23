@@ -71,7 +71,7 @@ C.O.P.P.E.R. releases are aligned across git tags, packages, and verification ga
 
 | Repository Tag | Focus | Verification Status |
 | :--- | :--- | :--- |
-| **`v0.1.0-alpha`** | **Active Alpha Baseline**: Public-release cleanup, zero-egress network isolation, 12 active core agents, 8 model pools, 15 Alembic clean-DB tables, terminal safety corpus (29 vectors). | **728 tests passing** (687 backend + 41 frontend) |
+| **`v0.1.0-alpha`** | **Active Alpha Baseline**: Public-release cleanup, zero-egress network isolation, 12 active core agents (+ 5 planned), 8 `ModelPoolTier` tiers (6 in frontend), **5 Alembic revision files** / **20 SQLAlchemy ORM tables** (15 model files), terminal safety corpus (29 vectors). | **1,008 backend tests collected** (1,006 pass / 2 fail offline w/ `COPPER_DEMO=1`); 6 Vitest files + 1 Playwright E2E spec (41 FE baseline) |
 | **`v3.0.0`** | **Forge UI Redesign & Chaos Resilience**: Forge warm-noir design system (`#D4845A`), Inter Variable and Geist Mono typography, 16+ views, chaos engineering harness (55/55 intercepted), CRC32 WAL recovery. | **614 tests passing** |
 | **`v2.1.0`** | **GPU Licensing & Ad-Tech**: Local GPU fingerprint detection, owner master access code, 6-step setup wizard, DeltaX campaign intelligence. | **512 tests passing** |
 | **`v2.0.0`** | **Next-Gen AI OS**: 25 ambient, predictive, delegation, and companion features, acoustic wake-word detection, causal state tracking, docx generator. | **508 tests passing** |
@@ -82,7 +82,7 @@ C.O.P.P.E.R. releases are aligned across git tags, packages, and verification ga
 - **Peer-to-Peer Epistemic Sync (`backend/app/ai/memory/epistemic_p2p_sync.py`):** End-to-end encrypted CRDT delta sync using AES-256-GCM and HMAC-SHA256 signatures.
 - **Custom LoRA Presets (`scripts/train_qlora.py`):** Unsloth training scripts for Llama 3.1 and Qwen 2.5 Coder under strict 8.0 GB VRAM budgets.
 - **WebSocket Operator Approval Channel (`backend/app/core/safety/operator_approval_manager.py`):** Real-time human-in-the-loop approval tickets for sensitive or high-friction operations.
-- **MemoryQuarantine IEEE Publication:** Submission package for IEEE ICCECE 2027 including empirical proofs and figure assets.
+- **MemoryQuarantine IEEE Publication:** Submission package for IEEE ICCECE 2027 including empirical proofs and figure assets. *Validity Notice:* Per [`../BENCHMARK_VALIDITY_REPORT.md`](../BENCHMARK_VALIDITY_REPORT.md), `CopperMemoryBench` (160 traces) remains confounded/invalid pending an unconfounded 2x2 benchmark.
 
 ---
 

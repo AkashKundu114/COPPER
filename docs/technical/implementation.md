@@ -14,7 +14,7 @@ C.O.P.P.E.R/
 │   │   │   ├── memory/              # Epistemic learner & ChromaDB RAG logic
 │   │   │   └── orchestration/       # Pipeline: Route -> Animate -> Respond -> Remember
 │   │   ├── api/                     # REST & WebSocket Route handlers
-│   │   │   └── routes/              # 50 route modules (257 endpoints): chat, guardian, agents, audit, etc.
+│   │   │   └── routes/              # 50 decorated / 52 .py route modules (285 REST + 3 WS endpoints)
 │   │   ├── core/                    # Core System Services
 │   │   │   ├── config.py            # Environment configurations & settings
 │   │   │   ├── data_firewall.py     # PII Scanner & Anonymizer engine
@@ -24,13 +24,13 @@ C.O.P.P.E.R/
 │   │   │   └── self_healing.py      # Retries, tool fallback & execution recovery
 │   │   ├── data/                    # Static registries & database seed files
 │   │   ├── database/                # Relational Models & Alembic Migrations
-│   │   │   └── models/              # 13 models: memory_v2, agent_registry, audit_log, etc.
+│   │   │   └── models/              # 15 model files / 20 SQLAlchemy ORM tables: memory_v2, agent_registry, audit_log, etc.
 │   │   ├── services/                # Business logic services (chat, guardian, vision, document, audio)
 │   │   └── main.py                  # FastAPI application entrypoint
 │   └── requirements.txt             # 44 Python dependencies
 ├── frontend/
-│   ├── src/                         # 84 source files, ~24,300 LOC
-│   │   ├── components/              # 48 React components across 14 subsystems
+│   ├── src/                         # 95 source files, 24,520 LOC
+│   │   ├── components/              # 57 .tsx component files (58 total in components/)
 │   │   │   ├── brain/               # NeuralBrain.tsx (SVG radial ganglia map)
 │   │   │   ├── chat/                # ChatDock, GuardianChallengeModal, SpeakingBar, TaskGraphVisualizer
 │   │   │   ├── ambient/             # CognitiveStatusBadge, DailyBriefingCard, PassiveActivityTimeline
@@ -44,8 +44,8 @@ C.O.P.P.E.R/
 │   │   └── App.tsx                  # Core App Shell & router setup
 │   ├── tailwind.config.js           # Molten Copper theme configuration
 │   └── package.json                 # 31 dependencies (React 19, Vite 8, Electron 44, Tailwind 4)
-├── tests/                           # 573 backend + 41 frontend (614 total)
-├── ai-models/                       # ~47 GB, 34 GGUF/ONNX model files
+├── tests/                           # 1,008 backend pytest collected (139 mod.; 1,006 pass / 2 fail offline) + 6 Vitest + 1 E2E spec (41 FE baseline)
+├── ai-models/                       # ~47 GB, 34 GGUF/ONNX manifest/roadmap entries (unverified count)
 ├── infrastructure/                  # Docker, Kubernetes, Nginx, Prometheus, Grafana, Loki, Tempo
 └── docs/                            # 26 technical documentation files
 ```

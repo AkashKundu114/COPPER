@@ -10,7 +10,7 @@ This guide walks you through setting up a complete local development environment
 - **Python:** 3.11 or higher
 - **Node.js:** 20+ LTS & npm 9+
 - **Hardware Recommended:** NVIDIA RTX GPU with 8GB+ VRAM (or modern Apple Silicon / AMD APU)
-- **Disk Space:** ~47 GB for full 34-model GGUF & ONNX offline suite
+- **Disk Space:** ~47 GB for full 34-model GGUF & ONNX manifest/roadmap suite (unverified local count)
 
 ---
 
@@ -89,13 +89,13 @@ npm run desktop
 Always run the full test and benchmark suite before submitting PRs:
 
 ```bash
-# 1. Run all 573 Pytest Backend Unit & Integration Tests
+# 1. Run all 1,008 Pytest Backend tests across 139 modules
 python -m pytest tests/ -v
 
-# 2. Run 41 frontend tests (6 suites) (Vitest + React Testing Library)
+# 2. Run 6 Vitest unit test files (41 tests historical baseline; requires complete frontend/node_modules/.bin) + 1 Playwright E2E spec
 cd frontend && npm run test && cd ..
 
-# 3. Run the 1,740-case Intent Routing & Guardian Benchmark
+# 3. Run the Intent Routing & Guardian Benchmark (12,204 routing / 11,501 all-block threat partitions)
 python backend/eval/benchmark.py
 
 # 4. Verify Local Model Artifacts

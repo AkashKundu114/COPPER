@@ -48,7 +48,7 @@ C.O.P.P.E.R. is an autonomous, adaptive, guardian-style personal AI operating en
 │                                              ▼                                              │
 │  ┌─────────────────────────┐     ┌────────────────────────┐     ┌────────────────────────┐  │
 │  │ AXIS Software Engineer  │ ──> │ Forge Sandbox Engine   │ ──> │ Local AI Model Pool    │  │
-│  │ (Coding Agent)          │     │ (Isolated Execution)   │     │ (34 Local AI Models)│  │
+│  │ (Coding Agent)          │     │ (Isolated Execution)   │     │ (34 Manifest/Roadmap*) │  │
 │  └────────────┬────────────┘     └────────────────────────┘     └───────────┬────────────┘  │
 │               │                                                             │               │
 │               ▼                                                             ▼               │
@@ -64,6 +64,8 @@ C.O.P.P.E.R. is an autonomous, adaptive, guardian-style personal AI operating en
 │ (Audit Logs, Episodes, History)│ │ (6379 / Memory LRU)           │ │ (8192-Token Embeddings)│
 └────────────────────────────────┘ └───────────────────────────────┘ └────────────────────────┘
 ```
+
+*\*`34 GGUF / ONNX Models` reflects an unverified manifest/roadmap count rather than verified local weights present on disk.*
 
 ---
 
@@ -84,9 +86,9 @@ The desktop application is built on **Electron 44** with strict in-app navigatio
 │ Meetings     │     Center Audit Log, Self-Improvement Benchmark,       │
 │ Email        │     Research Dossier Hub, Automation Builder)            │
 │ Research     │                                                         │
-│ Automations  │    48 React Components across 14 Subsystems             │
-│ Memory       │    84 TypeScript/React Source Files                      │
-│ Agents       │    ~24,300 Frontend LOC                                  │
+│ Automations  │    57 .tsx Component Files (58 total) in components/      │
+│ Memory       │    95 TypeScript/React Source Files                      │
+│ Agents       │    24,520 Frontend LOC                                   │
 │ Activity     │                                                         │
 │ Insights     │                                                         │
 │ Benchmarks   │                                                         │

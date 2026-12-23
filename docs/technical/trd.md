@@ -24,7 +24,7 @@ This Technical Requirements Document specifies the operational criteria, perform
 ## 3. Interface Contracts & API Specifications
 
 ### 3.1 REST API Standards
-All endpoints conform to OpenAPI 3.0 standards and return JSON structures using standard HTTP status codes. The API encompasses **257 endpoints across 50 route modules**, backed by **13 SQLAlchemy database models**.
+All endpoints conform to OpenAPI 3.0 standards and return JSON structures using standard HTTP status codes. The API encompasses **285 REST endpoints + 3 WebSocket endpoints** (50 decorated / 52 `.py` route modules), backed by **15 model files / 20 SQLAlchemy ORM tables** and **5 Alembic revision files**.
 
 - `POST /api/v1/chat/message`: Send synchronous user message.
 - `GET /api/v1/agents`: List all 12 active specialized agent types + 5 roadmap targets, active status, familiarity scores, and orbital tiers.
