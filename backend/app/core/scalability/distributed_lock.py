@@ -68,8 +68,8 @@ class DistributedLockManager:
             try:
                 redis = await get_redis()
                 if redis:
-                    redis_available = True
                     acquired = await redis.set(key, token, nx=True, ex=ttl)
+                    redis_available = True
                     if acquired:
                         return DistributedLock(self, resource, token, is_local=False)
             except Exception as e:

@@ -145,12 +145,12 @@ class DockerContainerRunner(BaseSandboxRunner):
             return False
         try:
             res = subprocess.run(
-                [self.docker_executable, "info"],
+                [self.docker_executable, "info", "--format", "{{.OSType}}"],
                 capture_output=True,
                 text=True,
                 timeout=3,
             )
-            return res.returncode == 0
+            return res.returncode == 0 and res.stdout.strip().lower() == "linux"
         except Exception:
             return False
 
