@@ -137,7 +137,37 @@ class KernelSandboxRunner:
     def is_available(self) -> bool:
         return sys.platform == "win32" or hasattr(os, "setrlimit")
 
-    def run(self, code: str, timeout: int = 10, memory_limit_mb: int | None = None) -> dict[str, Any]:
+    def _get_sanitized_env(self) -> dict[str, str]:
+        safe_keys = {
+            "PATH",
+            "SYSTEMROOT",
+            "SYSTEMDRIVE",
+            "WINDIR",
+            "COMSPEC",
+            "PATHEXT",
+            "TEMP",
+            "TMP",
+            "USERPROFILE",
+            "HOMEDRIVE",
+            "HOMEPATH",
+            "LANG",
+            "LC_ALL",
+            "PYTHONPATH",
+            "PYTHONHOME",
+        }
+        sanitized = {k: v for k, v in os.environ.items() if k.upper() in safe_keys}
+        sanitized["PYTHONDONTWRITEBYTECODE"] = "1"
+        sanitized["PYTHONUNBUFFERED"] = "1"
+        return sanitized
+
+    def run(
+        self,
+        code: str,
+        timeout: int = 10,
+        memory_limit_mb: int | None = None,
+        network_enabled: bool = False,
+    ) -> dict[str, Any]:
+        del network_enabled
         mem_mb = memory_limit_mb or self.memory_limit_mb
         job = WindowsKernelJob(memory_limit_mb=mem_mb, cpu_rate_pct=self.cpu_rate_pct)
 
@@ -152,6 +182,7 @@ class KernelSandboxRunner:
                 stdout=subprocess.PIPE,
                 stderr=subprocess.PIPE,
                 text=True,
+                env=self._get_sanitized_env(),
                 creationflags=0x08000000 if sys.platform == "win32" else 0,
             )
 

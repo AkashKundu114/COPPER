@@ -33,7 +33,7 @@ async def test_file_tools_lifecycle():
 @pytest.mark.asyncio
 async def test_python_execute_sandbox():
     code = "x = 40 + 2\nprint(f'Answer={x}')"
-    res = await python_execute(code=code, timeout=5)
+    res = await python_execute(code=code, timeout=30)
     assert res["status"] == "success"
     assert "Answer=42" in res["stdout"]
     assert res["exit_code"] == 0

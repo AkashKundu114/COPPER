@@ -41,6 +41,9 @@ jobs:
         shell: bash
         run: |
           if [[ "$RUNNER_OS" == "Linux" ]]; then
+            if command -v docker >/dev/null 2>&1 && docker info >/dev/null 2>&1; then
+              docker pull python:3.12-slim || true
+            fi
             sudo apt-get update
             sudo apt-get install -y xvfb
             xvfb-run -a -s "-screen 0 1280x1024x24" \
